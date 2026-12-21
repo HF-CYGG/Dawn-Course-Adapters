@@ -1,0 +1,40 @@
+name: 新增学校或报告适配失效
+description: 用公开官网来源说明学校入口或教务脚本问题
+title: "[教务适配] "
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: 需要处理的事项
+      options:
+        - 新增学校
+        - 适配失效
+    validations:
+      required: true
+  - type: input
+    id: school
+    attributes:
+      label: 学校名称或已有适配器 ID
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: 公开官网来源
+      description: 填写能公开访问的学校官网说明链接。适配失效且官网已撤下时，注明原来源和现状。
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 入口与现象
+      description: 说明已确认的教务系统、公开登录入口和期望行为。失效报告可补充 App 版本及脱敏错误表现。
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: 公开数据
+      options:
+        - label: 内容只含公开信息或合成数据，未附账号、Cookie、真实课表和师生信息。
+          required: true
