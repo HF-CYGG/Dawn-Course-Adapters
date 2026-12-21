@@ -1,4 +1,4 @@
-name: 同步双源学校适配候选
+name: 同步双源学校适配 PR
 
 on:
   schedule:
@@ -6,20 +6,23 @@ on:
     - cron: '30 21 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: upstream-candidates
+  group: school-adapter-upstream-sync
   cancel-in-progress: false
 
 jobs:
   generate:
-    if: github.repository == 'HF-CYGG/Dawn-Course-Adapters' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      base: ${{ steps.previous.outputs.base }}
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -57,32 +60,42 @@ jobs:
       - name: 安装现有同步 CLI 的构建依赖
         run: |
           python -m pip install --only-binary=:all: --no-deps PyYAML==6.0.2
-      - name: 读取最近成功候选的清单
-        id: previous
+      - name: 读取已合入 main 的同步清单
         shell: bash
         env:
           DAWN_UPSTREAM_GIT_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          base="$(python lib/upstream-snapshot.py previous "$RUNNER_TEMP/upstream-previous.json")"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
+          python -I lib/upstream-snapshot.py previous "$RUNNER_TEMP/upstream-previous.json"
       - name: 锁定双源并生成候选
         shell: bash
-        env:
-          PREVIOUS_BASE: ${{ steps.previous.outputs.base }}
         working-directory: android-upstream-tools
         run: |
           set -euo pipefail
           args=(--output "$RUNNER_TEMP/upstream-candidate")
-          if [[ "$PREVIOUS_BASE" != absent ]]; then
+          if [[ -f "$RUNNER_TEMP/upstream-previous.json" ]]; then
             args+=(--previous "$RUNNER_TEMP/upstream-previous.json")
           fi
           node feature/import/tools/school-directory.cjs sync "${args[@]}"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        id: upload
+      - name: 规划规范源树更新
+        env:
+          DAWN_UPSTREAM_GIT_TOKEN: ${{ github.token }}
+        run: >-
+          python -I lib/upstream-snapshot.py generate "$RUNNER_TEMP/upstream-candidate"
+          --output "$RUNNER_TEMP/upstream-plan"
+      - name: 保留原件供差异审阅
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: upstream-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/upstream-candidate/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        id: upload
+        with:
+          name: upstream-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/upstream-plan/
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 3
@@ -92,6 +105,7 @@ jobs:
     needs: generate
     permissions:
       contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -104,10 +118,9 @@ jobs:
       - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
           artifact-ids: ${{ needs.generate.outputs.artifact-id }}
-          path: ${{ runner.temp }}/upstream-candidate/
+          path: ${{ runner.temp }}/upstream-plan/
           merge-multiple: true
-      - name: 快进上游候选分支
+      - name: 快进同步分支并确认 PR
         env:
           DAWN_UPSTREAM_GIT_TOKEN: ${{ github.token }}
-          PREVIOUS_BASE: ${{ needs.generate.outputs.base }}
-        run: python3 lib/upstream-snapshot.py publish "$RUNNER_TEMP/upstream-candidate" --base "$PREVIOUS_BASE"
+        run: python3 -I lib/upstream-snapshot.py publish "$RUNNER_TEMP/upstream-plan"

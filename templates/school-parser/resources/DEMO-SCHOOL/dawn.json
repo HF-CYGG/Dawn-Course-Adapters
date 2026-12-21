@@ -1,0 +1,14 @@
+{
+  "aliases": ["样例校"],
+  "adapters": {
+    "DEMO-WEB": {
+      "captureKind": "qiangzhi_grid_json",
+      "studentType": "本科生",
+      "status": "trial",
+      "capturePathPrefixes": ["/timetable"],
+      "evidenceUrl": "https://school.invalid/guide",
+      "entryCheckedOn": "2026-12-21",
+      "parserCheckedOn": "2026-12-21"
+    }
+  }
+}

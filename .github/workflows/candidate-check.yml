@@ -9,18 +9,50 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
+      - name: 核对首次迁移无执行授权
+        if: >-
+          github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+          github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git -c http.followRedirects=false fetch --quiet --depth=1 --no-tags --no-recurse-submodules -- \
+            https://github.com/HF-CYGG/Dawn-Course-Adapters.git "$PR_BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$PR_BASE"
+          if git cat-file -e "$PR_BASE:.github/workflows/signed-index-check.yml" 2>/dev/null; then
+            exit 0
+          fi
+          # 可信门禁尚未进入 main，只能由维护者审查尚无执行授权的首次迁移。
+          indexes="$(git ls-tree "$GITHUB_SHA" -- index/school_index.json index/school_index.sig.json)"
+          git ls-tree -r -z --name-only "$GITHUB_SHA" -- resources > "$RUNNER_TEMP/adapters-bootstrap-paths"
+          if [ -n "$indexes" ] ||
+             grep -zE '(^|/)dawn\.json$' "$RUNNER_TEMP/adapters-bootstrap-paths" >/dev/null; then
+            echo '::error::首次迁移 PR 须保持两份签名索引及 Dawn 执行声明缺席。'
+            exit 1
+          fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
           package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: 安装现有构建依赖
+        run: |
+          python -m pip install --only-binary=:all: --no-deps PyYAML==6.0.2
       - run: node static.mjs check-reviewed
+      - name: 提取固定 Git 提交的回放输入
+        run: node scripts.mjs replay-plan "$GITHUB_SHA" "$RUNNER_TEMP/adapters-replay.json"
       - name: 离线回放并运行测试
         shell: bash
         run: |
@@ -30,9 +62,22 @@ jobs:
             sudo unshare --net -- /usr/bin/setpriv \
               --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
               /usr/bin/env -i PATH=/usr/bin:/bin "$node_bin" \
-              --permission --allow-fs-read="$GITHUB_WORKSPACE" "$@"
+              --permission --allow-fs-read="$GITHUB_WORKSPACE" --allow-fs-read="$RUNNER_TEMP/adapters-replay.json" "$@"
           }
-          offline_node scripts.mjs check
+          offline_node scripts.mjs replay "$RUNNER_TEMP/adapters-replay.json"
           offline_node --experimental-test-isolation=none --test test/*.test.mjs
       - name: 验证上游候选快照
-        run: python3 -B -m unittest discover -s test -p upstream_snapshot_test.py -v
+        run: python -B -m unittest discover -s test -p upstream_snapshot_test.py -v
+
+  # 保留既有必需状态。独立签名状态由默认分支的 workflow_run 作业报告。
+  check:
+    if: always()
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 汇总低权限检查
+        env:
+          REPLAY_RESULT: ${{ needs.replay.result }}
+        shell: bash
+        run: test "$REPLAY_RESULT" = success

@@ -1,67 +1,148 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-    adaptersManifestName, buildAdaptersBundle, openAdaptersManifest, readAdaptersObjects, readEntry, readSources,
+    adaptersDirectoryName, adaptersManifestName, assertMatchesSources, buildAdaptersBundle, checkSignedTransition,
+    nextRevision, openAdaptersManifest, readAdaptersObjects, readSignedIndex,
 } from '../lib/adapters-bundle.mjs';
-import { promoteAdapters } from '../lib/adapters-publish.mjs';
 import { replayEntry, validateCourses } from '../lib/adapters-replay.mjs';
-import { gridKind, validateAdapter, validateCaptureKind, validateDirectory, validateSource } from '../lib/adapters-schema.mjs';
+import {
+    gridKind, validateAdapter, validateCaptureKind, validateDirectory, validateParserPath, validateSource,
+} from '../lib/adapters-schema.mjs';
+import { validateRegistration } from '../lib/adapters-source.mjs';
 import { jsonBytes, sealEnvelope, sha256 } from '../lib/protocol.mjs';
 
 const now = 1_800_000_000;
-const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2_048 });
-const template = fileURLToPath(new URL('../templates/school-parser/', import.meta.url));
-const entry = await readEntry(template, { demo: true });
+const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const asset = (path) => readFileSync(new URL('../templates/school-parser/resources/DEMO-SCHOOL/' + path, import.meta.url));
+const sourceBytes = asset('parser.js');
+const origin = 'https://school.invalid';
+const entry = {
+    id: 'demo-web',
+    school: { id: 'demo-school', name: '合成示例学校', aliases: ['样例校'] },
+    adapter: {
+        id: 'demo-web', schoolId: 'demo-school', name: '强智网格示例', studentType: '本科生',
+        provider: 'QIANGZHI', mode: 'web', status: 'trial', loginUrl: origin + '/login',
+        loginOrigins: [origin], captureOrigins: [origin], capturePathPrefixes: ['/timetable'],
+        evidenceUrl: origin + '/guide', entryCheckedOn: '2026-12-21', parserCheckedOn: '2026-12-21',
+    },
+    captureKind: gridKind,
+    scriptPath: 'resources/DEMO-SCHOOL/parser.js',
+    bytes: sourceBytes,
+    source: sourceBytes.toString('utf8'),
+    fixtures: [{
+        inputName: 'basic.input.json',
+        input: asset('fixtures/DEMO-WEB/basic.input.json').toString('utf8'),
+        expected: asset('fixtures/DEMO-WEB/basic.expected.json').toString('utf8'),
+    }],
+};
 
-function bundle(revision, entries = [entry], issuedAt = now, lifetimeSeconds = 120) {
-    const candidate = buildAdaptersBundle({ settings: { revision, lifetimeSeconds }, entries }, issuedAt);
+function bundle(revision, entries = [entry], issuedAt = now) {
+    const candidate = buildAdaptersBundle(entries, revision, issuedAt);
     return { ...candidate, envelope: sealEnvelope(candidate.payload, privateKey) };
 }
 
-function directoryOf(candidate) {
-    return JSON.parse(candidate.objects.get(candidate.payload.resources.directory.path));
-}
+const directoryOf = (candidate) => candidate.directory;
+const fileReader = (sample) => (path) =>
+    path === adaptersManifestName ? sample.envelope : sample.objects.get(path) ?? null;
 
-test('脚本清单用原字节标准信封签发，目录和对象绑定采集形态以及学校', async () => {
-    const sample = bundle(2);
+test('固定路径的 v2 信封绑定目录与脚本原始 UTF-8 字节', async () => {
+    const bytes = Buffer.concat([entry.bytes, Buffer.from('\r\n// 保留原始换行\r\n')]);
+    const sample = bundle(2, [{ ...entry, bytes }]);
     const wrapper = JSON.parse(sample.envelope);
     assert.deepEqual(Object.keys(wrapper).sort(), ['payload', 'signature']);
     assert(Buffer.from(wrapper.payload, 'base64').equals(jsonBytes(sample.payload)));
     assert.equal(Buffer.from(wrapper.signature, 'base64').toString('base64'), wrapper.signature);
+    assert.equal(sample.payload.schemaVersion, 2);
+    assert.equal(sample.payload.resources.directory.path, adaptersDirectoryName);
     assert.deepEqual(openAdaptersManifest(sample.envelope, publicKey, now), sample.payload);
-    assert.deepEqual(await readAdaptersObjects(sample.payload, (path) => sample.objects.get(path)), sample.objects);
-    const [binding] = directoryOf(sample).parserObjects;
+    assert.deepEqual(await readAdaptersObjects(sample.payload, fileReader(sample)), sample.objects);
+    const [binding] = sample.directory.parserObjects;
+    assert.equal(binding.path, entry.scriptPath);
     assert.equal(binding.captureKind, gridKind);
-    assert.equal(binding.sha256, sha256(sample.objects.get(binding.path)));
-    assert.equal(binding.size, sample.objects.get(binding.path).length);
+    assert.equal(binding.size, bytes.length);
+    assert.equal(binding.sha256, sha256(bytes));
+    assert(sample.objects.get(binding.path).equals(bytes));
     await assert.rejects(readAdaptersObjects(sample.payload, (path) =>
-        path === binding.path ? Buffer.from('替换正文') : sample.objects.get(path)), /大小、摘要不匹配/u);
-
-    const parser = JSON.parse(sample.objects.get(binding.path));
-    const changed = jsonBytes({ ...parser, schoolId: 'another-school' });
-    const changedBinding = { ...binding, path: 'objects/' + sha256(changed) + '.json', sha256: sha256(changed), size: changed.length };
-    const changedDirectory = jsonBytes({ ...directoryOf(sample), parserObjects: [changedBinding] });
-    const dirHash = sha256(changedDirectory);
-    const invalid = {
-        ...sample.payload, resources: { directory: { path: 'objects/' + dirHash + '.json', sha256: dirHash, size: changedDirectory.length } },
-    };
-    await assert.rejects(readAdaptersObjects(invalid, (path) =>
-        path === changedBinding.path ? changed : changedDirectory), /作用域不匹配/u);
+        path === binding.path ? Buffer.from(bytes.toString().replaceAll('\r\n', '\n')) : sample.objects.get(path)),
+    /大小、摘要不匹配/u);
+    assert.throws(() => assertMatchesSources([entry], sample), /执行目录不一致/u);
 });
 
-test('拒绝过期、超前签发、非标准 Base64 和有额外字段的脚本清单', () => {
+test('固定资源路径拒绝编码、翻越、额外层级、反斜线与非法标识', () => {
+    validateParserPath('resources/Alnum_123/Parser-2.1.js');
+    for (const path of [
+        'resources/a/%2f.js', 'resources/../a.js', 'resources/a/sub/p.js', 'resources/a/../p.js',
+        'resources/a\\p.js', 'resources/-a/p.js', 'resources/a/.p.js', 'resources/a/P.JS',
+        'resources/a/p.js?x', 'resources/a/p.js\n', '/resources/a/p.js',
+    ]) assert.throws(() => validateParserPath(path), /路径无效/u);
+});
+
+test('作息声明可引用校内 JSON 和 YAML 文件，拒绝跨目录或脚本路径', () => {
+    const row = {
+        adapter_id: 'DEMO-WEB', adapter_name: '示例教务', category: 'BACHELOR_AND_ASSOCIATE',
+        asset_js_path: 'parser.js', import_url: origin + '/login', maintainer: 'Dawn Course', description: '合成示例',
+    };
+    for (const path of ['time_schemes.json', 'schedules/campus.json', 'campus.yaml', 'campus.yml']) {
+        validateRegistration({ ...row, time_schemes_file: path });
+    }
+    for (const path of ['../campus.json', '/campus.json', 'schedules/%2e%2e/campus.json', 'schedules\\campus.json', 'parser.js']) {
+        assert.throws(() => validateRegistration({ ...row, time_schemes_file: path }), /作息文件相对路径无效/u);
+    }
+});
+
+test('拒绝过期、超前签发、非标准 Base64 和额外字段', () => {
     const sample = bundle(7);
-    assert.throws(() => openAdaptersManifest(sample.envelope, publicKey, now + 120), /已过期/u);
+    assert.throws(() => openAdaptersManifest(sample.envelope, publicKey, now + 30 * 86400), /已过期/u);
     assert.equal(openAdaptersManifest(sample.envelope, publicKey, null).revision, 7);
     assert.throws(() => openAdaptersManifest(bundle(8, [], now + 301).envelope, publicKey, now), /尚未生效/u);
-    assert.throws(() => bundle(8, [], now, 30 * 86_400 + 1), /有效期/u);
+    assert.throws(() => openAdaptersManifest(sealEnvelope({
+        ...sample.payload, expiresAt: sample.payload.expiresAt + 1,
+    }, privateKey), publicKey, now), /有效期/u);
     const wrapper = JSON.parse(sample.envelope);
     assert.throws(() => openAdaptersManifest(jsonBytes({ ...wrapper, signature: wrapper.signature.replace(/=+$/u, '') }),
         publicKey, now), /Base64/u);
     assert.throws(() => openAdaptersManifest(sealEnvelope({ ...sample.payload, apkFloor: {} }, privateKey), publicKey, now),
         /字段/u);
+});
+
+test('启用、更新及撤回使用新签修订，旧信封只在执行目录一致时复用', async () => {
+    const previous = bundle(9);
+    const readBase = fileReader(previous);
+    const missing = () => null;
+    const check = (entries, base, current) => checkSignedTransition(entries, base, current, () => publicKey, now);
+    await check([], missing, missing);
+    await assert.rejects(check([entry], missing, missing), /须回填/u);
+    await check([entry], readBase, readBase);
+    await assert.rejects(check([], readBase, readBase), /执行目录不一致/u);
+    await assert.rejects(check([], readBase, missing), /不可删除/u);
+    await assert.rejects(check([], readBase, fileReader(bundle(8, []))), /高于基线/u);
+    await assert.rejects(check([], readBase, fileReader(bundle(9, []))), /高于基线/u);
+    await check([], readBase, fileReader(bundle(10, [])));
+    assert.equal(nextRevision(previous, 8), 10);
+    assert.equal(nextRevision(previous, now), now);
+    await assert.rejects(readSignedIndex((path) =>
+        path === adaptersManifestName ? previous.envelope : null, () => publicKey, now), /同时存在/u);
+});
+
+test('门禁只允许原样继承已验签的过期基线索引，新签与验证入口仍检查期限', async () => {
+    const previous = bundle(9);
+    const readBase = fileReader(previous);
+    const expiredAt = previous.payload.expiresAt;
+    const check = (entries, read) => checkSignedTransition(entries, readBase, read, () => publicKey, expiredAt);
+    await check([entry], readBase);
+    await assert.rejects(readSignedIndex(readBase, () => publicKey, expiredAt), /已过期/u);
+    await assert.rejects(check([entry], fileReader(bundle(10))), /已过期/u);
+    await check([entry], fileReader(bundle(10, [entry], expiredAt)));
+    await assert.rejects(check([], readBase), /执行目录不一致/u);
+    // 等价 JSON 的信封改写也属于新产物，不能重用旧修订。
+    await assert.rejects(check([entry], (path) => path === adaptersManifestName
+        ? Buffer.concat([previous.envelope, Buffer.from('\n')]) : readBase(path)), /高于基线/u);
+    for (const altered of [adaptersDirectoryName, entry.scriptPath]) {
+        await assert.rejects(check([entry], (path) => path === altered
+            ? Buffer.concat([readBase(path), Buffer.from('\n')]) : readBase(path)), /大小、摘要不匹配/u);
+    }
 });
 
 test('全量映射可为空，每个活跃适配器须有且只有一个匹配脚本', () => {
@@ -88,11 +169,15 @@ test('新校只接受同源强智网格，正方保留泰山的既有来源与�
     const origin = 'https://jw.tskjxy.edu.cn';
     const taishan = {
         ...entry.adapter, id: 'tskjxy-web', schoolId: 'taishan-university-of-science-and-technology',
+        studentType: 'undergraduate', campus: '校本部',
         provider: 'ZF', loginUrl: origin + '/', loginOrigins: [origin], captureOrigins: [origin],
         capturePathPrefixes: ['/kbcx/', '/jwglxt/kbcx/'],
     };
     validateAdapter(taishan);
     validateCaptureKind(taishan, 'zhengfang_v9');
+    for (const scope of [{ studentType: 'postgraduate' }, { campus: '其他校区' }, { campus: undefined }]) {
+        assert.throws(() => validateCaptureKind({ ...taishan, ...scope }, 'zhengfang_v9'), /学生身份和校区不可替换/u);
+    }
     assert.throws(() => validateCaptureKind({ ...taishan, loginUrl: 'https://other.invalid/' }, 'zhengfang_v9'), /入口不可替换/u);
     assert.throws(() => validateCaptureKind({ ...taishan, capturePathPrefixes: ['/other'] }, 'zhengfang_v9'), /路径不可替换/u);
     assert.throws(() => validateCaptureKind(taishan, gridKind), /QIANGZHI/u);
@@ -122,40 +207,37 @@ test('学校入口校验拒绝 JVM URI 不接受的原始路径和查询字符',
     assert.equal(adapter.evidenceUrl, evidenceUrl);
 });
 
-test('合成强智投影回放得到精确课程结果，拒绝错误输出和非 parser 入口', async () => {
-    assert.equal(await replayEntry(entry), 1);
-    await assert.rejects(replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return []; }' }), /结果不能为空/u);
+test('合成强智投影回放得到精确课程结果，拒绝错误输出和非 parser 入口', () => {
+    assert.equal(replayEntry(entry), 1);
+    assert.throws(() => replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return []; }' }), /结果不能为空/u);
     assert.throws(() => validateSource('\uFEFF' + entry.source), /UTF-8/u);
     assert.throws(() => validateSource(' \n'), /UTF-8/u);
-    await assert.rejects(replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return fetch(input); }' }), /fetch is not defined/u);
-    await assert.rejects(replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return parseWeeks(input); }' }),
+    assert.throws(() => replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return fetch(input); }' }), /fetch is not defined/u);
+    assert.throws(() => replayEntry({ ...entry, source: 'function scheduleHtmlParser(input) { return parseWeeks(input); }' }),
         /parseWeeks is not defined/u);
-    await assert.rejects(readEntry(template), /仅供演示/u);
-    const production = await readSources(fileURLToPath(new URL('../adapters/', import.meta.url)));
-    assert(production.entries.every((row) => row.school.id !== entry.school.id));
 });
 
-test('宿主入口守卫拒绝全局备用入口，保留局部辅助逻辑', async () => {
+test('宿主入口守卫拒绝全局备用入口，保留局部辅助逻辑', () => {
     for (const name of ['scheduleHtmlProvider', 'scheduleTimer', 'parse', 'run', 'extractTermOptions', 'navigateToSchedule', 'detectPageState']) {
         const source = entry.source + '\nconst ' + name + ' = false;';
-        await assert.rejects(replayEntry({ ...entry, source }), /不支持的宿主入口/u);
+        assert.throws(() => replayEntry({ ...entry, source }), /不支持的宿主入口/u);
     }
-    await assert.rejects(replayEntry({ ...entry, source: 'const scheduleHtmlParser = () => []; ' }), /不支持的宿主入口/u);
+    assert.throws(() => replayEntry({ ...entry, source: 'const scheduleHtmlParser = () => []; ' }), /不支持的宿主入口/u);
     const source = entry.source
         .replace('function scheduleHtmlParser(input) {', 'globalThis.scheduleHtmlParser = async function parser(input) {')
         .replace('const { data } = JSON.parse(input);', 'const parse = JSON.parse;\nconst { data } = parse(input);')
         .replace('return JSON.stringify(courses);', 'return courses;');
-    assert.equal(await replayEntry({ ...entry, source }), 1);
+    assert.equal(replayEntry({ ...entry, source }), 1);
     const broken = entry.source.replace('return JSON.stringify(courses);',
         'return JSON.stringify(courses).replace("[53]", "[53.0]");');
-    await assert.rejects(replayEntry({ ...entry, source: broken }), /JSON 格式无效/u);
+    assert.throws(() => replayEntry({ ...entry, source: broken }), /JSON 格式无效/u);
 });
 
-test('回放拒绝顶层 data 与有效 courses 并存的包装对象', async () => {
+test('回放拒绝顶层 data 与有效 courses 并存的包装对象', () => {
     const mixed = '{data: [{name: "占位"}], result: {courses}}';
     for (const result of [mixed, 'JSON.stringify(' + mixed + ')', '{toJSON() { return courses; }}']) {
         const source = entry.source.replace('return JSON.stringify(courses);', 'return ' + result + ';');
-        await assert.rejects(replayEntry({ ...entry, source }), /结果须为课程数组/u);
+        assert.throws(() => replayEntry({ ...entry, source }), /结果须为课程数组/u);
     }
 });
 
@@ -189,85 +271,12 @@ test('课表验证对齐字段、周节次、条数及离散课程展开上限',
     assert.throws(() => validateCourses(Array(4).fill(split)), /课程拆分后超过 2000 条/u);
 });
 
-test('签发链只校验 parser 文本并原样签入对象', async () => {
+
+test('签发数据链可处理原始 JS，回放才执行解析入口', async () => {
     const source = 'throw new Error("签发作业不得运行 parser");\n' + entry.source;
-    const signed = bundle(1, [{ ...entry, source }]);
+    const signed = bundle(3, [{ ...entry, bytes: Buffer.from(source) }]);
     const payload = openAdaptersManifest(signed.envelope, publicKey, now);
-    const objects = await readAdaptersObjects(payload, (path) => signed.objects.get(path));
-    const [binding] = directoryOf(signed).parserObjects;
-    assert.equal(JSON.parse(objects.get(binding.path)).source, source);
-    await assert.rejects(replayEntry({ ...entry, source }), /签发作业不得运行 parser/u);
-});
-
-function fakeMirrors(initial = [null, null], { corrupt = '' } = {}) {
-    const events = [];
-    const mirrors = ['github', 'cnb'].map((id, index) => {
-        const publicRoot = 'https://' + id + '.invalid/';
-        const files = new Map([['static-origin.txt', Buffer.from('dawn-course-static ' + id + '\n')]]);
-        if (initial[index]) {
-            files.set(adaptersManifestName, initial[index].envelope);
-            for (const [path, bytes] of initial[index].objects) files.set(path, bytes);
-        }
-        return {
-            config: { id, publicRoot }, files,
-            async read(path) { return files.get(path) ?? null; },
-            async requireStableHead() {},
-            async write(changes) {
-                for (const [path, bytes] of changes) {
-                    events.push(['write', id, path]);
-                    files.set(path, bytes);
-                }
-            },
-        };
-    });
-    async function fetcher(url, options) {
-        assert.equal(options.credentials, 'omit');
-        const mirror = mirrors.find((site) => site.config.publicRoot === url.origin + '/');
-        const path = url.pathname.slice(1);
-        events.push(['anonymous', mirror.config.id, path]);
-        const bytes = mirror.files.get(path);
-        if (bytes && path === corrupt && mirror.config.id === 'cnb') return new Response(Buffer.alloc(bytes.length));
-        return bytes ? new Response(bytes) : new Response(null, { status: 404 });
-    }
-    const apply = (candidate) => promoteAdapters(candidate, mirrors, publicKey, { fetcher, retryDelay: 0, clock: () => now });
-    return { mirrors, events, apply };
-}
-
-test('所有对象先匿名核验，之后才推广清单；同一签名产物重复运行没有写入', async () => {
-    const sample = bundle(2);
-    assert(bundle(2).envelope.equals(sample.envelope));
-    const { mirrors, events, apply } = fakeMirrors();
-    await apply(sample);
-    const firstWrite = events.findIndex(([action, , path]) => action === 'write' && path === adaptersManifestName);
-    for (const mirror of mirrors) {
-        for (const path of sample.objects.keys()) {
-            assert(events.slice(0, firstWrite).some(([action, id, observed]) =>
-                action === 'anonymous' && id === mirror.config.id && observed === path));
-        }
-        assert(mirror.files.get(adaptersManifestName).equals(sample.envelope));
-    }
-    const count = events.filter(([action]) => action === 'write').length;
-    await apply(sample);
-    assert.equal(events.filter(([action]) => action === 'write').length, count);
-});
-
-test('已过期历史阻挡回退和同修订冲突，撤回保留不可变旧对象', async () => {
-    const previous = bundle(9, [entry], now - 200);
-    const { mirrors, events, apply } = fakeMirrors([previous, previous]);
-    await assert.rejects(apply(bundle(8)), /修订回退/u);
-    await assert.rejects(apply(bundle(9)), /同修订内容冲突/u);
-    assert(!events.some(([action]) => action === 'write'));
-    const withdrawal = bundle(10, []);
-    await apply(withdrawal);
-    for (const mirror of mirrors) {
-        assert(mirror.files.get(adaptersManifestName).equals(withdrawal.envelope));
-        for (const [path, bytes] of previous.objects) assert(mirror.files.get(path).equals(bytes));
-    }
-});
-
-test('任一站点的对象未通过匿名验活时，各站均不推广签名清单', async () => {
-    const sample = bundle(2);
-    const { mirrors, apply } = fakeMirrors(undefined, { corrupt: sample.payload.resources.directory.path });
-    await assert.rejects(apply(sample), /匿名字节核验失败/u);
-    assert(mirrors.every((mirror) => !mirror.files.has(adaptersManifestName)));
+    const objects = await readAdaptersObjects(payload, fileReader(signed));
+    assert.equal(objects.get(entry.scriptPath).toString('utf8'), source);
+    assert.throws(() => replayEntry({ ...entry, source }), /签发作业不得运行 parser/u);
 });

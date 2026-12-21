@@ -1,0 +1,154 @@
+name: 校验教务签名索引
+
+on:
+  workflow_run:
+    workflows: [检查 Android 静态候选]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  gate:
+    if: >-
+      github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/candidate-check.yml'
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      number: ${{ steps.target.outputs.number }}
+      merge: ${{ steps.target.outputs.merge }}
+      outcome: ${{ steps.index.outcome }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          repository: HF-CYGG/Dawn-Course-Adapters
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: 定位唯一当前 PR 并校验合并树
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+          RUN_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$RUN_HEAD" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ &&
+                  "$RUN_REPO_ID" =~ ^[1-9][0-9]*$ && -n "$RUN_OWNER" ]] ||
+             ! git check-ref-format "refs/heads/$RUN_BRANCH"; then
+            echo '::error::跑次缺少可核对的源仓库、分支或 HEAD。'
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+          # Fork 跑次可能没有关联 PR。先跨目标分支确定唯一身份，再要求其当前目标为 main。
+          if ! number="$(gh api --method GET --paginate --slurp 'repos/HF-CYGG/Dawn-Course-Adapters/pulls' \
+            -f state=open -F per_page=100 -f head="$RUN_OWNER:$RUN_BRANCH" |
+            jq -er --arg head "$RUN_HEAD" --arg branch "$RUN_BRANCH" --arg repo "$RUN_REPO_ID" \
+              --arg base "$GITHUB_SHA" --slurpfile event "$GITHUB_EVENT_PATH" '
+              ($event[0].workflow_run.pull_requests // []) as $linked
+              | [ .[][] | select(
+                  .state == "open" and (.head.repo.id | tostring) == $repo
+                  and .head.ref == $branch and .head.sha == $head
+                  and (.number as $candidate | ($linked | length) == 0 or any($linked[];
+                    .number == $candidate and .head.sha == $head and .base.sha == $base))
+                ) ]
+              | select(length == 1) | .[0]
+              | select(.base.repo.full_name == "HF-CYGG/Dawn-Course-Adapters" and .base.ref == "main" and .base.sha == $base)
+              | .number
+            ')"; then
+            echo '::error::跑次无法定位到唯一、未移动且基于当前 main 的开放 PR。'
+            exit 1
+          fi
+          [[ "$number" =~ ^[1-9][0-9]{0,9}$ ]]
+
+          # 只取 Git 对象。工作目录始终是默认分支工具，签名门禁不运行 PR 文件。
+          if ! git -c http.followRedirects=false fetch --quiet --depth=2 --no-tags --no-recurse-submodules -- \
+            https://github.com/HF-CYGG/Dawn-Course-Adapters.git \
+            'refs/heads/main:refs/dawn-gate/base' \
+            "refs/pull/$number/head:refs/dawn-gate/head" \
+            "refs/pull/$number/merge:refs/dawn-gate/merge"; then
+            echo '::error::当前 PR 缺少可校验的合并提交。'
+            exit 1
+          fi
+          merge="$(git rev-parse --verify refs/dawn-gate/merge)"
+          if [ "$(git rev-parse refs/dawn-gate/base)" != "$GITHUB_SHA" ] ||
+             [ "$(git rev-parse refs/dawn-gate/head)" != "$RUN_HEAD" ] ||
+             [ "$(git show -s --format=%P "$merge")" != "$GITHUB_SHA $RUN_HEAD" ]; then
+            echo '::error::PR 或 main 已移动，或合并提交未绑定同一 base 和 head。'
+            exit 1
+          fi
+          printf 'number=%s\nmerge=%s\n' "$number" "$merge" >> "$GITHUB_OUTPUT"
+          printf 'PR #%s · HEAD %s · main %s · merge %s\n' \
+            "$number" "$RUN_HEAD" "$GITHUB_SHA" "$merge" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: 安装现有构建依赖
+        run: |
+          python -m pip install --only-binary=:all: --no-deps PyYAML==6.0.2
+      - name: 从固定 Git Blob 验证执行目录
+        id: index
+        env:
+          MERGE: ${{ steps.target.outputs.merge }}
+          DAWN_ADAPTERS_VERIFY_PUBLIC_KEY: ${{ vars.DAWN_ADAPTERS_VERIFY_PUBLIC_KEY }}
+        run: node scripts.mjs gate "$GITHUB_SHA" "$MERGE"
+
+  report:
+    needs: gate
+    if: >-
+      always() && !cancelled() && needs.gate.outputs.merge != '' &&
+      (needs.gate.outputs.outcome == 'success' || needs.gate.outputs.outcome == 'failure')
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 向实际验过的合并提交报告独立状态
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.gate.outputs.number }}
+          MERGE: ${{ needs.gate.outputs.merge }}
+          GATE_RESULT: ${{ needs.gate.result }}
+          RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]{0,9}$ && "$MERGE" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          repo='repos/HF-CYGG/Dawn-Course-Adapters'
+          if ! gh api "$repo/pulls/$PR_NUMBER" |
+            jq -e --arg head "$RUN_HEAD" --arg branch "$RUN_BRANCH" --arg repo "$RUN_REPO_ID" \
+              --arg base "$GITHUB_SHA" --arg merge "$MERGE" '
+              .state == "open" and .base.repo.full_name == "HF-CYGG/Dawn-Course-Adapters"
+              and .base.ref == "main" and .base.sha == $base
+              and (.head.repo.id | tostring) == $repo and .head.ref == $branch and .head.sha == $head
+              and .merge_commit_sha == $merge
+            ' >/dev/null ||
+             [ "$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')" != "$GITHUB_SHA" ]; then
+            echo '::error::PR 或 main 已移动，验收结果不会发布到失效提交。'
+            exit 1
+          fi
+          state=failure
+          description='Dawn signed index does not match this merge'
+          if [ "$GATE_RESULT" = success ]; then
+            state=success
+            description='Dawn signed index verified for this merge'
+          fi
+          gh api --method POST "$repo/statuses/$MERGE" \
+            -f context='dawn/signed-index' -f state="$state" -f description="$description" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null

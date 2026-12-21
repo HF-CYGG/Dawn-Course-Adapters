@@ -1,39 +1,25 @@
 # Dawn Course 教务适配
 
-本仓通过 PR 收录校级课表解析脚本。仓库已公开。完成签发、镜像和 App 配置后，App 从[同仓静态发布分支](https://raw.githubusercontent.com/HF-CYGG/Dawn-Course-Adapters/refs/heads/candidate-static/)读取 `scripts-v1.json` 和 `objects/<sha256>.json`，验签后在本地解析已采集的课表投影。
+Dawn Course 从[适配仓 main 的公开根路径](https://raw.githubusercontent.com/HF-CYGG/Dawn-Course-Adapters/refs/heads/main/)读取签名清单和学校 parser，在本地解析已采集的课表投影。
 
-## 上游候选
+## 贡献一所学校
 
-[`main` 的同步工作流](.github/workflows/sync-upstream.yml)每天北京时间 05:30（UTC 21:30）锁定拾光和轻屿仓库的 `main`，也可手动触发。通过双源校验且内容有变化时，工作流将快照写入 `upstream-candidates` 分支的 `upstream/`。其中的浏览器脚本、目录和变更报告只供维护者审阅。
+1. 打开[教务适配 Issue 表单](https://github.com/HF-CYGG/Dawn-Course-Adapters/issues/new?template=school-adapter.yml)，选择「新增学校」或「修复适配」，填写学校全名与公开教务入口。
+2. 在待处理 Issue 评论精确的 `/claim`。工作流会把无人认领的开放适配 Issue 指派给评论者。公开贡献者无需仓库写权限，管理员可以在 GitHub 调整负责人。
+3. 以 `main` 为基线创建普通分支。外部贡献者从 Fork 提交。参考[学校模板](templates/school-parser)，更新对应学校的索引、适配登记、Dawn 编配与合成夹具。
+4. 按[联调步骤](docs/脚本发布运维.md#审阅和联调)回放合成夹具，提交关联 Issue 的 PR，填写实际自测、夹具路径和核实日期。通过检查及审查后合入 `main`。
 
-维护者按下方流程将符合 App 采集契约的候选改写成适配器，提交 PR 并通过回放后，由受保护的 `main` 签发。
+## 每日双源同步
 
-## 贡献适配
+[同步工作流](.github/workflows/sync-upstream.yml)每天北京时间 05:30（前一日 UTC 21:30）读取拾光与轻屿的 `main`。拾光作为共有登记基准，轻屿补充独有适配。同步 PR 将无冲突的登记与原件写入 `index/root_index.yaml` 和 `resources/<folder>/`，差异与上游撤回记录在 `upstream/report.json`。浏览器原件须经 Dawn 编配、回放及审核才进入执行目录。
 
-1. 先建 [Issue](https://github.com/HF-CYGG/Dawn-Course-Adapters/issues/new/choose)，选择「新增学校」或「适配失效」，提供公开官网入口和证据。
-2. 使用 **Node.js 22**。从 [templates/school-parser](templates/school-parser) 复制到新的 `adapters/<schoolId>/<adapterId>/`，将示例资料替换为已核实的学校资料，两个目录名须与 ID 一致。
-3. 在 `adapter.json` 填写 `{school, adapter, captureKind}`，在 `parser.js` 实现自包含的 `scheduleHtmlParser(input)`。`fixtures/<场景>.input.json` 放合成投影，搭配同名 `.expected.json` 课程数组。夹具、Issue 和 PR 只放公开资料与合成数据。
-4. 自测后提交关联 Issue 的 PR。需要发布时，同一 PR 提高 [adapters/release.json](adapters/release.json) 的修订号。
+同步使用仓库的 `GITHUB_TOKEN`。目前仓库未允许 Actions 建 PR。管理员须另行授权在 **Settings → Actions → General → Workflow permissions** 启用 **Allow GitHub Actions to create and approve pull requests**，保留默认只读。维护者在同步 PR 中批准对应的检查运行。详见[脚本发布运维](docs/脚本发布运维.md)。[GitHub Actions 仓库设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) · [内置令牌触发规则](https://docs.github.com/en/actions/concepts/security/github_token)
 
-v1 parser 只返回课程数组或该数组的 JSON 字符串。
+## 来源与许可
 
-```powershell
-# 在仓库根目录执行，换成要提交的学校和适配器 ID。
-New-Item -ItemType Directory -Force adapters/my-school | Out-Null
-Copy-Item -Recurse templates/school-parser adapters/my-school/my-web
-# 修改 adapter.json、parser.js 和合成夹具后再检查。
-node scripts.mjs check
-node --test
-```
+Dawn 自有源码采用 GPL-3.0，见[根许可证](LICENSE)。感谢拾光和轻屿维护者，复用原件沿用对应的上游许可，原始编号、维护者和来源路径一并保留。两仓共用的根 MIT 版权与许可声明见 [upstream-MIT.txt](LICENSES/upstream-MIT.txt)。
 
-首版新校支持强智 `qiangzhi_grid_json`，输入为 `{data:[{row,col,text}]}`。正方 `zhengfang_v9` 的 `{kbList:[...]}` 仅供 APK 内置泰山适配器复用。App 负责登录、限定采集范围并核对学期。
+- 拾光课表仓库。[上游仓库](https://github.com/ShiGuangSchedule/shiguang_warehouse) · [原始许可证](https://github.com/ShiGuangSchedule/shiguang_warehouse/blob/main/LICENSE)
+- 轻屿课表仓库。[上游仓库](https://github.com/Mutx163/qingyu_warehouse) · [原始许可证](https://github.com/Mutx163/qingyu_warehouse/blob/main/LICENSE)
 
-在仓库根目录生成联调包并验签。
-
-```powershell
-New-Item -ItemType Directory -Force out | Out-Null
-node scripts.mjs demo out/adapters-demo
-node scripts.mjs verify out/adapters-demo/bundle out/adapters-demo/public-key.spki.b64
-```
-
-合并后由受保护的 `main` [签发教务脚本](.github/workflows/scripts-publish.yml)，发布默认关闭。见[脚本发布运维](docs/脚本发布运维.md)和 [APK 与静态资料运维](docs/Android%20静态候选运维.md)。
+APK 静态候选流程见 [APK 与静态资料运维](docs/Android%20静态候选运维.md)。

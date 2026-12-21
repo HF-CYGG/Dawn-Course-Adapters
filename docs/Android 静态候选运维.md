@@ -1,6 +1,6 @@
 # Dawn Course Android 静态候选分发
 
-使用 Node.js 22 和 Git。此流程管理 `static-android-v1.json` 引用的目录、教务指纹、修正规则和可选 APK 下载元数据。同一分支的 `scripts-v1.json` 由独立流程管理，见[脚本发布运维](脚本发布运维.md)。
+使用 Node.js 22 和 Git。此流程管理 `static-android-v1.json` 引用的目录、教务指纹、修正规则和可选 APK 下载元数据。教务脚本由适配仓 `main` 独立分发，见[脚本发布运维](脚本发布运维.md#签发)。
 
 ## 本地试点与 Android 联调
 
