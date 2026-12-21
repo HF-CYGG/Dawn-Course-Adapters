@@ -1,0 +1,6 @@
+# 复制学校条目到仓库的 index/root_index.yaml，再将原资源目录复制到 resources/。
+schools:
+  - id: DEMO-SCHOOL
+    name: 合成示例学校
+    initial: S
+    resource_folder: DEMO-SCHOOL

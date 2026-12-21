@@ -1,0 +1,67 @@
+name: 认领教务适配
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  claim:
+    if: >-
+      github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+      github.event.repository.private == false && !github.event.issue.pull_request &&
+      github.event.comment.body == '/claim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: school-adapter-claim-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - name: 从评论事件读取认领人
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const { readFileSync } = require('node:fs');
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+
+          async function claim() {
+            const { repository, issue, comment } = event;
+            if (repository.full_name !== 'HF-CYGG/Dawn-Course-Adapters' || repository.private !== false ||
+                issue.pull_request || comment.body !== '/claim' || comment.user.type !== 'User' ||
+                !Number.isSafeInteger(issue.number) || issue.number <= 0 ||
+                event.sender.id !== comment.user.id) return;
+
+            const url = 'https://api.github.com/repos/HF-CYGG/Dawn-Course-Adapters/issues/' + issue.number;
+            const headers = {
+              Authorization: 'Bearer ' + process.env.GH_TOKEN,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+            };
+            // 排队之后读取实时指派。使用追加接口，避免覆盖管理员同时添加的人。
+            const current = await fetch(url, { headers, redirect: 'error' });
+            if (!current.ok) throw new Error('读取 Issue 失败（HTTP ' + current.status + '）');
+            const latest = await current.json();
+            if (latest.pull_request || latest.state !== 'open' || latest.locked ||
+                !latest.title.startsWith('[教务适配] ') || latest.assignees.length !== 0) return;
+
+            const response = await fetch(url + '/assignees', {
+              method: 'POST', headers, redirect: 'error',
+              body: JSON.stringify({ assignees: [comment.user.login] }),
+            });
+            if (!response.ok) throw new Error('认领失败（HTTP ' + response.status + '）');
+            const assigned = await response.json();
+            if (!assigned.assignees.some(user => user.id === comment.user.id)) {
+              throw new Error('GitHub 未将评论者设为负责人');
+            }
+            console.log('已认领教务适配 Issue #' + issue.number);
+          }
+
+          claim().catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE

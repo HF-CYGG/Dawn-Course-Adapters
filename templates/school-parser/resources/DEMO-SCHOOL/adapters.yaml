@@ -1,0 +1,8 @@
+adapters:
+  - adapter_id: DEMO-WEB
+    adapter_name: 强智网格示例
+    category: BACHELOR_AND_ASSOCIATE
+    asset_js_path: parser.js
+    import_url: https://school.invalid/login
+    maintainer: Dawn Course
+    description: 仅供本地合成投影回放
