@@ -1,6 +1,12 @@
 # Dawn Course 教务适配
 
-本仓通过 PR 收录校级课表解析脚本。App 从匿名静态镜像的 `candidate-static` 分支读取 `scripts-v1.json` 和 `objects/<sha256>.json`，验签后在本地解析已采集的课表投影。
+本仓通过 PR 收录校级课表解析脚本。仓库已公开。完成签发、镜像和 App 配置后，App 从[同仓静态发布分支](https://raw.githubusercontent.com/HF-CYGG/Dawn-Course-Adapters/refs/heads/candidate-static/)读取 `scripts-v1.json` 和 `objects/<sha256>.json`，验签后在本地解析已采集的课表投影。
+
+## 上游候选
+
+[`main` 的同步工作流](.github/workflows/sync-upstream.yml)每天北京时间 05:30（UTC 21:30）锁定拾光和轻屿仓库的 `main`，也可手动触发。通过双源校验且内容有变化时，工作流将快照写入 `upstream-candidates` 分支的 `upstream/`。其中的浏览器脚本、目录和变更报告只供维护者审阅。
+
+维护者按下方流程将符合 App 采集契约的候选改写成适配器，提交 PR 并通过回放后，由受保护的 `main` 签发。
 
 ## 贡献适配
 

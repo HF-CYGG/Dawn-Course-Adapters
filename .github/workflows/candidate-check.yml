@@ -34,3 +34,5 @@ jobs:
           }
           offline_node scripts.mjs check
           offline_node --experimental-test-isolation=none --test test/*.test.mjs
+      - name: 验证上游候选快照
+        run: python3 -B -m unittest discover -s test -p upstream_snapshot_test.py -v
