@@ -26,17 +26,27 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          repository: HF-CYGG/Dawn-Course
-          ref: 76da49d7e42f9d0ee0052b4dbdb193c5e066e069
-          path: android-upstream-tools
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /feature/import/tools/school-directory.cjs
-            /feature/import/tools/upstream-sync/
-            /app/src/main/assets/school-directory/directory.json
+      - name: 提取固定提交的公开同步工具
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          android_sha=76da49d7e42f9d0ee0052b4dbdb193c5e066e069
+          tools_git="$(mktemp -d "$RUNNER_TEMP/android-upstream-git.XXXXXX")"
+          git init --bare --quiet --template= --object-format=sha1 "$tools_git"
+          GIT_ALLOW_PROTOCOL=https git -C "$tools_git" -c credential.helper= -c http.followRedirects=false \
+            fetch --depth=1 --no-tags --no-recurse-submodules -- https://github.com/HF-CYGG/Dawn-Course.git "$android_sha"
+          test "$(git -C "$tools_git" rev-parse FETCH_HEAD)" = "$android_sha"
+          mkdir android-upstream-tools
+          # 从对象直接导出所需文件，避开旧提交树中缺少配置的子模块。
+          git -C "$tools_git" archive --format=tar "$android_sha" -- \
+            feature/import/tools/school-directory.cjs \
+            feature/import/tools/upstream-sync/identities.json \
+            feature/import/tools/upstream-sync/source_inputs.py \
+            feature/import/tools/upstream-sync/sync.py \
+            feature/import/tools/upstream-sync/warehouse.py \
+            app/src/main/assets/school-directory/directory.json |
+            tar -xf - -C android-upstream-tools
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
