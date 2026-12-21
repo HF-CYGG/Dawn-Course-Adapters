@@ -1,0 +1,9 @@
+/out/
+/release-local/
+/mirrors.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.env*

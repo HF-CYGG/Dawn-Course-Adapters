@@ -1,0 +1,18 @@
+{
+  "kind": "dawn-edu-fingerprints",
+  "schemaVersion": 1,
+  "revision": 2,
+  "expiresAt": "2099-12-31T00:00:00Z",
+  "systems": [{
+    "systemType": "ZF",
+    "displayName": "正方教务",
+    "isThreeMajor": true,
+    "defaultParser": null,
+    "variants": [{
+      "id": "ZF:v9",
+      "isModified": false,
+      "signals": [{"id": "zf.jwglxt", "kind": "route", "value": "jwglxt", "weight": 80, "strong": true}]
+    }]
+  }],
+  "schools": []
+}

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "revision": 2026122001,
+  "schools": [
+    {"id": "synthetic-school", "name": "示例虚构学院", "aliases": ["虚构学院"]}
+  ],
+  "adapters": [
+    {"id": "synthetic-demo", "schoolId": "synthetic-school", "name": "虚构试点", "studentType": "unspecified", "provider": "ZF", "mode": "web", "status": "unavailable"}
+  ]
+}

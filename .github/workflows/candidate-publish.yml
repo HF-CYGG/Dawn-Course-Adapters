@@ -1,0 +1,73 @@
+name: 手动签发 Android 静态候选
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: 已审核的 release/release.json 修订号
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-static-candidate
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: >-
+      github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+      github.ref == 'refs/heads/main' &&
+      vars.DAWN_STATIC_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: candidate-signing
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node static.mjs check release
+      - name: 签发已审核修订
+        env:
+          DAWN_STATIC_EXPECTED_REVISION: ${{ inputs.revision }}
+          DAWN_STATIC_SIGNING_KEY: ${{ secrets.DAWN_STATIC_SIGNING_KEY }}
+          DAWN_STATIC_VERIFY_PUBLIC_KEY: ${{ vars.DAWN_STATIC_VERIFY_PUBLIC_KEY }}
+        run: node static.mjs sign release "$RUNNER_TEMP/android-static-bundle" "$DAWN_STATIC_EXPECTED_REVISION"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: android-static-${{ github.run_id }}
+          path: ${{ runner.temp }}/android-static-bundle/
+          if-no-files-found: error
+          retention-days: 30
+
+  mirror:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: candidate-mirrors
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          name: android-static-${{ github.run_id }}
+          path: ${{ runner.temp }}/android-static-bundle
+      - name: 同步对象并逐站验活，再推广清单
+        env:
+          DAWN_STATIC_MIRRORS: ${{ vars.DAWN_STATIC_MIRRORS }}
+          DAWN_STATIC_MIRROR_AUTH: ${{ secrets.DAWN_STATIC_MIRROR_AUTH }}
+          DAWN_STATIC_VERIFY_PUBLIC_KEY: ${{ vars.DAWN_STATIC_VERIFY_PUBLIC_KEY }}
+        run: node static.mjs publish "$RUNNER_TEMP/android-static-bundle" "$RUNNER_TEMP/android-static-mirrors" --apply
