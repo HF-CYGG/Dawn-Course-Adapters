@@ -21,4 +21,18 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: node static.mjs check-reviewed
-      - run: node --test
+      - name: 离线回放并运行测试
+        shell: bash
+        run: |
+          set -euo pipefail
+          node_bin="$(command -v node)"
+          offline_node() {
+            sudo unshare --net -- /usr/bin/setpriv \
+              --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+              /usr/bin/env -i PATH=/usr/bin:/bin "$node_bin" \
+              --permission --allow-fs-read="$GITHUB_WORKSPACE" "$@"
+          }
+          offline_node scripts.mjs check
+          offline_node --experimental-test-isolation=none --test test/*.test.mjs
+      - name: 验证上游候选快照
+        run: python3 -B -m unittest discover -s test -p upstream_snapshot_test.py -v
