@@ -1,0 +1,6321 @@
+{
+  "aepu": {
+    "adapters": {
+      "aepu_01": "shiguang/resources/AEPU/AEPU_01"
+    },
+    "files": {
+      "resources/AEPU/adapters.yaml": {
+        "sha256": "e057b030f5ef693ffd3c40d8e37dfa137426c6226a8358c52cf51f60c5c5acf3",
+        "source": null
+      },
+      "resources/AEPU/aepu.js": {
+        "sha256": "14ddc08c69706cb851eb29cf7fb0b508b69ef801fe3aa0b7ce2aea731b011f4d",
+        "source": "shiguang/resources/AEPU/aepu.js"
+      }
+    },
+    "row": {
+      "id": "AEPU",
+      "initial": "A",
+      "name": "安徽电气工程职业技术学院",
+      "resource_folder": "AEPU"
+    }
+  },
+  "ahszu": {
+    "adapters": {
+      "ahszu_01": "shiguang/resources/AHSZU/AHSZU_01"
+    },
+    "files": {
+      "resources/AHSZU/adapters.yaml": {
+        "sha256": "3285b926ac6f65ae8669ad2f5b7c17dfd49cc095748b149c43cdd08444e1b254",
+        "source": null
+      },
+      "resources/AHSZU/ahszu_01.js": {
+        "sha256": "87bc18dc682f0bb204d1f15e8e60ebd9360f079f15d577f0bf55bc7216c00d0d",
+        "source": "shiguang/resources/AHSZU/ahszu_01.js"
+      }
+    },
+    "row": {
+      "id": "AHSZU",
+      "initial": "S",
+      "name": "宿州学院",
+      "resource_folder": "AHSZU"
+    }
+  },
+  "ahzyygz": {
+    "adapters": {
+      "ahzyygz_01": "shiguang/resources/AHZYYGZ/AHZYYGZ_01"
+    },
+    "files": {
+      "resources/AHZYYGZ/AHZYYGZ.js": {
+        "sha256": "78467a2fd5137888211eecb4d85012ba7746675e68d289ed59539d93d081697c",
+        "source": "shiguang/resources/AHZYYGZ/AHZYYGZ.js"
+      },
+      "resources/AHZYYGZ/adapters.yaml": {
+        "sha256": "8c189409f8e264c233cefabf80bca63b329cc6e006769225134a6175902db33e",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "AHZYYGZ",
+      "initial": "A",
+      "name": "安徽中医药高等专科学校",
+      "resource_folder": "AHZYYGZ"
+    }
+  },
+  "aufe": {
+    "adapters": {
+      "aufe_01": "shiguang/resources/AUFE/AUFE_01",
+      "aufe_02": "shiguang/resources/AUFE/AUFE_02"
+    },
+    "files": {
+      "resources/AUFE/adapters.yaml": {
+        "sha256": "726ed54587bf252a2bf17f809f93f981869e3456d90dd7ba94e4a569e67e6184",
+        "source": null
+      },
+      "resources/AUFE/aufe_01.js": {
+        "sha256": "e8007b1b44d42f517655d74fc3026c8abc6718e88c31746611e6b755530245c3",
+        "source": "shiguang/resources/AUFE/aufe_01.js"
+      }
+    },
+    "row": {
+      "id": "AUFE",
+      "initial": "A",
+      "name": "安徽财经大学",
+      "resource_folder": "AUFE"
+    }
+  },
+  "bbgu": {
+    "adapters": {
+      "bbgu_01": "shiguang/resources/BBGU/BBGU_01"
+    },
+    "files": {
+      "resources/BBGU/adapters.yaml": {
+        "sha256": "64d786a5b8c71a731a130be91d435893df2385308fb4cc54a5c34eac400d1f05",
+        "source": null
+      },
+      "resources/BBGU/bbgu.js": {
+        "sha256": "955c6770b49ec68a36ea0372ee646777c2cc14ee06ed10284aeba08c4afd6248",
+        "source": "shiguang/resources/BBGU/bbgu.js"
+      }
+    },
+    "row": {
+      "id": "BBGU",
+      "initial": "B",
+      "name": "北部湾大学",
+      "resource_folder": "BBGU"
+    }
+  },
+  "bjtu": {
+    "adapters": {
+      "bjtu": "shiguang/resources/BJTU/BJTU"
+    },
+    "files": {
+      "resources/BJTU/adapters.yaml": {
+        "sha256": "08b1e7591f340118800f620f4af0d2d47d66397bb1041a9e7701874604a6b405",
+        "source": null
+      },
+      "resources/BJTU/bjtu.js": {
+        "sha256": "5af7d14993a33bf647e831500a3d2764448c9ff9062f0f4ee19dc1b5335eed9f",
+        "source": "shiguang/resources/BJTU/bjtu.js"
+      }
+    },
+    "row": {
+      "id": "BJTU",
+      "initial": "B",
+      "name": "北京交通大学",
+      "resource_folder": "BJTU"
+    }
+  },
+  "bnuzh": {
+    "adapters": {
+      "bnuzh_01": "shiguang/resources/BNUZH/BNUZH_01"
+    },
+    "files": {
+      "resources/BNUZH/adapters.yaml": {
+        "sha256": "313fd3f908263729de23d39c6c887e044876378bfc7d0a27c909cabacc92f366",
+        "source": null
+      },
+      "resources/BNUZH/school.js": {
+        "sha256": "86cb65f7387bd75dc36f9a9f1a66dc4925361e4bb71d67565ea69007436dab04",
+        "source": "shiguang/resources/BNUZH/school.js"
+      }
+    },
+    "row": {
+      "id": "BNUZH",
+      "initial": "B",
+      "name": "北京师范大学珠海校区",
+      "resource_folder": "BNUZH"
+    }
+  },
+  "btbu": {
+    "adapters": {
+      "btbu": "shiguang/resources/BTBU/BTBU"
+    },
+    "files": {
+      "resources/BTBU/adapters.yaml": {
+        "sha256": "481458b56a22d249cbe922e94d5a157eb4fb217d762669a2c7b0513dd5e75e29",
+        "source": null
+      },
+      "resources/BTBU/btbu.js": {
+        "sha256": "a7a37fc9ac4779c7060339b2b1cdb6c743b6254fbf89ac7360eb1cfb041ec714",
+        "source": "shiguang/resources/BTBU/btbu.js"
+      }
+    },
+    "row": {
+      "id": "BTBU",
+      "initial": "B",
+      "name": "北京工商大学",
+      "resource_folder": "BTBU"
+    }
+  },
+  "bupt": {
+    "adapters": {
+      "bupt_01": "shiguang/resources/BUPT/BUPT_01"
+    },
+    "files": {
+      "resources/BUPT/adapters.yaml": {
+        "sha256": "a67f2d77a77e27b0c289a6c5bd25113b32da833cf7555b53cbdac5c1f9661522",
+        "source": null
+      },
+      "resources/BUPT/bupt_01.js": {
+        "sha256": "480d2a11b861b224f29030f62e52410e9ed4e7286c5047ffc42803be1c40c716",
+        "source": "shiguang/resources/BUPT/bupt_01.js"
+      }
+    },
+    "row": {
+      "id": "BUPT",
+      "initial": "B",
+      "name": "北京邮电大学",
+      "resource_folder": "BUPT"
+    }
+  },
+  "capu": {
+    "adapters": {
+      "capu": "shiguang/resources/CAPU/CAPU"
+    },
+    "files": {
+      "resources/CAPU/adapters.yaml": {
+        "sha256": "8e431a32ce4e7e66e1ffe40037b29612ea299db771b4f4b698d2525347db110d",
+        "source": null
+      },
+      "resources/CAPU/capadap.js": {
+        "sha256": "fd5669240ee722d8ac13bd1523905d2c1fab531eec7ccb09e0d0c535eda8d7b2",
+        "source": "shiguang/resources/CAPU/capadap.js"
+      }
+    },
+    "row": {
+      "id": "CAPU",
+      "initial": "C",
+      "name": "成都航空职业技术大学",
+      "resource_folder": "CAPU"
+    }
+  },
+  "cau": {
+    "adapters": {
+      "cau_01": "qingyu/resources/CAU/CAU_01"
+    },
+    "files": {
+      "resources/CAU/adapters.yaml": {
+        "sha256": "9600b806ab47df9a3a5664d18088f6d3627bc2e23acf867cbc99b89738d67a6e",
+        "source": null
+      },
+      "resources/CAU/cau_01.js": {
+        "sha256": "b37ce6e582492470d034fceb780dbc2728a89bccd425d697cafa177f3bf3e94a",
+        "source": "qingyu/resources/CAU/cau_01.js"
+      }
+    },
+    "row": {
+      "id": "CAU",
+      "initial": "C",
+      "name": "中国农业大学",
+      "resource_folder": "CAU"
+    }
+  },
+  "cauc": {
+    "adapters": {
+      "cauc": "shiguang/resources/CAUC/CAUC"
+    },
+    "files": {
+      "resources/CAUC/adapters.yaml": {
+        "sha256": "4b757939ed1e6d15553aadd22a39dceb1d312f16c4cbbd1e9709024ee348f790",
+        "source": null
+      },
+      "resources/CAUC/cauc.js": {
+        "sha256": "2566a46e44b4296bc35db40338516fdf0ed0b7674412d8246a8f98574d011603",
+        "source": "shiguang/resources/CAUC/cauc.js"
+      }
+    },
+    "row": {
+      "id": "CAUC",
+      "initial": "Z",
+      "name": "中国民航大学",
+      "resource_folder": "CAUC"
+    }
+  },
+  "ccit": {
+    "adapters": {
+      "ccit": "shiguang/resources/CCIT/CCIT"
+    },
+    "files": {
+      "resources/CCIT/adapters.yaml": {
+        "sha256": "b88065e253295a932699d6b5544d7d95ff17589547c01e2236d24c4392a3b3aa",
+        "source": null
+      },
+      "resources/CCIT/ccit.js": {
+        "sha256": "dc60f8bf42ffc46a118a807d074776884571f53002ae0694ffec8cca115bc050",
+        "source": "shiguang/resources/CCIT/ccit.js"
+      }
+    },
+    "row": {
+      "id": "CCIT",
+      "initial": "C",
+      "name": "长春工程学院",
+      "resource_folder": "CCIT"
+    }
+  },
+  "ccsut": {
+    "adapters": {
+      "ccsut_01": "shiguang/resources/CCSUT/CCSUT_01"
+    },
+    "files": {
+      "resources/CCSUT/adapters.yaml": {
+        "sha256": "184aa9d34b158ab61ceb9303f0c6ea37456bb58316a95550c4b93996b769578b",
+        "source": null
+      },
+      "resources/CCSUT/ccsut_01.js": {
+        "sha256": "a510a8ffa43e8ce0a5997838011a110ec6f5b506f12f6231f6abb18709d95e87",
+        "source": "shiguang/resources/CCSUT/ccsut_01.js"
+      }
+    },
+    "row": {
+      "id": "CCSUT",
+      "initial": "C",
+      "name": "长沙工业学院",
+      "resource_folder": "CCSUT"
+    }
+  },
+  "cczu": {
+    "adapters": {
+      "cczu": "shiguang/resources/CCZU/CCZU"
+    },
+    "files": {
+      "resources/CCZU/adapters.yaml": {
+        "sha256": "0185db905effce6bde64a599afd551e5dc4f69d3b2ec19349d0d55a89c2030eb",
+        "source": null
+      },
+      "resources/CCZU/cczu.js": {
+        "sha256": "cc3bd68bc06384844b9734d72d6ecbb0c3a844de9806c4fc5f197d7bc0e6ee6f",
+        "source": "shiguang/resources/CCZU/cczu.js"
+      }
+    },
+    "row": {
+      "id": "CCZU",
+      "initial": "C",
+      "name": "常州大学",
+      "resource_folder": "CCZU"
+    }
+  },
+  "cdutcm": {
+    "adapters": {
+      "cdutcm_01": "shiguang/resources/CDUTCM/CDUTCM_01"
+    },
+    "files": {
+      "resources/CDUTCM/adapters.yaml": {
+        "sha256": "704308ee85aa4c80b53192dba95adba0cb0bb18d08bf9a53c2b20f347a73bc27",
+        "source": null
+      },
+      "resources/CDUTCM/cdutcm_01.js": {
+        "sha256": "978dc0e67e3a9402bf85d9411f760a53e562bdd86aa8362f5e1841ab1dda7574",
+        "source": "shiguang/resources/CDUTCM/cdutcm_01.js"
+      }
+    },
+    "row": {
+      "id": "CDUTCM",
+      "initial": "C",
+      "name": "成都中医药大学",
+      "resource_folder": "CDUTCM"
+    }
+  },
+  "cfec": {
+    "adapters": {
+      "cfec_01": "shiguang/resources/CFEC/CFEC_01"
+    },
+    "files": {
+      "resources/CFEC/CFEC.js": {
+        "sha256": "95cb20d0cf37995d58e981fad03e11df04125fd3ca7b007163bdbfbfa45cfeeb",
+        "source": "shiguang/resources/CFEC/CFEC.js"
+      },
+      "resources/CFEC/adapters.yaml": {
+        "sha256": "e218f631e19173660f0b587c62ee216d4f2b781f6fdc69d40ebd32489cc74137",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "CFEC",
+      "initial": "C",
+      "name": "重庆财经学院",
+      "resource_folder": "CFEC"
+    }
+  },
+  "cjlu": {
+    "adapters": {
+      "cjlu": "shiguang/resources/CJLU/CJLU"
+    },
+    "files": {
+      "resources/CJLU/adapters.yaml": {
+        "sha256": "8e9595ad67c504ef13831d37c11aeedde7d00c20bdbd63316b256d1ec48454ea",
+        "source": null
+      },
+      "resources/CJLU/cjlu.js": {
+        "sha256": "45a3f0197c19b2b23228daebae8631fb65a5399a37089eec7e8c440f7d602a22",
+        "source": "shiguang/resources/CJLU/cjlu.js"
+      }
+    },
+    "row": {
+      "id": "CJLU",
+      "initial": "Z",
+      "name": "中国计量大学",
+      "resource_folder": "CJLU"
+    }
+  },
+  "cmc": {
+    "adapters": {
+      "cmc_01": "shiguang/resources/CMC/CMC_01"
+    },
+    "files": {
+      "resources/CMC/adapters.yaml": {
+        "sha256": "beacc1866188d6cc8188be5d2165d46409a3b66d287e6e260978bc415e4a09e0",
+        "source": null
+      },
+      "resources/CMC/cmc_01.js": {
+        "sha256": "48a3e4dbd89ff26b1756add03d3cdd712a3b486609326e102e1baca848a0fd5d",
+        "source": "shiguang/resources/CMC/cmc_01.js"
+      }
+    },
+    "row": {
+      "id": "CMC",
+      "initial": "C",
+      "name": "成都医学院",
+      "resource_folder": "CMC"
+    }
+  },
+  "cqcivc": {
+    "adapters": {
+      "cqcivc": "shiguang/resources/CQCIVC/CQCIVC"
+    },
+    "files": {
+      "resources/CQCIVC/adapters.yaml": {
+        "sha256": "dd53a348b54817f2c392f3efe3cc6cee9ff5ccf3b705613d36bca7fac891e54f",
+        "source": null
+      },
+      "resources/CQCIVC/cqcivc.js": {
+        "sha256": "ef2f3c78903f6a2ec10db956636fbf618c0046e52e98b77bd45c239310f06af0",
+        "source": "shiguang/resources/CQCIVC/cqcivc.js"
+      }
+    },
+    "row": {
+      "id": "CQCIVC",
+      "initial": "C",
+      "name": "重庆化工职业学院",
+      "resource_folder": "CQCIVC"
+    }
+  },
+  "cqcst": {
+    "adapters": {
+      "cqcst_01": "shiguang/resources/CQCST/CQCST_01"
+    },
+    "files": {
+      "resources/CQCST/adapters.yaml": {
+        "sha256": "db0e96bf5714b386538eba528b35da13b55496d98bd3da31b2474f228057743a",
+        "source": null
+      },
+      "resources/CQCST/cqcst_01.js": {
+        "sha256": "32464036f3a9a0aba06b53a2d7b4465936f252b452d1342b79873a9a8c20ed88",
+        "source": "shiguang/resources/CQCST/cqcst_01.js"
+      }
+    },
+    "row": {
+      "id": "CQCST",
+      "initial": "C",
+      "name": "重庆城市科技学院",
+      "resource_folder": "CQCST"
+    }
+  },
+  "cqepc": {
+    "adapters": {
+      "cqepc": "shiguang/resources/CQEPC/CQEPC"
+    },
+    "files": {
+      "resources/CQEPC/adapters.yaml": {
+        "sha256": "0b3b91b963a404458565c63c9e446587f91cee0736eb0ea8242ef6ea9ab35974",
+        "source": null
+      },
+      "resources/CQEPC/cqepc.js": {
+        "sha256": "b312a73db83e86726a64dcc1fb072238fff73a94bed2e9756a994ce65f966cd9",
+        "source": "shiguang/resources/CQEPC/cqepc.js"
+      }
+    },
+    "row": {
+      "id": "CQEPC",
+      "initial": "C",
+      "name": "重庆电力高等专科学校",
+      "resource_folder": "CQEPC"
+    }
+  },
+  "cqht": {
+    "adapters": {
+      "cqht_01": "shiguang/resources/CQHT/CQHT_01"
+    },
+    "files": {
+      "resources/CQHT/adapters.yaml": {
+        "sha256": "449c2cf94f725794e39767c72f04607b45669321e2d38807076088b1d6396299",
+        "source": null
+      },
+      "resources/CQHT/cqht.js": {
+        "sha256": "7b5e8ca16ca507f1bead6ecc685807d99ee6059f01fc4ca638001ac87f3f036e",
+        "source": "shiguang/resources/CQHT/cqht.js"
+      }
+    },
+    "row": {
+      "id": "CQHT",
+      "initial": "C",
+      "name": "重庆航天职业技术学院",
+      "resource_folder": "CQHT"
+    }
+  },
+  "cqie": {
+    "adapters": {
+      "cqie_01": "shiguang/resources/CQIE/CQIE_01"
+    },
+    "files": {
+      "resources/CQIE/adapters.yaml": {
+        "sha256": "63d64b67fc059131d7df541af1d1b2f7f108cb05dfb78e50f687e0ee0e9bbf16",
+        "source": null
+      },
+      "resources/CQIE/cqie_01.js": {
+        "sha256": "cdd1b1812a506fc686967e5ae187a38e893f0a3addf4649cab31b8454151fbdb",
+        "source": "shiguang/resources/CQIE/cqie_01.js"
+      }
+    },
+    "row": {
+      "id": "CQIE",
+      "initial": "C",
+      "name": "重庆工程学院",
+      "resource_folder": "CQIE"
+    }
+  },
+  "cqjtu": {
+    "adapters": {
+      "cqjtu": "shiguang/resources/CQJTU/CQJTU"
+    },
+    "files": {
+      "resources/CQJTU/adapters.yaml": {
+        "sha256": "afa77c8084b104e89e4d1fbf8b5e6c93082464dbb879c86bed79a22a0f85ed88",
+        "source": null
+      },
+      "resources/CQJTU/cqjtu.js": {
+        "sha256": "29159d704a3e13736e4bab49299f59d04e5c04649edc45266241ef3817146848",
+        "source": "shiguang/resources/CQJTU/cqjtu.js"
+      }
+    },
+    "row": {
+      "id": "CQJTU",
+      "initial": "C",
+      "name": "重庆交通大学",
+      "resource_folder": "CQJTU"
+    }
+  },
+  "cqrk": {
+    "adapters": {
+      "cqrk_01": "shiguang/resources/CQRK/CQRK_01"
+    },
+    "files": {
+      "resources/CQRK/adapters.yaml": {
+        "sha256": "bfa23bcff16d1762f0119444e9676dd672fb6c1504529e2ad4faa1154e9ce157",
+        "source": null
+      },
+      "resources/CQRK/cqrk_01.js": {
+        "sha256": "584ae79739a4a242852b87bcb71aa3344c15aa61ddcc0d37a8daecf8ad29125c",
+        "source": "shiguang/resources/CQRK/cqrk_01.js"
+      }
+    },
+    "row": {
+      "id": "CQRK",
+      "initial": "C",
+      "name": "重庆人文科技学院",
+      "resource_folder": "CQRK"
+    }
+  },
+  "cqtbi": {
+    "adapters": {
+      "cqtbi_01": "shiguang/resources/CQTBI/CQTBI_01"
+    },
+    "files": {
+      "resources/CQTBI/adapters.yaml": {
+        "sha256": "ebe648248a85daca1bd949c8c352dab847bfea4a94764aa949a1fb4ee2f41ef6",
+        "source": null
+      },
+      "resources/CQTBI/cqtbi.js": {
+        "sha256": "be107098adbe73d455230c1610a99a133ccc712661c4c9f70b19afa86dde46c0",
+        "source": "shiguang/resources/CQTBI/cqtbi.js"
+      }
+    },
+    "row": {
+      "id": "CQTBI",
+      "initial": "C",
+      "name": "重庆工商职业学院",
+      "resource_folder": "CQTBI"
+    }
+  },
+  "cqu": {
+    "adapters": {
+      "cqu": "shiguang/resources/CQU/CQU"
+    },
+    "files": {
+      "resources/CQU/adapters.yaml": {
+        "sha256": "832538ca067a9f3d52975b3deafe2836cf65fe57408e22f97f26e5319767eb7a",
+        "source": null
+      },
+      "resources/CQU/cqu.js": {
+        "sha256": "91f19eaa7e4cebdb84528b6f51dbdfadc5423cbf0657fea58e3defff47cc1b64",
+        "source": "shiguang/resources/CQU/cqu.js"
+      }
+    },
+    "row": {
+      "id": "CQU",
+      "initial": "C",
+      "name": "重庆大学",
+      "resource_folder": "CQU"
+    }
+  },
+  "cquet": {
+    "adapters": {
+      "cquet_01": "shiguang/resources/CQUET/CQUET_01"
+    },
+    "files": {
+      "resources/CQUET/adapters.yaml": {
+        "sha256": "128f5694cc30552fae615a9f875f6be88d4af3d545e893705cb7a9117966b4c7",
+        "source": null
+      },
+      "resources/CQUET/cquet_01.js": {
+        "sha256": "6bfd812a9bec195e5cad90661c947b4dae0c345b34da7daef33f60b8d500e414",
+        "source": "shiguang/resources/CQUET/cquet_01.js"
+      }
+    },
+    "row": {
+      "id": "CQUET",
+      "initial": "C",
+      "name": "重庆电子科技职业大学",
+      "resource_folder": "CQUET"
+    }
+  },
+  "cqust": {
+    "adapters": {
+      "cqust_01": "shiguang/resources/CQUST/CQUST_01",
+      "cqust_02": "shiguang/resources/CQUST/CQUST_02",
+      "cqust_03": "shiguang/resources/CQUST/CQUST_03"
+    },
+    "files": {
+      "resources/CQUST/adapters.yaml": {
+        "sha256": "19c0f914374921dbd86d2e8750e00ad1aef2c9033891eaa00c21728d7b1b75cc",
+        "source": null
+      },
+      "resources/CQUST/cqust_01.js": {
+        "sha256": "9da8ba01eb3a81c4cbb5fac554a14e7f790bff758eb8036b288ee6d42fa0cb88",
+        "source": "shiguang/resources/CQUST/cqust_01.js"
+      }
+    },
+    "row": {
+      "id": "CQUST",
+      "initial": "C",
+      "name": "重庆科技大学",
+      "resource_folder": "CQUST"
+    }
+  },
+  "cqut": {
+    "adapters": {
+      "cqut": "shiguang/resources/CQUT/CQUT"
+    },
+    "files": {
+      "resources/CQUT/adapters.yaml": {
+        "sha256": "07ab4688095d7e726e63f9fb44c4ec80bddaeaddbcfba98a8bcc57c19cd7b645",
+        "source": null
+      },
+      "resources/CQUT/cqut_01.js": {
+        "sha256": "2240862230ce9cbc5c4743c5acb594c8ce4eb6b035fba7bd590de2665209e0a6",
+        "source": "shiguang/resources/CQUT/cqut_01.js"
+      }
+    },
+    "row": {
+      "id": "CQUT",
+      "initial": "C",
+      "name": "重庆理工大学",
+      "resource_folder": "CQUT"
+    }
+  },
+  "csu": {
+    "adapters": {
+      "csu_01": "shiguang/resources/CSU/CSU_01"
+    },
+    "files": {
+      "resources/CSU/adapters.yaml": {
+        "sha256": "e819ebe42ba7ba619a52ec4b1157492f2705e5222aca272303d15db6e0be9c8d",
+        "source": null
+      },
+      "resources/CSU/csu.js": {
+        "sha256": "69235b63344ffab65f8a7d6495804aa33d96dcb2ff49af7564f4e92074460e3b",
+        "source": "shiguang/resources/CSU/csu.js"
+      }
+    },
+    "row": {
+      "id": "CSU",
+      "initial": "Z",
+      "name": "中南大学",
+      "resource_folder": "CSU"
+    }
+  },
+  "csuft": {
+    "adapters": {
+      "csuft_qz_01": "shiguang/resources/CSUFT/CSUFT_QZ_01"
+    },
+    "files": {
+      "resources/CSUFT/adapters.yaml": {
+        "sha256": "aa8cf486c90884a2e0caed3d6ccfc6f2251959ae44fb78732c35bce5170a2a5d",
+        "source": null
+      },
+      "resources/CSUFT/csuft.js": {
+        "sha256": "56103d58a804210193827efdc32b4b34bc6307123752d4ad636b7fe344a0378a",
+        "source": "shiguang/resources/CSUFT/csuft.js"
+      }
+    },
+    "row": {
+      "id": "CSUFT",
+      "initial": "Z",
+      "name": "中南林业科技大学",
+      "resource_folder": "CSUFT"
+    }
+  },
+  "ctgu": {
+    "adapters": {
+      "ctgu": "shiguang/resources/CTGU/CTGU"
+    },
+    "files": {
+      "resources/CTGU/adapters.yaml": {
+        "sha256": "effa0a71bf7338a9bec2190d96e7b2aac5267437366a566a689573324737e22a",
+        "source": null
+      },
+      "resources/CTGU/ctgu.js": {
+        "sha256": "5b3e3a64c527a3647f8b9a92282cae697d05526d9f7081813cb843b020a754ad",
+        "source": "shiguang/resources/CTGU/ctgu.js"
+      }
+    },
+    "row": {
+      "id": "CTGU",
+      "initial": "S",
+      "name": "三峡大学",
+      "resource_folder": "CTGU"
+    }
+  },
+  "cug": {
+    "adapters": {
+      "cug_01": "shiguang/resources/CUG/CUG_01",
+      "cug_02": "shiguang/resources/CUG/CUG_02"
+    },
+    "files": {
+      "resources/CUG/adapters.yaml": {
+        "sha256": "63a8eb6e4868f00e7e9d8f4242b41177fc32e0d648118535fd0a1aa735f4cd12",
+        "source": null
+      },
+      "resources/CUG/cug.js": {
+        "sha256": "98fb56b5467ced002673c8b4d76732037ca49040022cc7bec9322dfc7b066da8",
+        "source": "shiguang/resources/CUG/cug.js"
+      },
+      "resources/CUG/cug_postgraduate.js": {
+        "sha256": "452fbdc75a58d3d46c894b338d0f8ed4ef76e05278811ffd36fdd73630c8f5bf",
+        "source": "shiguang/resources/CUG/cug_postgraduate.js"
+      }
+    },
+    "row": {
+      "id": "CUG",
+      "initial": "Z",
+      "name": "中国地质大学(武汉)",
+      "resource_folder": "CUG"
+    }
+  },
+  "cuit": {
+    "adapters": {
+      "cuit_01": "shiguang/resources/CUIT/CUIT_01",
+      "cuit_02": "shiguang/resources/CUIT/CUIT_02"
+    },
+    "files": {
+      "resources/CUIT/adapters.yaml": {
+        "sha256": "9b04224e5f5ce2906484b532c5689eb9010515d49a9bb2be343d5a0aacf35131",
+        "source": null
+      },
+      "resources/CUIT/cuit_bk_new.js": {
+        "sha256": "09790e71a8cf1b6da8cb972cf6eba2dfc00c529280f55a8e1d9eb6f8f6fa460d",
+        "source": "shiguang/resources/CUIT/cuit_bk_new.js"
+      },
+      "resources/CUIT/cuit_bk_old.js": {
+        "sha256": "f9a282c9f65b8f92aacfc7b8634f8878355101bf750166d5624fda9e820301da",
+        "source": "shiguang/resources/CUIT/cuit_bk_old.js"
+      }
+    },
+    "row": {
+      "id": "CUIT",
+      "initial": "C",
+      "name": "成都信息工程大学",
+      "resource_folder": "CUIT"
+    }
+  },
+  "cup": {
+    "adapters": {
+      "cup_01": "shiguang/resources/CUP/CUP_01",
+      "cup_02": "shiguang/resources/CUP/CUP_02"
+    },
+    "files": {
+      "resources/CUP/adapters.yaml": {
+        "sha256": "fdc96e6e1508c3d344e9612a29db8b21cd7dde5a9af8d98b6e50142f76406505",
+        "source": null
+      },
+      "resources/CUP/cup_01.js": {
+        "sha256": "7aab021a809f3eafaf52bf67e84bd42c27a1b15063fa4ef61be21cbddd3af883",
+        "source": "shiguang/resources/CUP/cup_01.js"
+      },
+      "resources/CUP/cup_02.js": {
+        "sha256": "ae5ceeb0851aba6fdb14c348338f8c49ead089f9c4e9afb7c80fe6ef78eb570a",
+        "source": "shiguang/resources/CUP/cup_02.js"
+      }
+    },
+    "row": {
+      "id": "CUP",
+      "initial": "Z",
+      "name": "中国石油大学(北京)",
+      "resource_folder": "CUP"
+    }
+  },
+  "cupk": {
+    "adapters": {
+      "cupk_01": "shiguang/resources/CUPK/CUPK_01"
+    },
+    "files": {
+      "resources/CUPK/adapters.yaml": {
+        "sha256": "4e63e2bd784452903807b3682cff328264097b3b7d73a6b765681343864249a7",
+        "source": null
+      },
+      "resources/CUPK/cupk_01.js": {
+        "sha256": "b637332ffec4da246ac694743644290595184257da797a2bf7fdd720bc0db0c1",
+        "source": "shiguang/resources/CUPK/cupk_01.js"
+      }
+    },
+    "row": {
+      "id": "CUPK",
+      "initial": "Z",
+      "name": "中国石油大学（北京）克拉玛依校区",
+      "resource_folder": "CUPK"
+    }
+  },
+  "cust": {
+    "adapters": {
+      "cust_01": "shiguang/resources/CUST/CUST_01",
+      "cust_02": "shiguang/resources/CUST/CUST_02"
+    },
+    "files": {
+      "resources/CUST/adapters.yaml": {
+        "sha256": "3736b5c4ad0d0c98a0eb116535144cde2fcab7a4c866657ccf8a51d5fc0d8fd5",
+        "source": null
+      },
+      "resources/CUST/cust_chaoyang.js": {
+        "sha256": "d96e0d175ea7dab295382e44dfd84e7bc437422d7c4e400d1c8a5f5923a2fbdd",
+        "source": "shiguang/resources/CUST/cust_chaoyang.js"
+      }
+    },
+    "row": {
+      "id": "CUST",
+      "initial": "C",
+      "name": "长春理工大学",
+      "resource_folder": "CUST"
+    }
+  },
+  "cwnu": {
+    "adapters": {
+      "cwnu": "shiguang/resources/CWNU/CWNU"
+    },
+    "files": {
+      "resources/CWNU/adapters.yaml": {
+        "sha256": "7a8559599030fdb83e32d22e2c4f8f00ea6e6c3af740aae37b4a8ccb9f1af374",
+        "source": null
+      },
+      "resources/CWNU/cwnu.js": {
+        "sha256": "72838f981d46f8693d08babfb749b5a69fd9884dfb83df9464d523eb3a861194",
+        "source": "shiguang/resources/CWNU/cwnu.js"
+      }
+    },
+    "row": {
+      "id": "CWNU",
+      "initial": "X",
+      "name": "西华师范大学",
+      "resource_folder": "CWNU"
+    }
+  },
+  "cwxu": {
+    "adapters": {
+      "cwxu_01": "shiguang/resources/CWXU/CWXU_01"
+    },
+    "files": {
+      "resources/CWXU/adapters.yaml": {
+        "sha256": "54528e53e7bfda8bceeaf80bdc31657e14352bceefd95a7996e21987dee57754",
+        "source": null
+      },
+      "resources/CWXU/cwxu_01.js": {
+        "sha256": "3f2a0f9e43531d4b5ae19f1904492c6e58ef3a14e73961808dd8316c8525acb0",
+        "source": "shiguang/resources/CWXU/cwxu_01.js"
+      }
+    },
+    "row": {
+      "id": "CWXU",
+      "initial": "W",
+      "name": "无锡学院",
+      "resource_folder": "CWXU"
+    }
+  },
+  "czimt": {
+    "adapters": {
+      "czimt_01": "shiguang/resources/CZIMT/CZIMT_01"
+    },
+    "files": {
+      "resources/CZIMT/adapters.yaml": {
+        "sha256": "85a9c41a1ab118eca1b67265497ab6eed842deed1f6796bfcffc67cab8eb27ad",
+        "source": null
+      },
+      "resources/CZIMT/czimt.js": {
+        "sha256": "8cd3f5e8511610e4697371443793d97dd4547cfba7be6f1b66266d4db010b85e",
+        "source": "shiguang/resources/CZIMT/czimt.js"
+      }
+    },
+    "row": {
+      "id": "CZIMT",
+      "initial": "C",
+      "name": "常州机电职业技术学院",
+      "resource_folder": "CZIMT"
+    }
+  },
+  "djtu": {
+    "adapters": {
+      "djtu_01": "shiguang/resources/DJTU/DJTU_01"
+    },
+    "files": {
+      "resources/DJTU/adapters.yaml": {
+        "sha256": "95c6b87681d21fac44c59c84b014f66a3ce23d928d5a8a0c7445cbe5bdd7dcb4",
+        "source": null
+      },
+      "resources/DJTU/djtu_01.js": {
+        "sha256": "01763f8cd1f839bb6e272f4787ca74a6021af03e2366b8b67b3598b31ba8049e",
+        "source": "shiguang/resources/DJTU/djtu_01.js"
+      }
+    },
+    "row": {
+      "id": "DJTU",
+      "initial": "D",
+      "name": "大连交通大学",
+      "resource_folder": "DJTU"
+    }
+  },
+  "dlmu": {
+    "adapters": {
+      "dlmu_01": "shiguang/resources/DLMU/DLMU_01"
+    },
+    "files": {
+      "resources/DLMU/adapters.yaml": {
+        "sha256": "8a6ba7a1743023b039378a86c4c8ec717513f4f7e8791d57f38700daad50c519",
+        "source": null
+      },
+      "resources/DLMU/dlmu_01.js": {
+        "sha256": "6218f46de35c3b20781ce81708ada62df59d0d2a7041c8c2b9a8df2ac9fe52d4",
+        "source": "shiguang/resources/DLMU/dlmu_01.js"
+      }
+    },
+    "row": {
+      "id": "DLMU",
+      "initial": "D",
+      "name": "大连海事大学",
+      "resource_folder": "DLMU"
+    }
+  },
+  "dlnu": {
+    "adapters": {
+      "dlnu_01": "shiguang/resources/DLNU/DLNU_01"
+    },
+    "files": {
+      "resources/DLNU/adapters.yaml": {
+        "sha256": "20ce8003313fc4f171d3b08ebe272d81aa21401d42cc956d119be44490edb6fb",
+        "source": null
+      },
+      "resources/DLNU/dlnu.js": {
+        "sha256": "276f7f6d1599c760f18c3dfd48998272938e2f6f27f35890f86c7f594eb97fc9",
+        "source": "shiguang/resources/DLNU/dlnu.js"
+      }
+    },
+    "row": {
+      "id": "DLNU",
+      "initial": "D",
+      "name": "大连民族大学",
+      "resource_folder": "DLNU"
+    }
+  },
+  "dlu": {
+    "adapters": {
+      "dlu_01": "shiguang/resources/DLU/DLU_01"
+    },
+    "files": {
+      "resources/DLU/adapters.yaml": {
+        "sha256": "e45f0590dd68c694ecc6e9d82a71433cf9a915d0799660e800bf27246e480781",
+        "source": null
+      },
+      "resources/DLU/dlu.js": {
+        "sha256": "a7aa233581a02efd495f84dc5e9c087e90326c98cba668e414ea9319fc726457",
+        "source": "shiguang/resources/DLU/dlu.js"
+      }
+    },
+    "row": {
+      "id": "DLU",
+      "initial": "D",
+      "name": "大连大学",
+      "resource_folder": "DLU"
+    }
+  },
+  "dlut": {
+    "adapters": {
+      "dlut_01": "shiguang/resources/DLUT/DLUT_01"
+    },
+    "files": {
+      "resources/DLUT/adapters.yaml": {
+        "sha256": "02ef865650e9aec62f15b6f22b5b6ef979af778f842b3dc7114e000d1ec0765e",
+        "source": null
+      },
+      "resources/DLUT/dlut_01.js": {
+        "sha256": "cff9c4652fe8690d7205665aebf9abb3eb82cf0dbdf61cf37abcc78555514b66",
+        "source": "shiguang/resources/DLUT/dlut_01.js"
+      }
+    },
+    "row": {
+      "id": "DLUT",
+      "initial": "D",
+      "name": "大连理工大学",
+      "resource_folder": "DLUT"
+    }
+  },
+  "dlutci": {
+    "adapters": {
+      "dlutci_01": "shiguang/resources/DLUTCI/DLUTCI_01"
+    },
+    "files": {
+      "resources/DLUTCI/adapters.yaml": {
+        "sha256": "a237bd35ffe386fc6a12217f052fefd58505728125d5f08e4df1845b1f7250bb",
+        "source": null
+      },
+      "resources/DLUTCI/dlutci.js": {
+        "sha256": "4057ffdc932b9b74a59f607dd8527d50208588cb9eaf35095def2c7b920aa7d9",
+        "source": "shiguang/resources/DLUTCI/dlutci.js"
+      }
+    },
+    "row": {
+      "id": "DLUTCI",
+      "initial": "D",
+      "name": "大连工程学院",
+      "resource_folder": "DLUTCI"
+    }
+  },
+  "dzu": {
+    "adapters": {
+      "dzu_01": "shiguang/resources/DZU/DZU_01"
+    },
+    "files": {
+      "resources/DZU/adapters.yaml": {
+        "sha256": "c4dad244dee494394f175e68b12ec7a5e8b897c85b36e727a46f5553a5acb0ce",
+        "source": null
+      },
+      "resources/DZU/dzu_deep.js": {
+        "sha256": "8f9eab859a6ab90254b3863b03029cc11ad70afa033223686c523be94c748008",
+        "source": "shiguang/resources/DZU/dzu_deep.js"
+      }
+    },
+    "row": {
+      "id": "DZU",
+      "initial": "D",
+      "name": "德州学院",
+      "resource_folder": "DZU"
+    }
+  },
+  "ecjtu": {
+    "adapters": {
+      "ecjtu_01": "shiguang/resources/ECJTU/ECJTU_01"
+    },
+    "files": {
+      "resources/ECJTU/adapters.yaml": {
+        "sha256": "20b90b82acba0bbff647e3676618829c217cda4ce867a24c31fe3aac575ab67d",
+        "source": null
+      },
+      "resources/ECJTU/ecjtu_01.js": {
+        "sha256": "df63f3edf2d285539c5da8c82d0dff85b19ad0bad0d73408446ae29b0fd33ff9",
+        "source": "shiguang/resources/ECJTU/ecjtu_01.js"
+      }
+    },
+    "row": {
+      "id": "ECJTU",
+      "initial": "H",
+      "name": "华东交通大学",
+      "resource_folder": "ECJTU"
+    }
+  },
+  "fafu": {
+    "adapters": {
+      "fafu_01": "shiguang/resources/FAFU/FAFU_01"
+    },
+    "files": {
+      "resources/FAFU/FAFU.js": {
+        "sha256": "220b64b153cbd658710d9cc5551d40e0129b01c10988331388a95df674cb8719",
+        "source": "shiguang/resources/FAFU/FAFU.js"
+      },
+      "resources/FAFU/adapters.yaml": {
+        "sha256": "9c7dee837fdeb2f272fab3c38b2c43b18fa94827887fe96fbfd772aee3d02e15",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "FAFU",
+      "initial": "F",
+      "name": "福建农林大学",
+      "resource_folder": "FAFU"
+    }
+  },
+  "fit": {
+    "adapters": {
+      "fit": "shiguang/resources/FIT/FIT"
+    },
+    "files": {
+      "resources/FIT/adapters.yaml": {
+        "sha256": "c600269d3365da5a81ab63cc498e451c40c9842653927c5586cc0ad8ef9625ce",
+        "source": null
+      },
+      "resources/FIT/fit.js": {
+        "sha256": "9ddaac92c7f8ca83e4225dabf432c0dd8e6bb8c539ee1076af0a8888816919c1",
+        "source": "shiguang/resources/FIT/fit.js"
+      }
+    },
+    "row": {
+      "id": "FIT",
+      "initial": "F",
+      "name": "福州理工学院",
+      "resource_folder": "FIT"
+    }
+  },
+  "fjcpc": {
+    "adapters": {
+      "fjcpc": "shiguang/resources/FJCPC/FJCPC"
+    },
+    "files": {
+      "resources/FJCPC/adapters.yaml": {
+        "sha256": "eb53268954a9a6d7d687805f9952842b297013ee0844f2bae37f515a740462a8",
+        "source": null
+      },
+      "resources/FJCPC/fjcpc.js": {
+        "sha256": "41877f29f0454b2ca3d855cdc2daec64651f6e79cbb18e20d1cbd5d2008aeb25",
+        "source": "shiguang/resources/FJCPC/fjcpc.js"
+      }
+    },
+    "row": {
+      "id": "FJCPC",
+      "initial": "F",
+      "name": "福建船政交通职业学院",
+      "resource_folder": "FJCPC"
+    }
+  },
+  "fjnu": {
+    "adapters": {
+      "fjnu_01": "shiguang/resources/FJNU/FJNU_01"
+    },
+    "files": {
+      "resources/FJNU/adapters.yaml": {
+        "sha256": "3bf3c86bcbeda2ee963111d273309f7dd24c220e9b95673ca1d402da34327b52",
+        "source": null
+      },
+      "resources/FJNU/fjnu_01.js": {
+        "sha256": "3ee785fbe6b73b0f718bfb65087d063e76c68707653ab5f115693d3e01ae83a2",
+        "source": "shiguang/resources/FJNU/fjnu_01.js"
+      }
+    },
+    "row": {
+      "id": "FJNU",
+      "initial": "F",
+      "name": "福建师范大学",
+      "resource_folder": "FJNU"
+    }
+  },
+  "fjpit": {
+    "adapters": {
+      "fjpit_01": "shiguang/resources/FJPIT/FJPIT_01"
+    },
+    "files": {
+      "resources/FJPIT/adapters.yaml": {
+        "sha256": "b1c008147ac3fe27d978ae94d17363068ccaf4dbf387f89062a13dd4ff08c85b",
+        "source": null
+      },
+      "resources/FJPIT/fjpit_01.js": {
+        "sha256": "f608a9fc1976eca6fba17bfcc885cf6bdd8a74ab85231eefc2ac36a0206f7171",
+        "source": "shiguang/resources/FJPIT/fjpit_01.js"
+      }
+    },
+    "row": {
+      "id": "FJPIT",
+      "initial": "F",
+      "name": "福建信息职业技术学院",
+      "resource_folder": "FJPIT"
+    }
+  },
+  "fosu": {
+    "adapters": {
+      "fosu_01": "shiguang/resources/FOSU/FOSU_01"
+    },
+    "files": {
+      "resources/FOSU/adapters.yaml": {
+        "sha256": "6691f5f3b24ea2e63915fbe786ab1c1314538cbdd9fad1a01e308a4108a3317b",
+        "source": null
+      },
+      "resources/FOSU/fosu_01.js": {
+        "sha256": "2097e24f9bba9b3f9b86db28a8db769f98703f147b04873b48ba9285b9643af6",
+        "source": "shiguang/resources/FOSU/fosu_01.js"
+      }
+    },
+    "row": {
+      "id": "FOSU",
+      "initial": "F",
+      "name": "佛山大学",
+      "resource_folder": "FOSU"
+    }
+  },
+  "fspt": {
+    "adapters": {
+      "fspt_01": "shiguang/resources/FSPT/FSPT_01"
+    },
+    "files": {
+      "resources/FSPT/adapters.yaml": {
+        "sha256": "997f0ea88f8eaa4f369f2e48ad9914bf8b57404a945b6aba62fc30661ffe409c",
+        "source": null
+      },
+      "resources/FSPT/fspt_01.js": {
+        "sha256": "d7585b5dcadd704a5ad75cf8cf64e61fc62895cbeb1d509e15533a496a775e5f",
+        "source": "shiguang/resources/FSPT/fspt_01.js"
+      }
+    },
+    "row": {
+      "id": "FSPT",
+      "initial": "F",
+      "name": "佛山职业技术学院",
+      "resource_folder": "FSPT"
+    }
+  },
+  "fvti": {
+    "adapters": {
+      "fvti_01": "shiguang/resources/FVTI/FVTI_01"
+    },
+    "files": {
+      "resources/FVTI/adapters.yaml": {
+        "sha256": "809cd0023255cbf22960841423d3d9e1e493b00ff4dc113a4683a8dd138d37bb",
+        "source": null
+      },
+      "resources/FVTI/fvti_01.js": {
+        "sha256": "b8f3ebcfdb9af17eed6f3ff853cbcfa9767872800971587b7516dec8c3a3f8fe",
+        "source": "shiguang/resources/FVTI/fvti_01.js"
+      }
+    },
+    "row": {
+      "id": "FVTI",
+      "initial": "F",
+      "name": "福州职业技术大学",
+      "resource_folder": "FVTI"
+    }
+  },
+  "fzacc": {
+    "adapters": {
+      "fzacc_01": "shiguang/resources/FZACC/FZACC_01"
+    },
+    "files": {
+      "resources/FZACC/adapters.yaml": {
+        "sha256": "25f7525d57b416a4844695aadd980b36f061d88077ef0bb8bfc75965e7e229e1",
+        "source": null
+      },
+      "resources/FZACC/fzacc_01.js": {
+        "sha256": "dfee360bc6422d258f26e358d9a29600d96640ad45b775fc44d752fd2e77a38d",
+        "source": "shiguang/resources/FZACC/fzacc_01.js"
+      }
+    },
+    "row": {
+      "id": "FZACC",
+      "initial": "F",
+      "name": "福州英华职业学院",
+      "resource_folder": "FZACC"
+    }
+  },
+  "gdcp": {
+    "adapters": {
+      "gdcp_01": "shiguang/resources/GDCP/GDCP_01",
+      "gdcp_02": "shiguang/resources/GDCP/GDCP_02",
+      "gdcp_03": "shiguang/resources/GDCP/GDCP_03"
+    },
+    "files": {
+      "resources/GDCP/adapters.yaml": {
+        "sha256": "e0dda51f1ee00c52ffba14e134f097c8c96a78498db7f824ff930bcc677c2c22",
+        "source": null
+      },
+      "resources/GDCP/gdcp_01.js": {
+        "sha256": "46188dc7999278cfd2c80f304f9fb6e26593ddd1b0e413ee2f838ffefff75187",
+        "source": "shiguang/resources/GDCP/gdcp_01.js"
+      },
+      "resources/GDCP/gdcp_02.js": {
+        "sha256": "a0e72d8138db60aa7df710cc0cd236f9f6cf165087a3d4aef401d42944fbba7c",
+        "source": "shiguang/resources/GDCP/gdcp_02.js"
+      },
+      "resources/GDCP/gdcp_03.js": {
+        "sha256": "f7d55e82ae8e0855992acba54258162dafabf8eda118866bfd83f0ca88cbd9fd",
+        "source": "shiguang/resources/GDCP/gdcp_03.js"
+      }
+    },
+    "row": {
+      "id": "GDCP",
+      "initial": "G",
+      "name": "广东交通职业技术学院",
+      "resource_folder": "GDCP"
+    }
+  },
+  "gdipu": {
+    "adapters": {
+      "gdipu_01": "shiguang/resources/GDIPU/GDIPU_01"
+    },
+    "files": {
+      "resources/GDIPU/adapters.yaml": {
+        "sha256": "1aea82f94bfc7cd2c9c6a45389168fde14e24f726b9783fc54aa65ae570c9113",
+        "source": null
+      },
+      "resources/GDIPU/gdipu.js": {
+        "sha256": "9476f4b21aba8d8da90629e518d801b42411c46b63289a8117cddd0652bf904d",
+        "source": "shiguang/resources/GDIPU/gdipu.js"
+      }
+    },
+    "row": {
+      "id": "GDIPU",
+      "initial": "G",
+      "name": "广东轻工职业技术大学",
+      "resource_folder": "GDIPU"
+    }
+  },
+  "gdit": {
+    "adapters": {
+      "gdit_01": "shiguang/resources/GDIT/GDIT_01"
+    },
+    "files": {
+      "resources/GDIT/adapters.yaml": {
+        "sha256": "eb2231f264896f3f792fbaa167bbfc34c72755d96ad7f88e28c7975bfaf0e0b3",
+        "source": null
+      },
+      "resources/GDIT/gdit.js": {
+        "sha256": "af93c597d6bf91d163abec6a2175c855b33ce42fe7af1cb3bfa05527adc8df50",
+        "source": "shiguang/resources/GDIT/gdit.js"
+      }
+    },
+    "row": {
+      "id": "GDIT",
+      "initial": "G",
+      "name": "广东科学技术职业学院",
+      "resource_folder": "GDIT"
+    }
+  },
+  "gdkm": {
+    "adapters": {
+      "gdkm": "shiguang/resources/GDKM/GDKM"
+    },
+    "files": {
+      "resources/GDKM/GDKM.js": {
+        "sha256": "b0c06079fb34bcee451ce3a2b06595bea074a11c9e010a6c01f814be26bcf268",
+        "source": "shiguang/resources/GDKM/GDKM.js"
+      },
+      "resources/GDKM/adapters.yaml": {
+        "sha256": "e89cea94b5cfd044b912ad945631e7b4ebfce858476245975e5980845a92165c",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "GDKM",
+      "initial": "G",
+      "name": "广东科贸职业学院",
+      "resource_folder": "GDKM"
+    }
+  },
+  "gdou": {
+    "adapters": {
+      "gdou_01": "shiguang/resources/GDOU/GDOU_01",
+      "gdou_02": "shiguang/resources/GDOU/GDOU_02",
+      "gdouyj_01": "shiguang/resources/GDOU/GDOUYJ_01",
+      "gdouyj_02": "shiguang/resources/GDOU/GDOUYJ_02"
+    },
+    "files": {
+      "resources/GDOU/adapters.yaml": {
+        "sha256": "954f692fd0f7c3d72c52744d4025bc37938e83bae28531ac5ef4a36d6396e47d",
+        "source": null
+      },
+      "resources/GDOU/gdou.js": {
+        "sha256": "384aa1af3af6c0fb3a51401c6468c7a7d98b07fe5315b8810351bc7935b9f913",
+        "source": "shiguang/resources/GDOU/gdou.js"
+      },
+      "resources/GDOU/gdou2.js": {
+        "sha256": "2c42cc8c6b19fc7d3f8ee7cf985dd5a44467d07f8fc85d3119cfe653ff2866cc",
+        "source": "shiguang/resources/GDOU/gdou2.js"
+      },
+      "resources/GDOU/gdouyj.js": {
+        "sha256": "41e4e11f2773c65a8020f7c5bfbd323e5cb124bf5fef47278c96d6141a2c6530",
+        "source": "shiguang/resources/GDOU/gdouyj.js"
+      },
+      "resources/GDOU/gdouyj2.js": {
+        "sha256": "cfe5368e26a38617ce2ed1d01eab5ba55aa50719386bfbbfb0c916fc6dda2d29",
+        "source": "shiguang/resources/GDOU/gdouyj2.js"
+      }
+    },
+    "row": {
+      "id": "GDOU",
+      "initial": "G",
+      "name": "广东海洋大学",
+      "resource_folder": "GDOU"
+    }
+  },
+  "gdpu": {
+    "adapters": {
+      "gdpu_01": "shiguang/resources/GDPU/GDPU_01"
+    },
+    "files": {
+      "resources/GDPU/adapters.yaml": {
+        "sha256": "b044eaf21551eb88191367c3ffe9f7139189ebe010eb6fba712a3383752740e0",
+        "source": null
+      },
+      "resources/GDPU/gdpu_01.js": {
+        "sha256": "f5b401a592db6c1de217767edb2a5483cc6f6a80218745713aaf5608a3378480",
+        "source": "shiguang/resources/GDPU/gdpu_01.js"
+      }
+    },
+    "row": {
+      "id": "GDPU",
+      "initial": "G",
+      "name": "广东药科大学",
+      "resource_folder": "GDPU"
+    }
+  },
+  "gdust": {
+    "adapters": {
+      "gdust": "shiguang/resources/GDUST/GDUST"
+    },
+    "files": {
+      "resources/GDUST/adapters.yaml": {
+        "sha256": "2fdcf5e317e626c2c0beb7ea006d3c82889ca4f27f75086cccc63033156b6ee4",
+        "source": null
+      },
+      "resources/GDUST/gdust.js": {
+        "sha256": "5a33743990076e3613d0effc8bd9160d953ea04dcda773301d5ae70fee0ae2eb",
+        "source": "shiguang/resources/GDUST/gdust.js"
+      }
+    },
+    "row": {
+      "id": "GDUST",
+      "initial": "G",
+      "name": "广东科技学院",
+      "resource_folder": "GDUST"
+    }
+  },
+  "gdut": {
+    "adapters": {
+      "gdut_01": "shiguang/resources/GDUT/GDUT_01"
+    },
+    "files": {
+      "resources/GDUT/adapters.yaml": {
+        "sha256": "3c81d62d2ff7bb55e50bd2419c22c647b07af7f4cce847d2ec4ef840f6b8dc95",
+        "source": null
+      },
+      "resources/GDUT/gdut.js": {
+        "sha256": "6144ee77c2a4436d5294df1ea8af5fcdb126238378692bf420e5c86b0abab0f0",
+        "source": "shiguang/resources/GDUT/gdut.js"
+      }
+    },
+    "row": {
+      "id": "GDUT",
+      "initial": "G",
+      "name": "广东工业大学",
+      "resource_folder": "GDUT"
+    }
+  },
+  "glmu": {
+    "adapters": {
+      "glmu_01": "shiguang/resources/GLMU/GLMU_01"
+    },
+    "files": {
+      "resources/GLMU/adapters.yaml": {
+        "sha256": "71bfdedb3f06cb57cd675e2b8687d21f0c7c96248867bd8e3add17861ca33590",
+        "source": null
+      },
+      "resources/GLMU/glmu.js": {
+        "sha256": "e558f0879fa934c29d7f99d799cd9b2291d2fef7cf93ca387aa0d66b958a4af8",
+        "source": "shiguang/resources/GLMU/glmu.js"
+      }
+    },
+    "row": {
+      "id": "GLMU",
+      "initial": "G",
+      "name": "桂林医科大学",
+      "resource_folder": "GLMU"
+    }
+  },
+  "gpnu": {
+    "adapters": {
+      "gpnu_01": "shiguang/resources/GPNU/GPNU_01"
+    },
+    "files": {
+      "resources/GPNU/adapters.yaml": {
+        "sha256": "febdb7f81c78a55ad45e9887cdd2cc39f54c19466fc277f108296bfa62128fa7",
+        "source": null
+      },
+      "resources/GPNU/gpnu_01.js": {
+        "sha256": "c640a14f9488306cd16548ceca0bb84326d907b1871633afbd4a46b864ac13fb",
+        "source": "shiguang/resources/GPNU/gpnu_01.js"
+      }
+    },
+    "row": {
+      "id": "GPNU",
+      "initial": "G",
+      "name": "广东技术师范大学",
+      "resource_folder": "GPNU"
+    }
+  },
+  "gscmxy": {
+    "adapters": {
+      "gscmxy_01": "shiguang/resources/GSCMXY/GSCMXY_01"
+    },
+    "files": {
+      "resources/GSCMXY/adapters.yaml": {
+        "sha256": "9f912a60ad710300c96f0bb3783c8e6db59cf5a1195bdac25760c5c891307ee9",
+        "source": null
+      },
+      "resources/GSCMXY/gscmxy.js": {
+        "sha256": "d6b1d15bdfa7c78e38f99452cd2b39739608f178bb4444ed140ab5811bc0cba1",
+        "source": "shiguang/resources/GSCMXY/gscmxy.js"
+      }
+    },
+    "row": {
+      "id": "GSCMXY",
+      "initial": "G",
+      "name": "甘肃财贸职业学院",
+      "resource_folder": "GSCMXY"
+    }
+  },
+  "gsmc": {
+    "adapters": {
+      "gsmc_01": "shiguang/resources/GSMC/GSMC_01"
+    },
+    "files": {
+      "resources/GSMC/adapters.yaml": {
+        "sha256": "62b2df0fe1db44ee449aa016ce865a0f0b1658a15cb25dcc32169cc4497648cb",
+        "source": null
+      },
+      "resources/GSMC/gsmc_01.js": {
+        "sha256": "f109727104c1ffab220985964da1127a72863659d09b4303bf3e39d2473fb6a0",
+        "source": "shiguang/resources/GSMC/gsmc_01.js"
+      }
+    },
+    "row": {
+      "id": "GSMC",
+      "initial": "G",
+      "name": "甘肃医学院",
+      "resource_folder": "GSMC"
+    }
+  },
+  "guc": {
+    "adapters": {
+      "guc": "shiguang/resources/GUC/GUC"
+    },
+    "files": {
+      "resources/GUC/adapters.yaml": {
+        "sha256": "cff7a3e80b151168997c40927737b8654e13e25229440da51c18699c2b754a9f",
+        "source": null
+      },
+      "resources/GUC/guc.js": {
+        "sha256": "0c615fa045f838a5e87c8ea405f9fdc8b33424f5e29d91ee25a5a047baaf0e31",
+        "source": "shiguang/resources/GUC/guc.js"
+      }
+    },
+    "row": {
+      "id": "GUC",
+      "initial": "J",
+      "name": "吉利学院",
+      "resource_folder": "GUC"
+    }
+  },
+  "guit": {
+    "adapters": {
+      "guit_01": "shiguang/resources/GUIT/GUIT_01"
+    },
+    "files": {
+      "resources/GUIT/adapters.yaml": {
+        "sha256": "5a0de1c44ea7141bfd0acc256fd0f7b3a9e3154a72b09e4860bbef27b6e60622",
+        "source": null
+      },
+      "resources/GUIT/guit_01.js": {
+        "sha256": "a3bf241573813e767c73c41f785a6e21bc26854e1c68abedbf91a6386e6e3133",
+        "source": "shiguang/resources/GUIT/guit_01.js"
+      }
+    },
+    "row": {
+      "id": "GUIT",
+      "initial": "G",
+      "name": "桂林信息科技学院",
+      "resource_folder": "GUIT"
+    }
+  },
+  "gxcme": {
+    "adapters": {
+      "gxcme": "shiguang/resources/GXCME/GXCME"
+    },
+    "files": {
+      "resources/GXCME/adapters.yaml": {
+        "sha256": "0513f8732d71df98e609a7ae586788bd53f68257672f627e13621b6193469692",
+        "source": null
+      },
+      "resources/GXCME/gxcme.js": {
+        "sha256": "06191a9eacc2430d8c187dfd4afb425c54ba8c7f99b4f3ee52f0d3455d053899",
+        "source": "shiguang/resources/GXCME/gxcme.js"
+      }
+    },
+    "row": {
+      "id": "GXCME",
+      "initial": "G",
+      "name": "广西机电职业技术学院",
+      "resource_folder": "GXCME"
+    }
+  },
+  "gxdlxy": {
+    "adapters": {
+      "gxdlxy_01": "shiguang/resources/GXDLXY/GXDLXY_01"
+    },
+    "files": {
+      "resources/GXDLXY/adapters.yaml": {
+        "sha256": "b77cf481ecea60bbfef49faa470fa9ebc520b2642cb819aa290b5ae5aacbf0c4",
+        "source": null
+      },
+      "resources/GXDLXY/gxdlxy_01.js": {
+        "sha256": "74b41fc70edc69414421e781e215bebb7c731d34a86502953923a4339a47afb8",
+        "source": "shiguang/resources/GXDLXY/gxdlxy_01.js"
+      }
+    },
+    "row": {
+      "id": "GXDLXY",
+      "initial": "G",
+      "name": "广西电力职业技术学院",
+      "resource_folder": "GXDLXY"
+    }
+  },
+  "gxmu": {
+    "adapters": {
+      "gxmu_01": "shiguang/resources/GXMU/GXMU_01"
+    },
+    "files": {
+      "resources/GXMU/adapters.yaml": {
+        "sha256": "a29b99f48d9b674a4b13d64797d07b391d3a5fc14256e7738089fffdd7922bf7",
+        "source": null
+      },
+      "resources/GXMU/gxmu.js": {
+        "sha256": "3083a6179c1174e66c41b6878cdb17fd1378c94b9b444fc6977d7bbb3b67161a",
+        "source": "shiguang/resources/GXMU/gxmu.js"
+      }
+    },
+    "row": {
+      "id": "GXMU",
+      "initial": "G",
+      "name": "广西医科大学",
+      "resource_folder": "GXMU"
+    }
+  },
+  "gxstnu": {
+    "adapters": {
+      "gxstnu_01": "shiguang/resources/GXSTNU/GXSTNU_01"
+    },
+    "files": {
+      "resources/GXSTNU/adapters.yaml": {
+        "sha256": "bdad98700dc09f6d79609ea98e78518e8885bc9cec47fd3f38433f2cced485ed",
+        "source": null
+      },
+      "resources/GXSTNU/gxstnu_01.js": {
+        "sha256": "dcdb442fe316a3021e0d384bfcbfb5d43e5d2ff519cc51325c0b507c0143ba0e",
+        "source": "shiguang/resources/GXSTNU/gxstnu_01.js"
+      }
+    },
+    "row": {
+      "id": "GXSTNU",
+      "initial": "G",
+      "name": "广西科技师范学院",
+      "resource_folder": "GXSTNU"
+    }
+  },
+  "gzhmu": {
+    "adapters": {
+      "gzhmu_01": "shiguang/resources/GZHMU/GZHMU_01"
+    },
+    "files": {
+      "resources/GZHMU/adapters.yaml": {
+        "sha256": "91b599fe30dfd50087589d18e0402b865ad45b7c942888480bd705d3b1bc7fb9",
+        "source": null
+      },
+      "resources/GZHMU/gzhmu_01.js": {
+        "sha256": "826b1579b0094861b5ce0d937b9467e496b710fdbe0acba868032312f1d81c82",
+        "source": "shiguang/resources/GZHMU/gzhmu_01.js"
+      }
+    },
+    "row": {
+      "id": "GZHMU",
+      "initial": "G",
+      "name": "广州医科大学",
+      "resource_folder": "GZHMU"
+    }
+  },
+  "gzist": {
+    "adapters": {
+      "gzist_01": "shiguang/resources/GZIST/GZIST_01",
+      "gzist_02": "shiguang/resources/GZIST/GZIST_02"
+    },
+    "files": {
+      "resources/GZIST/adapters.yaml": {
+        "sha256": "97affcf5c661f8f69d3319646839e6f3cf963cfc55831d24fc5daefb43b4d09d",
+        "source": null
+      },
+      "resources/GZIST/gzist_01.js": {
+        "sha256": "13c4369a837936864a51f0be07f883a928c47b44d4763013b21ff92841451a88",
+        "source": "shiguang/resources/GZIST/gzist_01.js"
+      }
+    },
+    "row": {
+      "id": "GZIST",
+      "initial": "G",
+      "name": "广州理工学院",
+      "resource_folder": "GZIST"
+    }
+  },
+  "gzmtu": {
+    "adapters": {
+      "gzmtu_01": "shiguang/resources/GZMTU/GZMTU_01"
+    },
+    "files": {
+      "resources/GZMTU/adapters.yaml": {
+        "sha256": "783964c4c695ac00fed045e54fe55b810b50fb311202ad8e5f834328166de27e",
+        "source": null
+      },
+      "resources/GZMTU/gzmtu.js": {
+        "sha256": "a8141456b45eecad8300cc34524ac4f32a20c175f6468d964dfe3b41837bf0d6",
+        "source": "shiguang/resources/GZMTU/gzmtu.js"
+      }
+    },
+    "row": {
+      "id": "GZMTU",
+      "initial": "G",
+      "name": "广州航海学院",
+      "resource_folder": "GZMTU"
+    }
+  },
+  "gzpyp": {
+    "adapters": {
+      "gzpyp_01": "shiguang/resources/GZPYP/gzpyp_01"
+    },
+    "files": {
+      "resources/GZPYP/adapters.yaml": {
+        "sha256": "94b24469d38fbd61a9a0ad99b1f54a631fac6ee90ce371418d4dbe0cd055bd0a",
+        "source": null
+      },
+      "resources/GZPYP/gzpyp.js": {
+        "sha256": "39735d883f763c27e889b8f8b7c385722ebc02369eff813991719063e60ae23a",
+        "source": "shiguang/resources/GZPYP/gzpyp.js"
+      }
+    },
+    "row": {
+      "id": "GZPYP",
+      "initial": "G",
+      "name": "广州职业技术大学",
+      "resource_folder": "GZPYP"
+    }
+  },
+  "gzst": {
+    "adapters": {
+      "gzst": "shiguang/resources/GZST/GZST"
+    },
+    "files": {
+      "resources/GZST/adapters.yaml": {
+        "sha256": "d961952eeeb3181b3962e3efb3e3c93ec9a1f19936f49eeda209a33dd2de8b01",
+        "source": null
+      },
+      "resources/GZST/gzst.js": {
+        "sha256": "539ae33afea3498a61e9d81d6ade23f283476b47ee83e19093db354c85de7a26",
+        "source": "shiguang/resources/GZST/gzst.js"
+      }
+    },
+    "row": {
+      "id": "GZST",
+      "initial": "G",
+      "name": "广州松田职业学院",
+      "resource_folder": "GZST"
+    }
+  },
+  "gztcme": {
+    "adapters": {
+      "gztcme": "shiguang/resources/GZTCME/GZTCME"
+    },
+    "files": {
+      "resources/GZTCME/adapters.yaml": {
+        "sha256": "d57af80f7b22e68050e9dfb9c2e75b925755bdd54f8812b91585233363adc07e",
+        "source": null
+      },
+      "resources/GZTCME/gztcme.js": {
+        "sha256": "9e1ddf68ba55defdbe9ae074d2e6b37dee574e142ccc1917431acaae1fdbc3a9",
+        "source": "shiguang/resources/GZTCME/gztcme.js"
+      }
+    },
+    "row": {
+      "id": "GZTCME",
+      "initial": "G",
+      "name": "贵州机电职业技术学院",
+      "resource_folder": "GZTCME"
+    }
+  },
+  "gztrc": {
+    "adapters": {
+      "gztrc": "shiguang/resources/GZTRC/GZTRC",
+      "gztrc_old": "shiguang/resources/GZTRC/GZTRC_OLD"
+    },
+    "files": {
+      "resources/GZTRC/adapters.yaml": {
+        "sha256": "fd34cbb12eb14e1e1878add48b89dbd448747e52fb6c711bd8dcf68754ecf9aa",
+        "source": null
+      },
+      "resources/GZTRC/gztrc.js": {
+        "sha256": "ec618f0d58d6323f5c4b425ee8099a9269658fae6c0034aea9e7da5cd891cd43",
+        "source": "shiguang/resources/GZTRC/gztrc.js"
+      },
+      "resources/GZTRC/gztrc_old.js": {
+        "sha256": "c1aab42f9435b6290c5757ac91cca98708709fa7bf9c75549935d9a4181fa49f",
+        "source": "shiguang/resources/GZTRC/gztrc_old.js"
+      }
+    },
+    "row": {
+      "id": "GZTRC",
+      "initial": "T",
+      "name": "铜仁学院",
+      "resource_folder": "GZTRC"
+    }
+  },
+  "gzu": {
+    "adapters": {
+      "gzu": "shiguang/resources/GZU/GZU"
+    },
+    "files": {
+      "resources/GZU/adapters.yaml": {
+        "sha256": "04f608ac7fdbd5ee66bc806ee89a0087fd4360d61d93c395e33b466fc30c0238",
+        "source": null
+      },
+      "resources/GZU/gzu.js": {
+        "sha256": "727b1a888c6f740fadbe801c135fa1d1edea87a9a01bf5293413deb392f6f68b",
+        "source": "shiguang/resources/GZU/gzu.js"
+      }
+    },
+    "row": {
+      "id": "GZU",
+      "initial": "G",
+      "name": "贵州大学",
+      "resource_folder": "GZU"
+    }
+  },
+  "haue": {
+    "adapters": {
+      "haue_01": "shiguang/resources/HAUE/HAUE_01"
+    },
+    "files": {
+      "resources/HAUE/adapters.yaml": {
+        "sha256": "869f53118503b51e46d024e8c90803b3faa6fa5308e0ad91d631e0d8f23135ac",
+        "source": null
+      },
+      "resources/HAUE/haue_01.js": {
+        "sha256": "34d19bf7dd88798ee6998374d3dfd551d124f992c8059ff44a558c647977afa6",
+        "source": "shiguang/resources/HAUE/haue_01.js"
+      }
+    },
+    "row": {
+      "id": "HAUE",
+      "initial": "H",
+      "name": "河南工程学院",
+      "resource_folder": "HAUE"
+    }
+  },
+  "haust": {
+    "adapters": {
+      "haust": "shiguang/resources/HAUST/HAUST"
+    },
+    "files": {
+      "resources/HAUST/adapters.yaml": {
+        "sha256": "3217dbe832de1d51ecacea19a77a4d5343508b739009b3e17584c9dc55a2bab9",
+        "source": null
+      },
+      "resources/HAUST/haust.js": {
+        "sha256": "32cad3d5ec6f633c169e4ec24897b23d7cd04d1193d922cce1fb6a902558eff4",
+        "source": "shiguang/resources/HAUST/haust.js"
+      }
+    },
+    "row": {
+      "id": "HAUST",
+      "initial": "H",
+      "name": "河南科技大学",
+      "resource_folder": "HAUST"
+    }
+  },
+  "haut": {
+    "adapters": {
+      "haut_01": "shiguang/resources/HAUT/HAUT_01"
+    },
+    "files": {
+      "resources/HAUT/adapters.yaml": {
+        "sha256": "79f1e3cfb5cec5ffd505e7f3f4fa2af753dc6d9a993e404275efb10d023aa8b4",
+        "source": null
+      },
+      "resources/HAUT/haut_01.js": {
+        "sha256": "7b9b1114be9b16c92ca652f6cbab074f77d6b4513a39bbf724a17055cfce67b2",
+        "source": "shiguang/resources/HAUT/haut_01.js"
+      }
+    },
+    "row": {
+      "id": "HAUT",
+      "initial": "H",
+      "name": "河南工业大学",
+      "resource_folder": "HAUT"
+    }
+  },
+  "hbdfxy": {
+    "adapters": {
+      "hbdfxy_01": "shiguang/resources/HBDFXY/HBDFXY_01"
+    },
+    "files": {
+      "resources/HBDFXY/adapters.yaml": {
+        "sha256": "21b35bad0dc03a518d7a854e1f48aa27efa37763cf278f2a455bc64931a8ebf3",
+        "source": null
+      },
+      "resources/HBDFXY/hbdfxy_01.js": {
+        "sha256": "41b207989054a061efc5fb4133000840a0c72779107ef1542338afce059fafbe",
+        "source": "shiguang/resources/HBDFXY/hbdfxy_01.js"
+      }
+    },
+    "row": {
+      "id": "HBDFXY",
+      "initial": "H",
+      "name": "河北东方学院",
+      "resource_folder": "HBDFXY"
+    }
+  },
+  "hbguhx": {
+    "adapters": {
+      "hbguhx": "shiguang/resources/HBGUHX/HBGUHX"
+    },
+    "files": {
+      "resources/HBGUHX/adapters.yaml": {
+        "sha256": "80c135dba44b17f9d6f7f826d75a35a9c6b225e56f553963ef74f9db93390b1d",
+        "source": null
+      },
+      "resources/HBGUHX/hbguhx_01.js": {
+        "sha256": "ca21d7093eb7da93540292ef91924b498188681d0343a2892618d0f06abab825",
+        "source": "shiguang/resources/HBGUHX/hbguhx_01.js"
+      }
+    },
+    "row": {
+      "id": "HBGUHX",
+      "initial": "H",
+      "name": "河北地质大学华信学院",
+      "resource_folder": "HBGUHX"
+    }
+  },
+  "hblgxy": {
+    "adapters": {
+      "hblgxy_01": "shiguang/resources/HBLGXY/HBLGXY_01"
+    },
+    "files": {
+      "resources/HBLGXY/adapters.yaml": {
+        "sha256": "44cce31fbeffb9e4abcc35d3e658878b13c0d3d456cbc801f1d34410a0d30987",
+        "source": null
+      },
+      "resources/HBLGXY/hblgxy_01.js": {
+        "sha256": "6c5b018f390efc3d9216e5e67cd4701ebd0e9970742d4a8149f6a9055ccc6849",
+        "source": "shiguang/resources/HBLGXY/hblgxy_01.js"
+      }
+    },
+    "row": {
+      "id": "HBLGXY",
+      "initial": "H",
+      "name": "淮北理工学院",
+      "resource_folder": "HBLGXY"
+    }
+  },
+  "hbmu": {
+    "adapters": {
+      "hbmu_01": "shiguang/resources/HBMU/HBMU_01"
+    },
+    "files": {
+      "resources/HBMU/adapters.yaml": {
+        "sha256": "4cc81fce942203c45a83aac91d77b3070a6b3a1eac796ce438b128904bf1ee6e",
+        "source": null
+      },
+      "resources/HBMU/hbmu.js": {
+        "sha256": "c4cf8e7e5e1bdd2743d37c9e94d9b14a8e7e135d365bcf171e0a4b4a0390f95d",
+        "source": "shiguang/resources/HBMU/hbmu.js"
+      }
+    },
+    "row": {
+      "id": "HBMU",
+      "initial": "H",
+      "name": "湖北医药学院",
+      "resource_folder": "HBMU"
+    }
+  },
+  "hbmzu": {
+    "adapters": {
+      "hbmzu": "shiguang/resources/HBMZU/HBMZU"
+    },
+    "files": {
+      "resources/HBMZU/adapters.yaml": {
+        "sha256": "b59ac48d9784007e20a5f389e9d43e501ca6c744296194df48fdc6ecf9f4816c",
+        "source": null
+      },
+      "resources/HBMZU/hbmzu.js": {
+        "sha256": "b9858dda23b96b21638ee2ae2c66d502444b9845a10a5260fe2eab7c9b90fd04",
+        "source": "shiguang/resources/HBMZU/hbmzu.js"
+      }
+    },
+    "row": {
+      "id": "HBMZU",
+      "initial": "H",
+      "name": "湖北民族大学",
+      "resource_folder": "HBMZU"
+    }
+  },
+  "hbpu": {
+    "adapters": {
+      "hbpu_01": "qingyu/resources/HBPU/HBPU_01"
+    },
+    "files": {
+      "resources/HBPU/adapters.yaml": {
+        "sha256": "de812b71ed2b6cc0cd8c9885296a90247e3a120d171a605cd52a801d837e7d34",
+        "source": null
+      },
+      "resources/HBPU/hbpu.js": {
+        "sha256": "e23ace933bb647b0e415c05e206ae56057e77b19992f4b0c54732fac5ee3ce43",
+        "source": "qingyu/resources/HBPU/hbpu.js"
+      }
+    },
+    "row": {
+      "id": "HBPU",
+      "initial": "H",
+      "name": "湖北理工学院",
+      "resource_folder": "HBPU"
+    }
+  },
+  "hbuas": {
+    "adapters": {
+      "hbuas_01": "shiguang/resources/HBUAS/HBUAS_01"
+    },
+    "files": {
+      "resources/HBUAS/adapters.yaml": {
+        "sha256": "5800e2c0e55f9a10b95a2312df0d595cac807c4fd63a2414d23ba42008b54ecf",
+        "source": null
+      },
+      "resources/HBUAS/hbuas_01.js": {
+        "sha256": "e9ce0fba7667c642926cc775cf4eb3f44d686ea30cfda057e3bdf77b1f23861d",
+        "source": "shiguang/resources/HBUAS/hbuas_01.js"
+      }
+    },
+    "row": {
+      "id": "HBUAS",
+      "initial": "H",
+      "name": "湖北文理学院",
+      "resource_folder": "HBUAS"
+    }
+  },
+  "hbue": {
+    "adapters": {
+      "hbue_01": "qingyu/resources/HBUE/HBUE_01"
+    },
+    "files": {
+      "resources/HBUE/adapters.yaml": {
+        "sha256": "a5fb06874cd49f8a5ee78251a059e57be43b3525b252e88adfcdf5cd2008b3fc",
+        "source": null
+      },
+      "resources/HBUE/school.js": {
+        "sha256": "a91d336cea4b0c665a889bf8d7b5d4510cfefe8c100e83ce65270d7dcfc05aba",
+        "source": "qingyu/resources/HBUE/school.js"
+      }
+    },
+    "row": {
+      "id": "HBUE",
+      "initial": "H",
+      "name": "湖北经济学院",
+      "resource_folder": "HBUE"
+    }
+  },
+  "hebau": {
+    "adapters": {
+      "hebau": "shiguang/resources/HEBAU/HEBAU"
+    },
+    "files": {
+      "resources/HEBAU/adapters.yaml": {
+        "sha256": "2366dfbea15e06cca5e79f1cb790cb66f157f83968bf0678155d6e48e3c5b3ef",
+        "source": null
+      },
+      "resources/HEBAU/hebau.js": {
+        "sha256": "32263e81177b0de15910ba56627fae7c257f6c51d12a9719f47a7943e5fe85fd",
+        "source": "shiguang/resources/HEBAU/hebau.js"
+      }
+    },
+    "row": {
+      "id": "HEBAU",
+      "initial": "H",
+      "name": "河北农业大学",
+      "resource_folder": "HEBAU"
+    }
+  },
+  "hebeu": {
+    "adapters": {
+      "hebeu_01": "shiguang/resources/HEBEU/HEBEU_01"
+    },
+    "files": {
+      "resources/HEBEU/adapters.yaml": {
+        "sha256": "aa5885cb0d3b915e3f98bc21838bfbeeef9677bb6ffeaa6c54ef35f6eb9e7919",
+        "source": null
+      },
+      "resources/HEBEU/hebeu.js": {
+        "sha256": "f903198f0d94115fca6c685843d012b68ad9e02d00de14559218d7e2e8b6e3c2",
+        "source": "shiguang/resources/HEBEU/hebeu.js"
+      }
+    },
+    "row": {
+      "id": "HEBEU",
+      "initial": "H",
+      "name": "河北工程大学",
+      "resource_folder": "HEBEU"
+    }
+  },
+  "hfnu": {
+    "adapters": {
+      "hfnu_01": "shiguang/resources/HFNU/HFNU_01"
+    },
+    "files": {
+      "resources/HFNU/adapters.yaml": {
+        "sha256": "82e2846c47807981362f060fc1962afb06488fd362931f7aab14f7dbacdf2860",
+        "source": null
+      },
+      "resources/HFNU/hfnu.js": {
+        "sha256": "d216a9c82196aace0e74f6134342779f0d956d768d9c74f86f0550bc9b0c5e83",
+        "source": "shiguang/resources/HFNU/hfnu.js"
+      }
+    },
+    "row": {
+      "id": "HFNU",
+      "initial": "H",
+      "name": "合肥师范学院",
+      "resource_folder": "HFNU"
+    }
+  },
+  "hhtc": {
+    "adapters": {
+      "hhtc_01": "shiguang/resources/HHTC/HHTC_01"
+    },
+    "files": {
+      "resources/HHTC/adapters.yaml": {
+        "sha256": "2022f4e36983b17c2da4bad067555a6f5a665edf324adf83838e6794c165d9b8",
+        "source": null
+      },
+      "resources/HHTC/hhtc.js": {
+        "sha256": "77752d2dace66cf08bc7b639651aef1a0bcc3e1b899d8680ba517aaedaec6b2b",
+        "source": "shiguang/resources/HHTC/hhtc.js"
+      }
+    },
+    "row": {
+      "id": "HHTC",
+      "initial": "H",
+      "name": "怀化学院",
+      "resource_folder": "HHTC"
+    }
+  },
+  "hhvtc": {
+    "adapters": {
+      "hhvtc": "shiguang/resources/HHVTC/HHVTC"
+    },
+    "files": {
+      "resources/HHVTC/adapters.yaml": {
+        "sha256": "e9c98ed06d6ae88af9885c3dcc23a02c2feb801d2b5986c44cc2e48dfbd1cd95",
+        "source": null
+      },
+      "resources/HHVTC/hhvt.js": {
+        "sha256": "19b060657fee273ec70eebb8bc1914322659a69367c96a5a25ea18db7429ee9b",
+        "source": "shiguang/resources/HHVTC/hhvt.js"
+      }
+    },
+    "row": {
+      "id": "HHVTC",
+      "initial": "H",
+      "name": "怀化职业技术学院",
+      "resource_folder": "HHVTC"
+    }
+  },
+  "hiit": {
+    "adapters": {
+      "hiit_01": "shiguang/resources/HIIT/HIIT_01"
+    },
+    "files": {
+      "resources/HIIT/adapters.yaml": {
+        "sha256": "becfc39aea75d3567f99a5b7e4a00c21ba16044a5d22539a4d4c1504c3c854bf",
+        "source": null
+      },
+      "resources/HIIT/hiit_01.js": {
+        "sha256": "cfb0c0fb23ec863ee2dca18021a741c599943559db52601910cb015f60f7842a",
+        "source": "shiguang/resources/HIIT/hiit_01.js"
+      }
+    },
+    "row": {
+      "id": "HIIT",
+      "initial": "H",
+      "name": "河南信息科技学院",
+      "resource_folder": "HIIT"
+    }
+  },
+  "hist": {
+    "adapters": {
+      "hist_01": "shiguang/resources/HIST/HIST_01"
+    },
+    "files": {
+      "resources/HIST/adapters.yaml": {
+        "sha256": "1209d2b0383b859bd6d7eb1c52e9a72d02d12d2b5d0cfb6d3fdaabdeee4c917d",
+        "source": null
+      },
+      "resources/HIST/hist_01.js": {
+        "sha256": "7a215c96e01ead0a8cd09797fe127f3947d64e4a00977c8f9037059c94ba794a",
+        "source": "shiguang/resources/HIST/hist_01.js"
+      }
+    },
+    "row": {
+      "id": "HIST",
+      "initial": "H",
+      "name": "河南科技学院",
+      "resource_folder": "HIST"
+    }
+  },
+  "hit": {
+    "adapters": {
+      "hit": "shiguang/resources/HIT/HIT"
+    },
+    "files": {
+      "resources/HIT/adapters.yaml": {
+        "sha256": "637b2bede92aac1f55ddd35d4949df85de185979d9f358773c60464f26a7f761",
+        "source": null
+      },
+      "resources/HIT/hit.js": {
+        "sha256": "89eb49eb6add8455aa08fa6c90e68d9ded389fcc71af25008d4111b54803c774",
+        "source": "shiguang/resources/HIT/hit.js"
+      }
+    },
+    "row": {
+      "id": "HIT",
+      "initial": "H",
+      "name": "哈尔滨工业大学",
+      "resource_folder": "HIT"
+    }
+  },
+  "hlju": {
+    "adapters": {
+      "hlju": "shiguang/resources/HLJU/HLJU",
+      "hlju_bachelor": "shiguang/resources/HLJU/HLJU_BACHELOR"
+    },
+    "files": {
+      "resources/HLJU/adapters.yaml": {
+        "sha256": "a2f23dd7de4167597544cf1eeeac8b04bc712fcc6b495dda1a6a4a3ba8fba4f6",
+        "source": null
+      },
+      "resources/HLJU/hlju.js": {
+        "sha256": "b555e7e81bdcd367cbe906606b7df69ebea8daca5174f7420761da0a5a0b0b79",
+        "source": "shiguang/resources/HLJU/hlju.js"
+      },
+      "resources/HLJU/hlju_bachelor.js": {
+        "sha256": "802f581d6a59ab7f72d01b290f8f75335d5ad3407a67ef4a9162dd6e1ed686dd",
+        "source": "shiguang/resources/HLJU/hlju_bachelor.js"
+      }
+    },
+    "row": {
+      "id": "HLJU",
+      "initial": "H",
+      "name": "黑龙江大学",
+      "resource_folder": "HLJU"
+    }
+  },
+  "hnie": {
+    "adapters": {
+      "hnie_01": "shiguang/resources/HNIE/hnie_01"
+    },
+    "files": {
+      "resources/HNIE/adapters.yaml": {
+        "sha256": "136fc7d0e7669222af94a526ffaa9a760df891550a5986f6efec23c7f05fec7f",
+        "source": null
+      },
+      "resources/HNIE/hnie_01.js": {
+        "sha256": "7803c10462949928412b3959ed0b7bcef6d0b26d72a1c33aa0488657c41e32eb",
+        "source": "shiguang/resources/HNIE/hnie_01.js"
+      }
+    },
+    "row": {
+      "id": "HNIE",
+      "initial": "H",
+      "name": "湖南工程学院",
+      "resource_folder": "HNIE"
+    }
+  },
+  "hniu": {
+    "adapters": {
+      "hniu_01": "shiguang/resources/HNIU/HNIU_01"
+    },
+    "files": {
+      "resources/HNIU/adapters.yaml": {
+        "sha256": "c9e8845d9d97be424ded204176682b714431f6380c241ab8e7c63f142ee15e47",
+        "source": null
+      },
+      "resources/HNIU/hniu_01.js": {
+        "sha256": "33d8c400219dd35c8d7038b401f53db405400dcb54bb840f2323c015d2f92686",
+        "source": "shiguang/resources/HNIU/hniu_01.js"
+      }
+    },
+    "row": {
+      "id": "HNIU",
+      "initial": "H",
+      "name": "湖南信息职业技术学院",
+      "resource_folder": "HNIU"
+    }
+  },
+  "hnnu": {
+    "adapters": {
+      "hnnu_01": "shiguang/resources/HNNU/HNNU_01"
+    },
+    "files": {
+      "resources/HNNU/adapters.yaml": {
+        "sha256": "13a23e178d7255f69657f08ccb4eb7cd46f6b0a1598108ae987333319360d275",
+        "source": null
+      },
+      "resources/HNNU/hnnu_01.js": {
+        "sha256": "feb4d896810d0dfc14f3052ea40dc92ec71b99d1077057e4ebc8bae3eaddf4de",
+        "source": "shiguang/resources/HNNU/hnnu_01.js"
+      }
+    },
+    "row": {
+      "id": "HNNU",
+      "initial": "H",
+      "name": "淮南师范学院",
+      "resource_folder": "HNNU"
+    }
+  },
+  "hnptc": {
+    "adapters": {
+      "hnptc_01": "shiguang/resources/HNPTC/HNPTC_01"
+    },
+    "files": {
+      "resources/HNPTC/adapters.yaml": {
+        "sha256": "a11237123765912397d3c272b7e5e7914625228fe79cc68dc60d861d7b5db59c",
+        "source": null
+      },
+      "resources/HNPTC/hnptc_01.js": {
+        "sha256": "3f99c77dd2aecf2136276bd797d37333928e5f81416afd1c45e0e459f7beae25",
+        "source": "shiguang/resources/HNPTC/hnptc_01.js"
+      }
+    },
+    "row": {
+      "id": "HNPTC",
+      "initial": "H",
+      "name": "湖南邮电职业技术学院",
+      "resource_folder": "HNPTC"
+    }
+  },
+  "hnsf": {
+    "adapters": {
+      "hnsf_01": "shiguang/resources/HNSF/HNSF_01",
+      "hnsf_02": "shiguang/resources/HNSF/HNSF_02"
+    },
+    "files": {
+      "resources/HNSF/adapters.yaml": {
+        "sha256": "799f1b335b5b8da93e66fb4b6ecfd7ceaa006d7491425b3631d9004b766c4445",
+        "source": null
+      },
+      "resources/HNSF/hnsf_01.js": {
+        "sha256": "b42b1413d9b5f7455c1e3e03c2ca729eaa04662bc5e79b3569be171acd894107",
+        "source": "shiguang/resources/HNSF/hnsf_01.js"
+      },
+      "resources/HNSF/hnsf_02.js": {
+        "sha256": "26661b3b9dca22fb0663be4b8ebab6d0fe8e41ebcc68c08f3d03f51b223d8c98",
+        "source": "shiguang/resources/HNSF/hnsf_02.js"
+      }
+    },
+    "row": {
+      "id": "HNSF",
+      "initial": "H",
+      "name": "河南师范大学",
+      "resource_folder": "HNSF"
+    }
+  },
+  "hnu": {
+    "adapters": {
+      "hnu_01": "shiguang/resources/HNU/HNU_01"
+    },
+    "files": {
+      "resources/HNU/adapters.yaml": {
+        "sha256": "55b6b0fc56896fbaf78186cbf103eb55e4f42e56670e1eb464ce1ccb928caf90",
+        "source": null
+      },
+      "resources/HNU/hnu_01.js": {
+        "sha256": "deaea50a893a05e3bd8613cb7648116a86414e56613bf8f2030fd94dc192dd6e",
+        "source": "shiguang/resources/HNU/hnu_01.js"
+      }
+    },
+    "row": {
+      "id": "HNU",
+      "initial": "H",
+      "name": "湖南大学",
+      "resource_folder": "HNU"
+    }
+  },
+  "hnust": {
+    "adapters": {
+      "hnust_01": "shiguang/resources/HNUST/HNUST_01"
+    },
+    "files": {
+      "resources/HNUST/HNUST_01.js": {
+        "sha256": "a07313a6a225fdfa5226029218a798be8d0a7fbfa9ab9fdf8fa3c843cdf1186e",
+        "source": "shiguang/resources/HNUST/HNUST_01.js"
+      },
+      "resources/HNUST/adapters.yaml": {
+        "sha256": "6045733b156f233e1f31c07b23684ba2fe3ba635ddc4d593042d34ac463e4d70",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "HNUST",
+      "initial": "H",
+      "name": "湖南科技大学",
+      "resource_folder": "HNUST"
+    }
+  },
+  "hnvcc": {
+    "adapters": {
+      "hnvcc_01": "shiguang/resources/HNVCC/HNVCC_01"
+    },
+    "files": {
+      "resources/HNVCC/HNVCC_01.js": {
+        "sha256": "1760c82e2b3354572e1b14967241263622ff57ddcfb30dc4c73d76c736db7148",
+        "source": "shiguang/resources/HNVCC/HNVCC_01.js"
+      },
+      "resources/HNVCC/adapters.yaml": {
+        "sha256": "f3c1c2d5491feae5aefb866d0e104292f30ce8e638cab43b644bb3d8858455c3",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "HNVCC",
+      "initial": "H",
+      "name": "湖南商务职业技术学院",
+      "resource_folder": "HNVCC"
+    }
+  },
+  "hnzy": {
+    "adapters": {
+      "hnzy_01": "shiguang/resources/HNZY/HNZY_01"
+    },
+    "files": {
+      "resources/HNZY/adapters.yaml": {
+        "sha256": "64bf0fcdaf1a184ca4308d4b69a872803ec217537ca552cf66294e63b58cf5c9",
+        "source": null
+      },
+      "resources/HNZY/hnzy.js": {
+        "sha256": "07dff6caf632de6c9dc5729eebb599cde165425a71014ecf061dfd726dbd516d",
+        "source": "shiguang/resources/HNZY/hnzy.js"
+      }
+    },
+    "row": {
+      "id": "HNZY",
+      "initial": "H",
+      "name": "河南职业技术学院",
+      "resource_folder": "HNZY"
+    }
+  },
+  "hpu": {
+    "adapters": {
+      "hpu_01": "shiguang/resources/HPU/HPU_01"
+    },
+    "files": {
+      "resources/HPU/adapters.yaml": {
+        "sha256": "409605db5959f2c4071684184a4bdc0d50b3116960fce7b9eeab30628e3d657b",
+        "source": null
+      },
+      "resources/HPU/hpu.js": {
+        "sha256": "1237bb2ea392825d5a85cdc27dd5a01e52916ff48eed1abdc392911e67544bbd",
+        "source": "shiguang/resources/HPU/hpu.js"
+      }
+    },
+    "row": {
+      "id": "HPU",
+      "initial": "H",
+      "name": "河南理工大学",
+      "resource_folder": "HPU"
+    }
+  },
+  "hqu": {
+    "adapters": {
+      "hqu": "shiguang/resources/HQU/HQU"
+    },
+    "files": {
+      "resources/HQU/adapters.yaml": {
+        "sha256": "9afea004a9dd09318a118b1a3281cc6cdacabc014e9a7b011ed279cbbcbf0079",
+        "source": null
+      },
+      "resources/HQU/hquadap.js": {
+        "sha256": "d086ca8baa23031fa27cabb6fe625dc7de9b33b8c08b3e7e5dec66df06028e34",
+        "source": "shiguang/resources/HQU/hquadap.js"
+      }
+    },
+    "row": {
+      "id": "HQU",
+      "initial": "H",
+      "name": "华侨大学",
+      "resource_folder": "HQU"
+    }
+  },
+  "hrbeu": {
+    "adapters": {
+      "hrbeu": "shiguang/resources/HRBEU/HRBEU",
+      "hrbeu_yjs": "shiguang/resources/HRBEU/HRBEU_YJS"
+    },
+    "files": {
+      "resources/HRBEU/adapters.yaml": {
+        "sha256": "966fa2903166203e6d592803e7625e2ddd5367bf600f577bb2847dd88fb1b7ea",
+        "source": null
+      },
+      "resources/HRBEU/hrbeu.js": {
+        "sha256": "bb0fe3110a7bb7d5b8b7bc5a5b54b99d108584099d5c0047c8263b9aba8cc703",
+        "source": "shiguang/resources/HRBEU/hrbeu.js"
+      },
+      "resources/HRBEU/hrbeu_yjs.js": {
+        "sha256": "353dd58510c2323ed8fe4fcd377976599689aebc5aca002e648e315681a37b73",
+        "source": "shiguang/resources/HRBEU/hrbeu_yjs.js"
+      }
+    },
+    "row": {
+      "id": "HRBEU",
+      "initial": "H",
+      "name": "哈尔滨工程大学",
+      "resource_folder": "HRBEU"
+    }
+  },
+  "hualixy": {
+    "adapters": {
+      "hualixy_01": "shiguang/resources/HUALIXY/HUALIXY_01"
+    },
+    "files": {
+      "resources/HUALIXY/adapters.yaml": {
+        "sha256": "d4756d1a272456380c687a8fd7ffe82d70875d7121301e5a75f053b0cfdfebc5",
+        "source": null
+      },
+      "resources/HUALIXY/hualixy.js": {
+        "sha256": "ec4adfa5c89c14e25a58df7f44c76569bf118faeea25704f16938dc1659293dc",
+        "source": "shiguang/resources/HUALIXY/hualixy.js"
+      }
+    },
+    "row": {
+      "id": "HUALIXY",
+      "initial": "G",
+      "name": "广州华立学院",
+      "resource_folder": "HUALIXY"
+    }
+  },
+  "huat": {
+    "adapters": {
+      "huat": "shiguang/resources/HUAT/HUAT"
+    },
+    "files": {
+      "resources/HUAT/HUAT.js": {
+        "sha256": "22cd9965fe3533edf0505b7b54d1c6134f9cf5adc2b718905aad9d5177148ef3",
+        "source": "shiguang/resources/HUAT/HUAT.js"
+      },
+      "resources/HUAT/adapters.yaml": {
+        "sha256": "3b5cf1dcff26036a4d46043fe0e0edb4cb12b58d37787c1fd67892cc2f15edea",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "HUAT",
+      "initial": "H",
+      "name": "湖北汽车工业学院",
+      "resource_folder": "HUAT"
+    }
+  },
+  "huayu": {
+    "adapters": {
+      "huayu_01": "shiguang/resources/HUAYU/HUAYU_01"
+    },
+    "files": {
+      "resources/HUAYU/adapters.yaml": {
+        "sha256": "c4b4da91d2f425ee50c0b4d82ecd99fd193513a6d1fc531aa27c41b54391118a",
+        "source": null
+      },
+      "resources/HUAYU/huayu.js": {
+        "sha256": "e8b56b087b647d747e1306b54c40950fa62ae95b50f6dd480607a9d5521c078e",
+        "source": "shiguang/resources/HUAYU/huayu.js"
+      }
+    },
+    "row": {
+      "id": "HUAYU",
+      "initial": "S",
+      "name": "山东华宇工学院",
+      "resource_folder": "HUAYU"
+    }
+  },
+  "hueb": {
+    "adapters": {
+      "hueb": "shiguang/resources/HUEB/HUEB"
+    },
+    "files": {
+      "resources/HUEB/adapters.yaml": {
+        "sha256": "ed543dec7105cfdf0beeb3f1b26e8b8bad6408633bf9984303241cfcd0cf589b",
+        "source": null
+      },
+      "resources/HUEB/hueb.js": {
+        "sha256": "4a1dd5d82514ff383ef82f1273e37ad7b1fd9753ed8b8687529ef5f5957fb93f",
+        "source": "shiguang/resources/HUEB/hueb.js"
+      }
+    },
+    "row": {
+      "id": "HUEB",
+      "initial": "H",
+      "name": "河北经贸大学",
+      "resource_folder": "HUEB"
+    }
+  },
+  "huel": {
+    "adapters": {
+      "huel_01": "shiguang/resources/HUEL/HUEL_01"
+    },
+    "files": {
+      "resources/HUEL/adapters.yaml": {
+        "sha256": "947ede9825a88c1a69ddf80f8d734cf3defbb7b419b8dbca2a0b70a6c8c7c8a8",
+        "source": null
+      },
+      "resources/HUEL/huel_01.js": {
+        "sha256": "1bedc252ee11ad573eaf72f72dfcd7780dc3651094f50681d52ccd861237ff30",
+        "source": "shiguang/resources/HUEL/huel_01.js"
+      }
+    },
+    "row": {
+      "id": "HUEL",
+      "initial": "H",
+      "name": "河南财经政法大学",
+      "resource_folder": "HUEL"
+    }
+  },
+  "hunau": {
+    "adapters": {
+      "hunau_01": "shiguang/resources/HUNAU/HUNAU_01"
+    },
+    "files": {
+      "resources/HUNAU/adapters.yaml": {
+        "sha256": "afd8e4aab76dd640f85b0e385c4f261f7e3bb44eedc170059217bea34a1c91ae",
+        "source": null
+      },
+      "resources/HUNAU/hunau_01.js": {
+        "sha256": "e29daf32f7e51a903bf0816d4c26418c4d172daf9540e9de44c709cef674455f",
+        "source": "shiguang/resources/HUNAU/hunau_01.js"
+      }
+    },
+    "row": {
+      "id": "HUNAU",
+      "initial": "H",
+      "name": "湖南农业大学",
+      "resource_folder": "HUNAU"
+    }
+  },
+  "hunnu": {
+    "adapters": {
+      "hunnu": "shiguang/resources/HUNNU/HUNNU"
+    },
+    "files": {
+      "resources/HUNNU/adapters.yaml": {
+        "sha256": "100a8b57c71055c166d3b7a1aa0056aadf5547eb09d4e8bb0325529b80a122b9",
+        "source": null
+      },
+      "resources/HUNNU/hunnu.js": {
+        "sha256": "96bffe7ba9b0cd47d8d40ca24b06eb440eea29d40fe89acd5082e21f7842fa39",
+        "source": "shiguang/resources/HUNNU/hunnu.js"
+      }
+    },
+    "row": {
+      "id": "HUNNU",
+      "initial": "H",
+      "name": "湖南师范大学",
+      "resource_folder": "HUNNU"
+    }
+  },
+  "huse": {
+    "adapters": {
+      "huse": "shiguang/resources/HUSE/HUSE"
+    },
+    "files": {
+      "resources/HUSE/HUSE.js": {
+        "sha256": "3ed932323fee80d9d6241bbacd0464870b9913e0ca143b860f982f19f390c2aa",
+        "source": "shiguang/resources/HUSE/HUSE.js"
+      },
+      "resources/HUSE/adapters.yaml": {
+        "sha256": "cf512abca078768416617842cb78082bfd5b17aacfee5ac15127bef52ceb7d27",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "HUSE",
+      "initial": "H",
+      "name": "湖南科技学院",
+      "resource_folder": "HUSE"
+    }
+  },
+  "hust": {
+    "adapters": {
+      "hust_01": "shiguang/resources/HUST/HUST_01"
+    },
+    "files": {
+      "resources/HUST/adapters.yaml": {
+        "sha256": "7f889569cbad7fe23616c9bca1a0fff78729cef7bcd0cdd1ea14230f5b7c5421",
+        "source": null
+      },
+      "resources/HUST/hust.js": {
+        "sha256": "3c9da75e7f1e0e1292f9baa3479e87535d81d97756c0ab57b464d16b954687e5",
+        "source": "shiguang/resources/HUST/hust.js"
+      }
+    },
+    "row": {
+      "id": "HUST",
+      "initial": "H",
+      "name": "华中科技大学",
+      "resource_folder": "HUST"
+    }
+  },
+  "huuc": {
+    "adapters": {
+      "huuc_01": "shiguang/resources/HUUC/HUUC_01"
+    },
+    "files": {
+      "resources/HUUC/adapters.yaml": {
+        "sha256": "8b575f038d19b1dee2c62fd51b40bdb4e7e75dae20d1b028f9481db7b2523ffe",
+        "source": null
+      },
+      "resources/HUUC/huuc_01.js": {
+        "sha256": "1f87ae809a5b77c20c3286927a024c91ad706e98f37aa0dfa3b0369459cf34cb",
+        "source": "shiguang/resources/HUUC/huuc_01.js"
+      }
+    },
+    "row": {
+      "id": "HUUC",
+      "initial": "H",
+      "name": "河南城建学院",
+      "resource_folder": "HUUC"
+    }
+  },
+  "huwai": {
+    "adapters": {
+      "huwai": "shiguang/resources/HUWAI/HUWAI"
+    },
+    "files": {
+      "resources/HUWAI/adapters.yaml": {
+        "sha256": "ebff1c9b9b9e641cfefb1fc0da6b0b1c436af157940f4361b5bf85c4475f6408",
+        "source": null
+      },
+      "resources/HUWAI/huwai.js": {
+        "sha256": "3b1f1edbba3d3160165094ef456726454e9fd67d22f7e60d1020eaabb7c0d92b",
+        "source": "shiguang/resources/HUWAI/huwai.js"
+      }
+    },
+    "row": {
+      "id": "HUWAI",
+      "initial": "H",
+      "name": "湖南外国语职业学院",
+      "resource_folder": "HUWAI"
+    }
+  },
+  "hynu": {
+    "adapters": {
+      "hynu_01": "shiguang/resources/HYNU/HYNU_01"
+    },
+    "files": {
+      "resources/HYNU/adapters.yaml": {
+        "sha256": "65d1b6cacb741137fbf7dfeb748a6932b409720db0c5db46fa11d75b32e7b577",
+        "source": null
+      },
+      "resources/HYNU/hynu_01.js": {
+        "sha256": "080ba19f373fab5dee37f24c1f531b5d4502305bba4f63a8769dd0e36bfea49f",
+        "source": "shiguang/resources/HYNU/hynu_01.js"
+      }
+    },
+    "row": {
+      "id": "HYNU",
+      "initial": "H",
+      "name": "衡阳师范学院",
+      "resource_folder": "HYNU"
+    }
+  },
+  "hzu": {
+    "adapters": {
+      "hzu": "shiguang/resources/HZU/HZU"
+    },
+    "files": {
+      "resources/HZU/adapters.yaml": {
+        "sha256": "43bd95fb2e7a7dbd0698f82d01a22f73d3a94eea6f8142f0ed0b08c9727d3ff3",
+        "source": null
+      },
+      "resources/HZU/hzu.js": {
+        "sha256": "0be6964c8ce3c92d6665f39c772b2fb5b556d05329a4a5795e47c8c737af0b9c",
+        "source": "shiguang/resources/HZU/hzu.js"
+      }
+    },
+    "row": {
+      "id": "HZU",
+      "initial": "H",
+      "name": "菏泽学院",
+      "resource_folder": "HZU"
+    }
+  },
+  "imnc": {
+    "adapters": {
+      "imnc_01": "shiguang/resources/IMNC/IMNC_01",
+      "imnc_02": "shiguang/resources/IMNC/IMNC_02"
+    },
+    "files": {
+      "resources/IMNC/adapters.yaml": {
+        "sha256": "9b43c7cd5d9fa8e57545ad9007e83aa3a0b4867c6d18315d075bba5ef1db11eb",
+        "source": null
+      },
+      "resources/IMNC/imnc_01.js": {
+        "sha256": "c299b4b933535bc6b8ebed1884c225173c68db65e9725ffed9115c00da256c71",
+        "source": "shiguang/resources/IMNC/imnc_01.js"
+      }
+    },
+    "row": {
+      "id": "IMNC",
+      "initial": "H",
+      "name": "呼和浩特民族学院",
+      "resource_folder": "IMNC"
+    }
+  },
+  "imu": {
+    "adapters": {
+      "imu_01": "shiguang/resources/IMU/IMU_01"
+    },
+    "files": {
+      "resources/IMU/adapters.yaml": {
+        "sha256": "4d71b03b2e95909a794b347c3959449728be9e5a38534cf6678ed59e3b9d85d3",
+        "source": null
+      },
+      "resources/IMU/imu_01.js": {
+        "sha256": "c9ce18ba377517c1c9c00b80b655854f5abc16131e0894beae75c96b1a704804",
+        "source": "shiguang/resources/IMU/imu_01.js"
+      }
+    },
+    "row": {
+      "id": "IMU",
+      "initial": "N",
+      "name": "内蒙古大学",
+      "resource_folder": "IMU"
+    }
+  },
+  "imut": {
+    "adapters": {
+      "imut_01": "shiguang/resources/IMUT/IMUT_01"
+    },
+    "files": {
+      "resources/IMUT/IMUT_01.js": {
+        "sha256": "6bca874e9f542b205b855695ae97bf7f336433a996513daa6b113ef9b1bd0c31",
+        "source": "shiguang/resources/IMUT/IMUT_01.js"
+      },
+      "resources/IMUT/adapters.yaml": {
+        "sha256": "458191178416d0073862e093568fb38302c622b5dbc32017dcfb77bd4c2a016d",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "IMUT",
+      "initial": "N",
+      "name": "内蒙古工业大学",
+      "resource_folder": "IMUT"
+    }
+  },
+  "jdzvua": {
+    "adapters": {
+      "jdzvua": "shiguang/resources/JDZVUA/JDZVUA"
+    },
+    "files": {
+      "resources/JDZVUA/adapters.yaml": {
+        "sha256": "1cc1b282297eac6f5076f1c61bd2df8df58cbd249ba41508c48bc3c5b700a7ea",
+        "source": null
+      },
+      "resources/JDZVUA/jdzvua.js": {
+        "sha256": "377529c34294f0fc41b3cd2f47b99c16f6dc4fe156a61d1476419a2d38de3eff",
+        "source": "shiguang/resources/JDZVUA/jdzvua.js"
+      }
+    },
+    "row": {
+      "id": "JDZVUA",
+      "initial": "J",
+      "name": "景德镇艺术职业大学",
+      "resource_folder": "JDZVUA"
+    }
+  },
+  "jhzyedu": {
+    "adapters": {
+      "jhzyedu_01": "shiguang/resources/JHZYEDU/JHZYEDU_01"
+    },
+    "files": {
+      "resources/JHZYEDU/adapters.yaml": {
+        "sha256": "bfeb460cba0fca82f6b1aa18911313d66a0bc574e5e5af874ada68b43431a673",
+        "source": null
+      },
+      "resources/JHZYEDU/zhengfang.js": {
+        "sha256": "4f0d6ccf4d06f3d7c904c12d42eb814fd62bd06f9d40c08df079d41b8b2e7fc7",
+        "source": "shiguang/resources/JHZYEDU/zhengfang.js"
+      }
+    },
+    "row": {
+      "id": "JHZYEDU",
+      "initial": "J",
+      "name": "江西航空职业技术学院",
+      "resource_folder": "JHZYEDU"
+    }
+  },
+  "jlu": {
+    "adapters": {
+      "jlu_01": "shiguang/resources/JLU/JLU_01",
+      "jlu_02": "shiguang/resources/JLU/JLU_02"
+    },
+    "files": {
+      "resources/JLU/JLU_01.js": {
+        "sha256": "b805cc1ce3d24641ea678787ed02af08d15dfd6d87fbe825725ae26f055928b6",
+        "source": "shiguang/resources/JLU/JLU_01.js"
+      },
+      "resources/JLU/adapters.yaml": {
+        "sha256": "0f0c3242bb9cc7d20259a2f33bcb049a43d4b202e0fb0ac76697abc02ccade20",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "JLU",
+      "initial": "J",
+      "name": "吉林大学",
+      "resource_folder": "JLU"
+    }
+  },
+  "jluct": {
+    "adapters": {
+      "jluct_01": "shiguang/resources/JLUCT/JLUCT_01"
+    },
+    "files": {
+      "resources/JLUCT/adapters.yaml": {
+        "sha256": "eee6ec89a8c11b630e184857a31bc45005dd8b68cefa57c5cf350688c00fbaad",
+        "source": null
+      },
+      "resources/JLUCT/jluct_01.js": {
+        "sha256": "2230b99fb69414a96098f4232ffc7d9a9e095956c663f6d55118272b81b5c8d1",
+        "source": "shiguang/resources/JLUCT/jluct_01.js"
+      }
+    },
+    "row": {
+      "id": "JLUCT",
+      "initial": "J",
+      "name": "吉林化工大学",
+      "resource_folder": "JLUCT"
+    }
+  },
+  "jngcxy": {
+    "adapters": {
+      "jngcxy_01": "shiguang/resources/JNGCXY/JNGCXY_01"
+    },
+    "files": {
+      "resources/JNGCXY/adapters.yaml": {
+        "sha256": "24618cdb619b5bc6ca4adb4fb5d49e567aba7563061b7af72dba1ecbde79ed77",
+        "source": null
+      },
+      "resources/JNGCXY/jngcxy.js": {
+        "sha256": "38c0f88e07fe5aaa829b7937e9ad4bb93b2577154fcca9c15af42876ba04d97f",
+        "source": "shiguang/resources/JNGCXY/jngcxy.js"
+      }
+    },
+    "row": {
+      "id": "JNGCXY",
+      "initial": "J",
+      "name": "济南工程职业技术学院",
+      "resource_folder": "JNGCXY"
+    }
+  },
+  "jnmc": {
+    "adapters": {
+      "jnmc_01": "shiguang/resources/JNMC/JNMC_01"
+    },
+    "files": {
+      "resources/JNMC/adapters.yaml": {
+        "sha256": "45e2d63e5b2acffff4b3c6505c93112df02a50aa1ea826dbcfb0c134e3f64950",
+        "source": null
+      },
+      "resources/JNMC/jnmc.js": {
+        "sha256": "75327e6051f20a2a9b6e791eab303aa1f30641272c93db7bf0719fa81fe8708d",
+        "source": "shiguang/resources/JNMC/jnmc.js"
+      }
+    },
+    "row": {
+      "id": "JNMC",
+      "initial": "J",
+      "name": "济宁医学院",
+      "resource_folder": "JNMC"
+    }
+  },
+  "jnu": {
+    "adapters": {
+      "jnu_01": "shiguang/resources/JNU/JNU_01"
+    },
+    "files": {
+      "resources/JNU/adapters.yaml": {
+        "sha256": "c6869c67826bcea9cec46fb2e9cf2faabd14a64692b51339aae7e7c31f92166f",
+        "source": null
+      },
+      "resources/JNU/jnu_01.js": {
+        "sha256": "2984c95af2c1c8900896f609a898ba8ba4d79c7c66a7db5ea8cb71db8c6d33e0",
+        "source": "shiguang/resources/JNU/jnu_01.js"
+      }
+    },
+    "row": {
+      "id": "JNU",
+      "initial": "J",
+      "name": "暨南大学",
+      "resource_folder": "JNU"
+    }
+  },
+  "jsei": {
+    "adapters": {
+      "jsei_01": "shiguang/resources/JSEI/JSEI_01",
+      "jsei_02": "shiguang/resources/JSEI/JSEI_02"
+    },
+    "files": {
+      "resources/JSEI/adapters.yaml": {
+        "sha256": "e811377b9478819516f74952302f7bfa6bb15c78b83dafcbc1bd78683fca3822",
+        "source": null
+      },
+      "resources/JSEI/jsei_01.js": {
+        "sha256": "f977cbada2b644015bd018de59bb2a98b96aa61632500d79fd8a24286a97ea3f",
+        "source": "shiguang/resources/JSEI/jsei_01.js"
+      }
+    },
+    "row": {
+      "id": "JSEI",
+      "initial": "J",
+      "name": "江苏电子信息职业学院",
+      "resource_folder": "JSEI"
+    }
+  },
+  "jsnu": {
+    "adapters": {
+      "jsnu_01": "shiguang/resources/JSNU/JSNU_01"
+    },
+    "files": {
+      "resources/JSNU/JSNU_01.js": {
+        "sha256": "b61fda09b5401acff7c7b29b43137bb7896154764d21c87a697119b9cb9ce0ba",
+        "source": "shiguang/resources/JSNU/JSNU_01.js"
+      },
+      "resources/JSNU/adapters.yaml": {
+        "sha256": "0e4f65a2ee5a4d38183488a9222f3d38b1ff765fcd545e82641cb0ca76d66816",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "JSNU",
+      "initial": "J",
+      "name": "江苏师范大学",
+      "resource_folder": "JSNU"
+    }
+  },
+  "jstc": {
+    "adapters": {
+      "jstc_01": "shiguang/resources/JSTC/JSTC_01"
+    },
+    "files": {
+      "resources/JSTC/adapters.yaml": {
+        "sha256": "b27be2362427d69084536a8d619295b659adf1616f098a0ce2fa18ad6e351538",
+        "source": null
+      },
+      "resources/JSTC/jstc_01.js": {
+        "sha256": "697a8a25e902c0a9dae946cb0e7f6a1e83f96fc8fc5f3cf72ad6bbe667eff860",
+        "source": "shiguang/resources/JSTC/jstc_01.js"
+      }
+    },
+    "row": {
+      "id": "JSTC",
+      "initial": "J",
+      "name": "江苏旅游职业学院",
+      "resource_folder": "JSTC"
+    }
+  },
+  "just": {
+    "adapters": {
+      "just": "shiguang/resources/JUST/JUST"
+    },
+    "files": {
+      "resources/JUST/adapters.yaml": {
+        "sha256": "ec8c01b8f05dda01bddc50b96e54007f2b179b2c0aa975c2b90a10c235f5fff6",
+        "source": null
+      },
+      "resources/JUST/just.js": {
+        "sha256": "7062e43ac4e8400de02b0b1ded53ec87c2fd4a66ffa4067eb2e12b9061cf3dbd",
+        "source": "shiguang/resources/JUST/just.js"
+      }
+    },
+    "row": {
+      "id": "JUST",
+      "initial": "J",
+      "name": "江苏科技大学",
+      "resource_folder": "JUST"
+    }
+  },
+  "juwp": {
+    "adapters": {
+      "juwp_01": "shiguang/resources/JUWP/JUWP_01",
+      "juwp_02": "shiguang/resources/JUWP/JUWP_02"
+    },
+    "files": {
+      "resources/JUWP/adapters.yaml": {
+        "sha256": "94d346deda8a3509be1b84b300d1dba6f1207dd7675cc7b114f9e309c86d679e",
+        "source": null
+      },
+      "resources/JUWP/juwp.js": {
+        "sha256": "ee09fb5fad5d23a518cacbec0dadb39cd01bab37519f2c48b853557898fbae98",
+        "source": "shiguang/resources/JUWP/juwp.js"
+      }
+    },
+    "row": {
+      "id": "JUWP",
+      "initial": "J",
+      "name": "江西水利电力大学",
+      "resource_folder": "JUWP"
+    }
+  },
+  "jxfu": {
+    "adapters": {
+      "jxfu_01": "shiguang/resources/JXFU/JXFU_01"
+    },
+    "files": {
+      "resources/JXFU/JXFU_01.js": {
+        "sha256": "cbd304eb23dac5eb8282afa3b41e92a1bceaa7f38d690f9f0c7df767b7b39aaf",
+        "source": "shiguang/resources/JXFU/JXFU_01.js"
+      },
+      "resources/JXFU/adapters.yaml": {
+        "sha256": "486aec68d3454531e94a46a2629711cb3441ddd92feeb5e93c4147040ff4c80e",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "JXFU",
+      "initial": "J",
+      "name": "江西飞行学院",
+      "resource_folder": "JXFU"
+    }
+  },
+  "jxnu": {
+    "adapters": {
+      "jxnu": "shiguang/resources/JXNU/JXNU"
+    },
+    "files": {
+      "resources/JXNU/JXNU.js": {
+        "sha256": "d99b33d1ef2d87ca7bc925355cdde9553316408734df4d89fd9c3633a12c1d0a",
+        "source": "shiguang/resources/JXNU/JXNU.js"
+      },
+      "resources/JXNU/adapters.yaml": {
+        "sha256": "9af0be58d7fa750b5f845d4235d33c2efa8b18f0448856bf11de918d48c967f8",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "JXNU",
+      "initial": "J",
+      "name": "江西师范大学",
+      "resource_folder": "JXNU"
+    }
+  },
+  "jxust": {
+    "adapters": {
+      "jxust": "shiguang/resources/JXUST/JXUST"
+    },
+    "files": {
+      "resources/JXUST/adapters.yaml": {
+        "sha256": "50170b0026622ace2425ac247d89c8b06a894d0e8da743a0c965b0b8cf2c43e8",
+        "source": null
+      },
+      "resources/JXUST/jxust.js": {
+        "sha256": "0951b2ab6e99a410e2dce8ed84e0cd36c86164991e1a309cfb90a365f8c028f1",
+        "source": "shiguang/resources/JXUST/jxust.js"
+      }
+    },
+    "row": {
+      "id": "JXUST",
+      "initial": "J",
+      "name": "江西理工大学",
+      "resource_folder": "JXUST"
+    }
+  },
+  "jxutcm": {
+    "adapters": {
+      "jxutcm": "qingyu/resources/JXUTCM/JXUTCM"
+    },
+    "files": {
+      "resources/JXUTCM/adapters.yaml": {
+        "sha256": "281902ef7dfcc81582fe3699aca7aa075bb5e084f79b9c9028d41c7febdee573",
+        "source": null
+      },
+      "resources/JXUTCM/jxutcm.js": {
+        "sha256": "01950bfce129aa2c1cc5fb1d5661cf3e67364a3fc55eb7ca9d04c2c05346feea",
+        "source": "qingyu/resources/JXUTCM/jxutcm.js"
+      }
+    },
+    "row": {
+      "id": "JXUTCM",
+      "initial": "J",
+      "name": "江西中医药大学",
+      "resource_folder": "JXUTCM"
+    }
+  },
+  "jyvtc": {
+    "adapters": {
+      "jyvtc_01": "shiguang/resources/JYVTC/JYVTC_01"
+    },
+    "files": {
+      "resources/JYVTC/adapters.yaml": {
+        "sha256": "5aab622e6a57bf87ebf2a77ce681d19c2d225294cafff2239bf4e89ce88589a4",
+        "source": null
+      },
+      "resources/JYVTC/jyvtc.js": {
+        "sha256": "3793d35bf919c6e5b982c59da7615478a1b322d24d1c2ffe828272f3298937fd",
+        "source": "shiguang/resources/JYVTC/jyvtc.js"
+      }
+    },
+    "row": {
+      "id": "JYVTC",
+      "initial": "J",
+      "name": "济源职业技术学院",
+      "resource_folder": "JYVTC"
+    }
+  },
+  "ksu": {
+    "adapters": {
+      "ksu_01": "shiguang/resources/KSU/KSU_01"
+    },
+    "files": {
+      "resources/KSU/adapters.yaml": {
+        "sha256": "641fdcceaa6fc979bde30847d3b0cfd29dd9e2c8a4b63243a506f4ebe45ca064",
+        "source": null
+      },
+      "resources/KSU/ksu_01.js": {
+        "sha256": "2fbb93bd5cfade76ee85e0cc571654cb409bfcc63f9c330674712e2e86f2c5a0",
+        "source": "shiguang/resources/KSU/ksu_01.js"
+      }
+    },
+    "row": {
+      "id": "KSU",
+      "initial": "K",
+      "name": "喀什大学",
+      "resource_folder": "KSU"
+    }
+  },
+  "kust": {
+    "adapters": {
+      "kust_01": "shiguang/resources/KUST/KUST_01",
+      "kust_02": "shiguang/resources/KUST/KUST_02"
+    },
+    "files": {
+      "resources/KUST/adapters.yaml": {
+        "sha256": "4964a948b65f3bf4bdac3e09fc22ba605fed23bc7a299c8b7b36db7e68f34ce9",
+        "source": null
+      },
+      "resources/KUST/kust.js": {
+        "sha256": "9559a7856acf08214c1c0787d57ef8be4a9b2ba521245ffa4c36f3da4862895c",
+        "source": "shiguang/resources/KUST/kust.js"
+      }
+    },
+    "row": {
+      "id": "KUST",
+      "initial": "K",
+      "name": "昆明理工大学",
+      "resource_folder": "KUST"
+    }
+  },
+  "lcudcc": {
+    "adapters": {
+      "lcudcc": "shiguang/resources/LCUDCC/LCUDCC"
+    },
+    "files": {
+      "resources/LCUDCC/adapters.yaml": {
+        "sha256": "8936f080790cbfef4ef6165af27aefc3ed2bab48f63e0e5976679fc19764420c",
+        "source": null
+      },
+      "resources/LCUDCC/lcudcc.js": {
+        "sha256": "e8f2cf94dfe9d5382cf086173ff6bd90a097b094556b2a43e4080b7a97864228",
+        "source": "shiguang/resources/LCUDCC/lcudcc.js"
+      }
+    },
+    "row": {
+      "id": "LCUDCC",
+      "initial": "L",
+      "name": "聊城大学东昌学院",
+      "resource_folder": "LCUDCC"
+    }
+  },
+  "lidapoly": {
+    "adapters": {
+      "lidapoly": "shiguang/resources/LIDAPOLY/LIDAPOLY"
+    },
+    "files": {
+      "resources/LIDAPOLY/adapters.yaml": {
+        "sha256": "46580ea27131fce3f27551da1effe863a68e9137c6d24bdd2603e1419ee2c724",
+        "source": null
+      },
+      "resources/LIDAPOLY/lidapoly.js": {
+        "sha256": "94eabee57e57a8539e65d1e5e30c90352b10f1ef149124cd2a0ff1420b6c17bd",
+        "source": "shiguang/resources/LIDAPOLY/lidapoly.js"
+      }
+    },
+    "row": {
+      "id": "LIDAPOLY",
+      "initial": "S",
+      "name": "上海立达学院",
+      "resource_folder": "LIDAPOLY"
+    }
+  },
+  "lit": {
+    "adapters": {
+      "lit_01": "shiguang/resources/LIT/LIT_01"
+    },
+    "files": {
+      "resources/LIT/adapters.yaml": {
+        "sha256": "abc3dcd7362f47d068453ba43bf7641e0fc96fc52b03fbb2fa7e7b3eb7d90ac3",
+        "source": null
+      },
+      "resources/LIT/lit_01.js": {
+        "sha256": "2184089f8b3d41ec127df4ef0e626a13572f808289727c07a2cb320a0be1fcb6",
+        "source": "shiguang/resources/LIT/lit_01.js"
+      }
+    },
+    "row": {
+      "id": "LIT",
+      "initial": "L",
+      "name": "洛阳理工学院",
+      "resource_folder": "LIT"
+    }
+  },
+  "lnu": {
+    "adapters": {
+      "lnu_01": "shiguang/resources/LNU/LNU_01"
+    },
+    "files": {
+      "resources/LNU/LNU_01.js": {
+        "sha256": "bcaacd7d97f2f0747b7c83fd350363b86f9c923653fa0b6d871b8c9c59aac92b",
+        "source": "shiguang/resources/LNU/LNU_01.js"
+      },
+      "resources/LNU/adapters.yaml": {
+        "sha256": "75abd2f592fd15cca720ea91e966f10e4f5837202d54af39eb310f0e629bd53c",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "LNU",
+      "initial": "L",
+      "name": "辽宁大学",
+      "resource_folder": "LNU"
+    }
+  },
+  "lut": {
+    "adapters": {
+      "lut": "shiguang/resources/LUT/LUT"
+    },
+    "files": {
+      "resources/LUT/LUT.js": {
+        "sha256": "756ebb91c4fac224677e815274e650430f1276d6d997c093ae13a1a493f2fc69",
+        "source": "shiguang/resources/LUT/LUT.js"
+      },
+      "resources/LUT/adapters.yaml": {
+        "sha256": "d974793339c4a153139f64f27065438cc035f82ff92be3900f7542a5ed547d6d",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "LUT",
+      "initial": "L",
+      "name": "兰州理工大学",
+      "resource_folder": "LUT"
+    }
+  },
+  "lyu": {
+    "adapters": {
+      "lyu": "shiguang/resources/LYU/LYU"
+    },
+    "files": {
+      "resources/LYU/adapters.yaml": {
+        "sha256": "6a057a8d649acdce03f3c6e476ed377010041fe36079c07295ecf1d049739e09",
+        "source": null
+      },
+      "resources/LYU/lyu.js": {
+        "sha256": "47f1b8ce1f7e4a5bd5d151fd59bc50987c39b4a9326bbd4854beb9e6e69e9e25",
+        "source": "shiguang/resources/LYU/lyu.js"
+      }
+    },
+    "row": {
+      "id": "LYU",
+      "initial": "L",
+      "name": "临沂大学",
+      "resource_folder": "LYU"
+    }
+  },
+  "lzu": {
+    "adapters": {
+      "lzu_01": "shiguang/resources/LZU/LZU_01"
+    },
+    "files": {
+      "resources/LZU/adapters.yaml": {
+        "sha256": "300e7dd48b9ab8b24c12658aef2af60d59bb5c6ef3c19352d067420ec11622de",
+        "source": null
+      },
+      "resources/LZU/lzu.js": {
+        "sha256": "e3b784ff3e834a2c0107b6855c27446d238e135ef046bbc8f9e06367972834c9",
+        "source": "shiguang/resources/LZU/lzu.js"
+      }
+    },
+    "row": {
+      "id": "LZU",
+      "initial": "L",
+      "name": "兰州大学",
+      "resource_folder": "LZU"
+    }
+  },
+  "masu": {
+    "adapters": {
+      "masu_01": "shiguang/resources/MASU/MASU_01"
+    },
+    "files": {
+      "resources/MASU/adapters.yaml": {
+        "sha256": "57feaa857a1762d146bbf7a6b44d48f10e5989b77f026a0733d5157a58362821",
+        "source": null
+      },
+      "resources/MASU/masu.js": {
+        "sha256": "ef3c781684b2127844cb81b17438a8594c5895fae0647321ed3a87c7f779b0a0",
+        "source": "shiguang/resources/MASU/masu.js"
+      }
+    },
+    "row": {
+      "id": "MASU",
+      "initial": "M",
+      "name": "马鞍山学院",
+      "resource_folder": "MASU"
+    }
+  },
+  "mku": {
+    "adapters": {
+      "mku_01": "shiguang/resources/MKU/MKU_01"
+    },
+    "files": {
+      "resources/MKU/adapters.yaml": {
+        "sha256": "62a7e9092a2c21205e4f5c6bb67767a466ce2fec51608b1b1e65dd5485b8e99a",
+        "source": null
+      },
+      "resources/MKU/mku.js": {
+        "sha256": "fdbea6132f9075f2e06f73f116a7527cf6ac38aa2e952ba45b6590424af1ba72",
+        "source": "shiguang/resources/MKU/mku.js"
+      }
+    },
+    "row": {
+      "id": "MKU",
+      "initial": "M",
+      "name": "闽南科技学院",
+      "resource_folder": "MKU"
+    }
+  },
+  "mmpt": {
+    "adapters": {
+      "mmpt": "shiguang/resources/MMPT/MMPT"
+    },
+    "files": {
+      "resources/MMPT/adapters.yaml": {
+        "sha256": "174002d102832f2d5d5ab0f3fabd6a1de0ab063027b8c6738281ab525e63605c",
+        "source": null
+      },
+      "resources/MMPT/mmpt.js": {
+        "sha256": "aa5ad867fa545152b0ffd4090701bfb1a4fe56462a0b17f5f661493386f99052",
+        "source": "shiguang/resources/MMPT/mmpt.js"
+      }
+    },
+    "row": {
+      "id": "MMPT",
+      "initial": "M",
+      "name": "茂名职业技术学院",
+      "resource_folder": "MMPT"
+    }
+  },
+  "mysy": {
+    "adapters": {
+      "mysy": "shiguang/resources/MYSY/MYSY"
+    },
+    "files": {
+      "resources/MYSY/adapters.yaml": {
+        "sha256": "93c5cf5f2c86d31501aa0bf2219dbd4adbe19661617072a490682a4dcf1daa14",
+        "source": null
+      },
+      "resources/MYSY/mysy.js": {
+        "sha256": "c71ca78cca3feff67bb487ece211b24a5bd4feb74b217f8118447969479ff5f1",
+        "source": "shiguang/resources/MYSY/mysy.js"
+      }
+    },
+    "row": {
+      "id": "MYSY",
+      "initial": "M",
+      "name": "绵阳师范学院",
+      "resource_folder": "MYSY"
+    }
+  },
+  "nankai": {
+    "adapters": {
+      "nankai": "shiguang/resources/NANKAI/NANKAI"
+    },
+    "files": {
+      "resources/NANKAI/adapters.yaml": {
+        "sha256": "ad155a34d1bc17637900d74c21a133a15b9344bdd5ad1b8fdba7ece95fabdb86",
+        "source": null
+      },
+      "resources/NANKAI/nankai.js": {
+        "sha256": "2f0046ed45b96579ede7fa8fd070f908130b56a63d5cd1436549c9791db15ffa",
+        "source": "shiguang/resources/NANKAI/nankai.js"
+      }
+    },
+    "row": {
+      "id": "NANKAI",
+      "initial": "N",
+      "name": "南开大学",
+      "resource_folder": "NANKAI"
+    }
+  },
+  "nbut": {
+    "adapters": {
+      "nbut_01": "shiguang/resources/NBUT/NBUT_01"
+    },
+    "files": {
+      "resources/NBUT/adapters.yaml": {
+        "sha256": "e071b00d0c979ae04bc93988b738c9f4836ac5fb0e92d11934fca73dccfcb5cf",
+        "source": null
+      },
+      "resources/NBUT/nbut.js": {
+        "sha256": "bc65987cc2d8b7064d1e5d9ddc01d521986c7b9cbcfb3a2613161c06bb57364b",
+        "source": "shiguang/resources/NBUT/nbut.js"
+      }
+    },
+    "row": {
+      "id": "NBUT",
+      "initial": "N",
+      "name": "宁波工程学院",
+      "resource_folder": "NBUT"
+    }
+  },
+  "nchu": {
+    "adapters": {
+      "nchu_01": "shiguang/resources/NCHU/NCHU_01"
+    },
+    "files": {
+      "resources/NCHU/adapters.yaml": {
+        "sha256": "c863306afededbb184fcb572f3bb97876c6c11607c4b3e7e2a4defa85aa3beb6",
+        "source": null
+      },
+      "resources/NCHU/nchu.js": {
+        "sha256": "d9fb2ebc7393866cfa6243dce382c2d81ef47d81c6137e0f12b846d9d5142aa6",
+        "source": "shiguang/resources/NCHU/nchu.js"
+      }
+    },
+    "row": {
+      "id": "NCHU",
+      "initial": "N",
+      "name": "南昌航空大学",
+      "resource_folder": "NCHU"
+    }
+  },
+  "ncut": {
+    "adapters": {
+      "ncut_01": "shiguang/resources/NCUT/NCUT_01"
+    },
+    "files": {
+      "resources/NCUT/adapters.yaml": {
+        "sha256": "b03c1e84885b8576d451dad1bdc15a9af52c3b8dde034908d1aa152971b27f4a",
+        "source": null
+      },
+      "resources/NCUT/ncut_01.js": {
+        "sha256": "a31de7eb8544a22aadc978f58adb3da8d69be5957cb8d993f1ca84bd5111799a",
+        "source": "shiguang/resources/NCUT/ncut_01.js"
+      }
+    },
+    "row": {
+      "id": "NCUT",
+      "initial": "B",
+      "name": "北方工业大学",
+      "resource_folder": "NCUT"
+    }
+  },
+  "neau": {
+    "adapters": {
+      "neau_01": "shiguang/resources/NEAU/NEAU_01"
+    },
+    "files": {
+      "resources/NEAU/NEAU_01.js": {
+        "sha256": "bae3115d0c1e5134c1babfaf82403807e61ed23cf64d8b736d2b58e5a120035f",
+        "source": "shiguang/resources/NEAU/NEAU_01.js"
+      },
+      "resources/NEAU/adapters.yaml": {
+        "sha256": "46da1c5ec50b45f54cdedf274b2f1950fc0087d158dea2251f982c6c853fc3a5",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "NEAU",
+      "initial": "D",
+      "name": "东北农业大学",
+      "resource_folder": "NEAU"
+    }
+  },
+  "nefu": {
+    "adapters": {
+      "nefu_01": "shiguang/resources/NEFU/NEFU_01"
+    },
+    "files": {
+      "resources/NEFU/adapters.yaml": {
+        "sha256": "2d4dc4744828894b02b6c4a9494bea929507e18880be08e6a2f79b3a60fef8fe",
+        "source": null
+      },
+      "resources/NEFU/nefu.js": {
+        "sha256": "13dc43d0c6afd57c155a5b303ca405c225c7b701c4f42757085d4dd9af846929",
+        "source": "shiguang/resources/NEFU/nefu.js"
+      }
+    },
+    "row": {
+      "id": "NEFU",
+      "initial": "D",
+      "name": "东北林业大学",
+      "resource_folder": "NEFU"
+    }
+  },
+  "nenu": {
+    "adapters": {
+      "nenu_01": "shiguang/resources/NENU/NENU_01"
+    },
+    "files": {
+      "resources/NENU/NENU_01.js": {
+        "sha256": "30fac440cf507880bbfe6e642d9102da844a7e78b56fbe97d7b9b1751812906a",
+        "source": "shiguang/resources/NENU/NENU_01.js"
+      },
+      "resources/NENU/adapters.yaml": {
+        "sha256": "863492df68aa953f8dfd7070a52fecf1bd9738bbca6fe6c4577dca386d1c18f7",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "NENU",
+      "initial": "D",
+      "name": "东北师范大学",
+      "resource_folder": "NENU"
+    }
+  },
+  "neu": {
+    "adapters": {
+      "neu_1": "shiguang/resources/NEU/NEU_1",
+      "neu_2": "shiguang/resources/NEU/NEU_2"
+    },
+    "files": {
+      "resources/NEU/adapters.yaml": {
+        "sha256": "591321ff92b0efcb30a4a0f3ca1445245d1b7bb66f99e62e260513c8c166c2ed",
+        "source": null
+      },
+      "resources/NEU/neu.js": {
+        "sha256": "ac869c5b79bddc06cc9333d58f8b7bc70005303b45857aa6a0b5b1c776f84c7c",
+        "source": "shiguang/resources/NEU/neu.js"
+      },
+      "resources/NEU/neuyjs.js": {
+        "sha256": "4a09c70f02610b4b1bdcc4c4b53807fcdf9bbe17dd22e93bb7132441a1a31992",
+        "source": "shiguang/resources/NEU/neuyjs.js"
+      }
+    },
+    "row": {
+      "id": "NEU",
+      "initial": "D",
+      "name": "东北大学",
+      "resource_folder": "NEU"
+    }
+  },
+  "neuq": {
+    "adapters": {
+      "neuq": "shiguang/resources/NEUQ/NEUQ"
+    },
+    "files": {
+      "resources/NEUQ/adapters.yaml": {
+        "sha256": "0ea811c8f643ca40877d20afd08db89929409f39c3100037dda60d9580e8deda",
+        "source": null
+      },
+      "resources/NEUQ/neuq.js": {
+        "sha256": "7a25e9da28265faa55b14750e68149eaee6f24d48cd52075cd78797abcd01fb8",
+        "source": "shiguang/resources/NEUQ/neuq.js"
+      }
+    },
+    "row": {
+      "id": "NEUQ",
+      "initial": "D",
+      "name": "东北大学秦皇岛分校",
+      "resource_folder": "NEUQ"
+    }
+  },
+  "niit": {
+    "adapters": {
+      "niit": "shiguang/resources/NIIT/NIIT"
+    },
+    "files": {
+      "resources/NIIT/adapters.yaml": {
+        "sha256": "1dc1c315b9b821814872126c5fe95a92cef2a78e6caa9f066357a048a335f07c",
+        "source": null
+      },
+      "resources/NIIT/niit.js": {
+        "sha256": "3c2cb5f050ac739602f91e8ea275f696e7a5092ea36e76f3f9971396d93036f9",
+        "source": "shiguang/resources/NIIT/niit.js"
+      }
+    },
+    "row": {
+      "id": "NIIT",
+      "initial": "N",
+      "name": "南京工业职业技术大学",
+      "resource_folder": "NIIT"
+    }
+  },
+  "njcit": {
+    "adapters": {
+      "njcit": "shiguang/resources/NJCIT/NJCIT"
+    },
+    "files": {
+      "resources/NJCIT/adapters.yaml": {
+        "sha256": "3901790ec1c632276e4949aedb9fa3fbe3ef452bea08f6806a7163acae64b6f1",
+        "source": null
+      },
+      "resources/NJCIT/njcit.js": {
+        "sha256": "b1b27c3e846ba5a6641548b1ee0e81de69371872ac1a10e7bffc9baa4987765a",
+        "source": "shiguang/resources/NJCIT/njcit.js"
+      }
+    },
+    "row": {
+      "id": "NJCIT",
+      "initial": "N",
+      "name": "南京信息职业技术学院",
+      "resource_folder": "NJCIT"
+    }
+  },
+  "njfu": {
+    "adapters": {
+      "njfu_01": "shiguang/resources/NJFU/NJFU_01"
+    },
+    "files": {
+      "resources/NJFU/adapters.yaml": {
+        "sha256": "0663371ce01cd498cca13d9c487ea741edc115ca379a981a5d817adf8156ffdc",
+        "source": null
+      },
+      "resources/NJFU/njfu_01.js": {
+        "sha256": "86f36944f407de5d8c65bd06c5d77e897f846604017d27011cb366c5689e3664",
+        "source": "shiguang/resources/NJFU/njfu_01.js"
+      }
+    },
+    "row": {
+      "id": "NJFU",
+      "initial": "N",
+      "name": "南京林业大学",
+      "resource_folder": "NJFU"
+    }
+  },
+  "njnu": {
+    "adapters": {
+      "njnu": "shiguang/resources/NJNU/NJNU"
+    },
+    "files": {
+      "resources/NJNU/adapters.yaml": {
+        "sha256": "c00e072f5e429d1ac563a37306c6e378138815ea29b49cae4a72c11578d1dd48",
+        "source": null
+      },
+      "resources/NJNU/njnu.js": {
+        "sha256": "00420fb6b20e6c86a1b20dab64a15adcbf9f6cd3168f8c4fde88c242c94ccc7e",
+        "source": "shiguang/resources/NJNU/njnu.js"
+      }
+    },
+    "row": {
+      "id": "NJNU",
+      "initial": "N",
+      "name": "南京师范大学",
+      "resource_folder": "NJNU"
+    }
+  },
+  "njtech": {
+    "adapters": {
+      "njtech": "shiguang/resources/NJTECH/NJTECH"
+    },
+    "files": {
+      "resources/NJTECH/adapters.yaml": {
+        "sha256": "e3186616d0037cd5c26745ff9493d6cd6c6684bfe2204f7ee01c7bc82727d35e",
+        "source": null
+      },
+      "resources/NJTECH/njtech.js": {
+        "sha256": "6d042d26d029bdd52b25533222f85324671e06233b8b81a535c15797c531c8e5",
+        "source": "shiguang/resources/NJTECH/njtech.js"
+      }
+    },
+    "row": {
+      "id": "NJTECH",
+      "initial": "N",
+      "name": "南京工业大学",
+      "resource_folder": "NJTECH"
+    }
+  },
+  "njupt": {
+    "adapters": {
+      "njupt_01": "shiguang/resources/NJUPT/NJUPT_01"
+    },
+    "files": {
+      "resources/NJUPT/adapters.yaml": {
+        "sha256": "a850c9b1d5efc4d0197ac32c260ee2363f4ba62ca37770c2729f6cee9ead788b",
+        "source": null
+      },
+      "resources/NJUPT/njupt_01.js": {
+        "sha256": "ebeab767181d40d390c33f6f40edae9c7c49cae66791dc7492529f21fafb749a",
+        "source": "shiguang/resources/NJUPT/njupt_01.js"
+      }
+    },
+    "row": {
+      "id": "NJUPT",
+      "initial": "N",
+      "name": "南京邮电大学",
+      "resource_folder": "NJUPT"
+    }
+  },
+  "ntu": {
+    "adapters": {
+      "ntu": "shiguang/resources/NTU/NTU"
+    },
+    "files": {
+      "resources/NTU/adapters.yaml": {
+        "sha256": "07c35b8a57afaa720b4db08e4030de52e85b2face1691d10d74dfc5b38d97421",
+        "source": null
+      },
+      "resources/NTU/ntu.js": {
+        "sha256": "b57d6986e90a6ab89430c0af2962830665ccd8e7981cdd445eda242212b05fea",
+        "source": "shiguang/resources/NTU/ntu.js"
+      }
+    },
+    "row": {
+      "id": "NTU",
+      "initial": "N",
+      "name": "南通大学",
+      "resource_folder": "NTU"
+    }
+  },
+  "nuaa": {
+    "adapters": {
+      "nuaa_01": "shiguang/resources/NUAA/NUAA_01"
+    },
+    "files": {
+      "resources/NUAA/adapters.yaml": {
+        "sha256": "5e092b182ac7fcddabdb4471e2bc4438fcb33143a16cecc9c6ea312422d09757",
+        "source": null
+      },
+      "resources/NUAA/nuaa_01.js": {
+        "sha256": "56490f96374b4b3d53878565cbaca6c272cc44630ea52f59a5a134f3396f9e4c",
+        "source": "shiguang/resources/NUAA/nuaa_01.js"
+      }
+    },
+    "row": {
+      "id": "NUAA",
+      "initial": "N",
+      "name": "南京航空航天大学",
+      "resource_folder": "NUAA"
+    }
+  },
+  "nuist": {
+    "adapters": {
+      "nuist_01": "shiguang/resources/NUIST/NUIST_01"
+    },
+    "files": {
+      "resources/NUIST/adapters.yaml": {
+        "sha256": "a1fe4b97cdcc135418cf277fdd93adf2e9b2fb2cb85f9dfb1b884e08f96d5468",
+        "source": null
+      },
+      "resources/NUIST/nuist.js": {
+        "sha256": "c1a0ba191c51aa69e64f29b7d0ebcb20bac232dbaf2ab75a55a789b749b304d9",
+        "source": "shiguang/resources/NUIST/nuist.js"
+      }
+    },
+    "row": {
+      "id": "NUIST",
+      "initial": "N",
+      "name": "南京信息工程大学",
+      "resource_folder": "NUIST"
+    }
+  },
+  "nustti": {
+    "adapters": {
+      "nustti_01": "qingyu/resources/NUSTTI/NUSTTI_01"
+    },
+    "files": {
+      "resources/NUSTTI/adapters.yaml": {
+        "sha256": "00783048e2b86c34a8c2007b66f53f052ca16780e7aa98bd443c1ddaf87d1453",
+        "source": null
+      },
+      "resources/NUSTTI/nustti.js": {
+        "sha256": "94432b41fe5d5853e2127a10c0b26bf4ce409bb92419f0a404ffa8f49e709b17",
+        "source": "qingyu/resources/NUSTTI/nustti.js"
+      }
+    },
+    "row": {
+      "id": "NUSTTI",
+      "initial": "N",
+      "name": "南京理工大学泰州科技学院",
+      "resource_folder": "NUSTTI"
+    }
+  },
+  "nwafu": {
+    "adapters": {
+      "nwafu_01": "shiguang/resources/NWAFU/NWAFU_01"
+    },
+    "files": {
+      "resources/NWAFU/adapters.yaml": {
+        "sha256": "f5607830c2180d6efc1e10a61ba600f2efa8c25680c9e53c7a22778e1deb9408",
+        "source": null
+      },
+      "resources/NWAFU/nwafu.js": {
+        "sha256": "31af7fa1d866b135b1f1e9c68a79d0cac20a49b3083bfc6befe2d407b146fbf9",
+        "source": "shiguang/resources/NWAFU/nwafu.js"
+      }
+    },
+    "row": {
+      "id": "NWAFU",
+      "initial": "X",
+      "name": "西北农林科技大学",
+      "resource_folder": "NWAFU"
+    }
+  },
+  "nwpu": {
+    "adapters": {
+      "nwpu_01": "shiguang/resources/NWPU/NWPU_01"
+    },
+    "files": {
+      "resources/NWPU/adapters.yaml": {
+        "sha256": "f5cbbe9788b78cbf5bfde4fbe1ef50cb2c896c6dd167869d7d6a80edd93df94f",
+        "source": null
+      },
+      "resources/NWPU/nwpu_01.js": {
+        "sha256": "8fa451277385ee2d108f98d09fb84b0a5d693613f53c4353648a3e0390d8e8b9",
+        "source": "shiguang/resources/NWPU/nwpu_01.js"
+      }
+    },
+    "row": {
+      "id": "NWPU",
+      "initial": "X",
+      "name": "西北工业大学",
+      "resource_folder": "NWPU"
+    }
+  },
+  "nyist": {
+    "adapters": {
+      "nyist_01": "shiguang/resources/NYIST/NYIST_01"
+    },
+    "files": {
+      "resources/NYIST/adapters.yaml": {
+        "sha256": "53bf9d233d7aa4b4c6307ba75491b83a2d2bbad132956f486dcbdfcd6f82d690",
+        "source": null
+      },
+      "resources/NYIST/nyist.js": {
+        "sha256": "003474ea6d53bf6c614ecc017408d03c070b4db6b27b62368094682f0ff1b748",
+        "source": "shiguang/resources/NYIST/nyist.js"
+      }
+    },
+    "row": {
+      "id": "NYIST",
+      "initial": "N",
+      "name": "南阳理工学院",
+      "resource_folder": "NYIST"
+    }
+  },
+  "nynu": {
+    "adapters": {
+      "nynu_01": "shiguang/resources/NYNU/NYNU_01"
+    },
+    "files": {
+      "resources/NYNU/adapters.yaml": {
+        "sha256": "5a7781f65f4b1ccaaf3cb0007eefcac996534098579ea5cf9c2bfdd4397c1d3f",
+        "source": null
+      },
+      "resources/NYNU/nynu.js": {
+        "sha256": "6ff4d15df17decdece445c712b3ab43be039515fcac620900ee62a3efb69790d",
+        "source": "shiguang/resources/NYNU/nynu.js"
+      }
+    },
+    "row": {
+      "id": "NYNU",
+      "initial": "N",
+      "name": "南阳师范学院",
+      "resource_folder": "NYNU"
+    }
+  },
+  "ouc": {
+    "adapters": {
+      "ouc_01": "shiguang/resources/OUC/OUC_01"
+    },
+    "files": {
+      "resources/OUC/adapters.yaml": {
+        "sha256": "8a70917ccdade401c3639cceaa3a7d60aee7109b9a9f55ed567ac57acce29f56",
+        "source": null
+      },
+      "resources/OUC/ouc_01.js": {
+        "sha256": "247956e0b7034335a42e9ffb1e96b4fc0ebe2568570d059c8466ec4461917c59",
+        "source": "shiguang/resources/OUC/ouc_01.js"
+      }
+    },
+    "row": {
+      "id": "OUC",
+      "initial": "Z",
+      "name": "中国海洋大学",
+      "resource_folder": "OUC"
+    }
+  },
+  "qau": {
+    "adapters": {
+      "qau_01": "shiguang/resources/QAU/QAU_01"
+    },
+    "files": {
+      "resources/QAU/adapters.yaml": {
+        "sha256": "d78eeed1e26ab60dba14cc1a721bf1c7456a951c0733ef369a117e368a0a652a",
+        "source": null
+      },
+      "resources/QAU/qau_01.js": {
+        "sha256": "9ead2f65120631550a39cd685cc862ecbaef3afb5d0d198b8aeb7a05e4a270fe",
+        "source": "shiguang/resources/QAU/qau_01.js"
+      }
+    },
+    "row": {
+      "id": "QAU",
+      "initial": "Q",
+      "name": "青岛农业大学",
+      "resource_folder": "QAU"
+    }
+  },
+  "qdhhc": {
+    "adapters": {
+      "qdhhc": "shiguang/resources/QDHHC/QDHHC"
+    },
+    "files": {
+      "resources/QDHHC/adapters.yaml": {
+        "sha256": "fdd573642b5c4728ebec8ebf6e322d16fc96273fb962969cea6de191b18aa502",
+        "source": null
+      },
+      "resources/QDHHC/qdhhc.js": {
+        "sha256": "f8136d43f84c8b9e1517d4d3632e4c6ae0bd85349bb581c8c3f9aaf38c8e1d98",
+        "source": "shiguang/resources/QDHHC/qdhhc.js"
+      }
+    },
+    "row": {
+      "id": "QDHHC",
+      "initial": "Q",
+      "name": "青岛黄海学院",
+      "resource_folder": "QDHHC"
+    }
+  },
+  "qdu": {
+    "adapters": {
+      "qdu_01": "shiguang/resources/QDU/QDU_01"
+    },
+    "files": {
+      "resources/QDU/adapters.yaml": {
+        "sha256": "e1efaea7a12a9c56546bf992301e52cc837bb11ca086c7cc090b357ad37821cb",
+        "source": null
+      },
+      "resources/QDU/qdu_01.js": {
+        "sha256": "a3a3d9726cff244176c2a1b239407591099797351ed368993f49f69e4a5c78c5",
+        "source": "shiguang/resources/QDU/qdu_01.js"
+      }
+    },
+    "row": {
+      "id": "QDU",
+      "initial": "Q",
+      "name": "青岛大学",
+      "resource_folder": "QDU"
+    }
+  },
+  "qfnu": {
+    "adapters": {
+      "qfnu_01": "shiguang/resources/QFNU/QFNU_01"
+    },
+    "files": {
+      "resources/QFNU/adapters.yaml": {
+        "sha256": "330a6e126a08d8b1fb8929d3beadd5e2c3caf4ac8347b796f19e101b5541f766",
+        "source": null
+      },
+      "resources/QFNU/qfnu_01.js": {
+        "sha256": "2d3ed12ace0d908e14b0abf9d161c307f5c4128a1d97720ce4bc00a9d5d03a88",
+        "source": "shiguang/resources/QFNU/qfnu_01.js"
+      }
+    },
+    "row": {
+      "id": "QFNU",
+      "initial": "Q",
+      "name": "曲阜师范大学",
+      "resource_folder": "QFNU"
+    }
+  },
+  "qhnu": {
+    "adapters": {
+      "qhnu_01": "shiguang/resources/QHNU/QHNU_01"
+    },
+    "files": {
+      "resources/QHNU/adapters.yaml": {
+        "sha256": "1d1ff57a1780a0a6bbc1cd258d1394e9cb3a0268145dbacb5274cf3c29ddd9cb",
+        "source": null
+      },
+      "resources/QHNU/qhnu_01.js": {
+        "sha256": "35df1b1ad2c6544e680457b820d6771427e82971f60cfd85f40319ee4a948d70",
+        "source": "shiguang/resources/QHNU/qhnu_01.js"
+      }
+    },
+    "row": {
+      "id": "QHNU",
+      "initial": "Q",
+      "name": "青海师范大学",
+      "resource_folder": "QHNU"
+    }
+  },
+  "qjnu": {
+    "adapters": {
+      "qjnu_01": "shiguang/resources/QJNU/QJNU_01"
+    },
+    "files": {
+      "resources/QJNU/adapters.yaml": {
+        "sha256": "06d628013145de1e8e8df592ea5552f09adfd3efd8a837e21e7653e59b518f5e",
+        "source": null
+      },
+      "resources/QJNU/qjnu.js": {
+        "sha256": "c864c043ac59bc9e27a174252ae8db96e493b521bd205287155a2aa33d6cc93a",
+        "source": "shiguang/resources/QJNU/qjnu.js"
+      }
+    },
+    "row": {
+      "id": "QJNU",
+      "initial": "Q",
+      "name": "曲靖师范学院",
+      "resource_folder": "QJNU"
+    }
+  },
+  "qqhrit": {
+    "adapters": {
+      "qqhrit": "shiguang/resources/QQHRIT/QQHRIT"
+    },
+    "files": {
+      "resources/QQHRIT/adapters.yaml": {
+        "sha256": "078e72c65577346aad94ddc0b121f51391e16c55cc1b4d385df73863d702241d",
+        "source": null
+      },
+      "resources/QQHRIT/qqhrit.js": {
+        "sha256": "5858e6c431903eb6934b8c013a9cdc01da74cf2d71475d5b6867bca54f6a00fb",
+        "source": "shiguang/resources/QQHRIT/qqhrit.js"
+      }
+    },
+    "row": {
+      "id": "QQHRIT",
+      "initial": "Q",
+      "name": "齐齐哈尔工程学院",
+      "resource_folder": "QQHRIT"
+    }
+  },
+  "qqhru": {
+    "adapters": {
+      "qqhru": "shiguang/resources/QQHRU/QQHRU"
+    },
+    "files": {
+      "resources/QQHRU/adapters.yaml": {
+        "sha256": "5af0f3233e9fe77bd18003a602b81218f127e9fa069370ce3b3fa9441de50d36",
+        "source": null
+      },
+      "resources/QQHRU/qqhru.js": {
+        "sha256": "bec9988d6213ed9fe3581aa4f23f6be84afb01daa1beb01c92544ed72ea8fb1e",
+        "source": "shiguang/resources/QQHRU/qqhru.js"
+      }
+    },
+    "row": {
+      "id": "QQHRU",
+      "initial": "Q",
+      "name": "齐齐哈尔大学",
+      "resource_folder": "QQHRU"
+    }
+  },
+  "qut": {
+    "adapters": {
+      "qut": "shiguang/resources/QUT/QUT"
+    },
+    "files": {
+      "resources/QUT/adapters.yaml": {
+        "sha256": "5e13500791e80eb56ff1259413580a5bbd06ce59481b09f3e232a108900241ca",
+        "source": null
+      },
+      "resources/QUT/qut.js": {
+        "sha256": "86d630eba0c68ee8332b7f4a4e95384bf42724620da8671256f6e64b2d1e42ef",
+        "source": "shiguang/resources/QUT/qut.js"
+      }
+    },
+    "row": {
+      "id": "QUT",
+      "initial": "Q",
+      "name": "青岛理工大学",
+      "resource_folder": "QUT"
+    }
+  },
+  "qvtu": {
+    "adapters": {
+      "qvtu": "shiguang/resources/QVTU/QVTU"
+    },
+    "files": {
+      "resources/QVTU/adapters.yaml": {
+        "sha256": "61d767970133abf0303a85c139848ce6b4f9d1cd5bcb572b399d70357fb9acb8",
+        "source": null
+      },
+      "resources/QVTU/qvtu.js": {
+        "sha256": "77cc0ef21cba3738b083de8d4741df059bc547ed7d64c757eaac6252f06a22f6",
+        "source": "shiguang/resources/QVTU/qvtu.js"
+      }
+    },
+    "row": {
+      "id": "QVTU",
+      "initial": "Q",
+      "name": "泉州职业技术大学",
+      "resource_folder": "QVTU"
+    }
+  },
+  "sanyedu": {
+    "adapters": {
+      "sanyedu": "shiguang/resources/SANYEDU/SANYEDU"
+    },
+    "files": {
+      "resources/SANYEDU/adapters.yaml": {
+        "sha256": "5252c5cf9d215ec19e0465e49ce2ac0d6c5c727237215fba9b6b950cff0ace7d",
+        "source": null
+      },
+      "resources/SANYEDU/sany.js": {
+        "sha256": "de727b1006befb5dcb0d1258e1483927c0bed6d5362195ce714250afb8118a3a",
+        "source": "shiguang/resources/SANYEDU/sany.js"
+      }
+    },
+    "row": {
+      "id": "SANYEDU",
+      "initial": "H",
+      "name": "湖南三一工业职业技术学院",
+      "resource_folder": "SANYEDU"
+    }
+  },
+  "scemi": {
+    "adapters": {
+      "scemi_01": "shiguang/resources/SCEMI/SCEMI_01"
+    },
+    "files": {
+      "resources/SCEMI/adapters.yaml": {
+        "sha256": "4ababccd15b9b84c15754833c3d0cde746a31e69f09ce33536eeb652b7f2b7ba",
+        "source": null
+      },
+      "resources/SCEMI/scemi_01.js": {
+        "sha256": "bcf20686451831a4dce292f64e9652f2962286aea03f3141d5da67a576bf37c1",
+        "source": "shiguang/resources/SCEMI/scemi_01.js"
+      }
+    },
+    "row": {
+      "id": "SCEMI",
+      "initial": "S",
+      "name": "四川机电职业技术学院",
+      "resource_folder": "SCEMI"
+    }
+  },
+  "scetop": {
+    "adapters": {
+      "scetop_01": "shiguang/resources/SCETOP/SCETOP_01"
+    },
+    "files": {
+      "resources/SCETOP/adapters.yaml": {
+        "sha256": "b0439bf67a46f36bc3cb8c1c14d01302830b9430ce770ad012a4a584c0b6801e",
+        "source": null
+      },
+      "resources/SCETOP/scetop_zf_legacy.js": {
+        "sha256": "90b2b00fb13f17fa2d4bcfa4795d21671fab0c754dbeacb2b47afbf117309e2e",
+        "source": "shiguang/resources/SCETOP/scetop_zf_legacy.js"
+      }
+    },
+    "row": {
+      "id": "SCETOP",
+      "initial": "S",
+      "name": "四川托普信息技术职业学院",
+      "resource_folder": "SCETOP"
+    }
+  },
+  "scnu": {
+    "adapters": {
+      "scnu_01": "shiguang/resources/SCNU/SCNU_01"
+    },
+    "files": {
+      "resources/SCNU/adapters.yaml": {
+        "sha256": "91ac98537c8b57e9bf3646bde05dc3fc7ab77e2a71da9e3f5c2a7be4c584371c",
+        "source": null
+      },
+      "resources/SCNU/scnu.js": {
+        "sha256": "4a9145e2bed6e4fc53b679b4feef4df0612c443553905d09c428b678bd1ef38a",
+        "source": "shiguang/resources/SCNU/scnu.js"
+      }
+    },
+    "row": {
+      "id": "SCNU",
+      "initial": "H",
+      "name": "华南师范大学",
+      "resource_folder": "SCNU"
+    }
+  },
+  "sctbc": {
+    "adapters": {
+      "sctbc_01": "shiguang/resources/SCTBC/SCTBC_01"
+    },
+    "files": {
+      "resources/SCTBC/adapters.yaml": {
+        "sha256": "590e85038dc425f86f0f4995c0ee3f4ce9cdab420df29a09b39e3c1a3a42c7d6",
+        "source": null
+      },
+      "resources/SCTBC/sctbc.js": {
+        "sha256": "9c1288d1e40ad8ef27e37c6dcf22ab3b6d8994f49af4dfe83d40dc10ed4c5369",
+        "source": "shiguang/resources/SCTBC/sctbc.js"
+      }
+    },
+    "row": {
+      "id": "SCTBC",
+      "initial": "S",
+      "name": "四川工商职业技术学院",
+      "resource_folder": "SCTBC"
+    }
+  },
+  "scuec": {
+    "adapters": {
+      "scuec": "shiguang/resources/SCUEC/SCUEC"
+    },
+    "files": {
+      "resources/SCUEC/adapters.yaml": {
+        "sha256": "b107375ddfe466cc4b895336c61c72e52fa87da0c9a2ef078dadd99fd0a296b3",
+        "source": null
+      },
+      "resources/SCUEC/scuec.js": {
+        "sha256": "b43de702877c64a25c221bb2748e42a056392f7d507e4b550ffafc202b83b1ea",
+        "source": "shiguang/resources/SCUEC/scuec.js"
+      }
+    },
+    "row": {
+      "id": "SCUEC",
+      "initial": "Z",
+      "name": "中南民族大学",
+      "resource_folder": "SCUEC"
+    }
+  },
+  "scut": {
+    "adapters": {
+      "scut_01": "shiguang/resources/SCUT/SCUT_01",
+      "scut_02": "shiguang/resources/SCUT/SCUT_02"
+    },
+    "files": {
+      "resources/SCUT/SCUT_01.js": {
+        "sha256": "215dbca6d2e0dcd61d2c574d8f38b43bdc5cc76ea29275e2a146068bcdf8f9a9",
+        "source": "shiguang/resources/SCUT/SCUT_01.js"
+      },
+      "resources/SCUT/adapters.yaml": {
+        "sha256": "48a66edc5edaddfbbcf1eebe7d4e3fe08191223a734d8bdb8598918e40fb5547",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "SCUT",
+      "initial": "H",
+      "name": "华南理工大学",
+      "resource_folder": "SCUT"
+    }
+  },
+  "sddfvc": {
+    "adapters": {
+      "sddfvc": "shiguang/resources/SDDFVC/SDDFVC"
+    },
+    "files": {
+      "resources/SDDFVC/adapters.yaml": {
+        "sha256": "5bb8f3ba7389e531ef07b0b52ce09dcb2c2187d47a819d63530dfe2aaeb855ba",
+        "source": null
+      },
+      "resources/SDDFVC/sddfvc.js": {
+        "sha256": "8727664f5a4811e66797d9ae184dcfeca6316005a510cc8b0303d02666acc143",
+        "source": "shiguang/resources/SDDFVC/sddfvc.js"
+      }
+    },
+    "row": {
+      "id": "SDDFVC",
+      "initial": "S",
+      "name": "山东药品食品职业学院",
+      "resource_folder": "SDDFVC"
+    }
+  },
+  "sdipct": {
+    "adapters": {
+      "sdipct": "shiguang/resources/SDIPCT/SDIPCT"
+    },
+    "files": {
+      "resources/SDIPCT/adapters.yaml": {
+        "sha256": "b84f0a8b507d85b6ed62ac477371713bfa902cc49861db67ee5fe58cb23e25cd",
+        "source": null
+      },
+      "resources/SDIPCT/sdipct.js": {
+        "sha256": "c02c0d5f5220ed6ce0d5c09eef46d36c8b30aa07662bbdaa5450835030a8594e",
+        "source": "shiguang/resources/SDIPCT/sdipct.js"
+      }
+    },
+    "row": {
+      "id": "SDIPCT",
+      "initial": "S",
+      "name": "山东石油化工学院",
+      "resource_folder": "SDIPCT"
+    }
+  },
+  "sdjtu": {
+    "adapters": {
+      "sdjtu": "shiguang/resources/SDJTU/SDJTU"
+    },
+    "files": {
+      "resources/SDJTU/adapters.yaml": {
+        "sha256": "ecd6872d842bb5514c4feaac6b9eeb5abcd77d6db5122bea08615b4244ba2651",
+        "source": null
+      },
+      "resources/SDJTU/sdjtu.js": {
+        "sha256": "12da8090e70513af8dd3cc3c1f3f092d880a313fd7c38c113b37d41a8a71a89e",
+        "source": "shiguang/resources/SDJTU/sdjtu.js"
+      }
+    },
+    "row": {
+      "id": "SDJTU",
+      "initial": "S",
+      "name": "山东交通学院",
+      "resource_folder": "SDJTU"
+    }
+  },
+  "sdlivc": {
+    "adapters": {
+      "sdlivc": "shiguang/resources/SDLIVC/SDLIVC"
+    },
+    "files": {
+      "resources/SDLIVC/adapters.yaml": {
+        "sha256": "22a8111b4af32f1179df8410832f63fff108506e082dca7a994198e7f6db7af5",
+        "source": null
+      },
+      "resources/SDLIVC/sdlivc.js": {
+        "sha256": "359c390ef04adaccde08d28b07957072044f80c958845c34e28ee406149da2c0",
+        "source": "shiguang/resources/SDLIVC/sdlivc.js"
+      }
+    },
+    "row": {
+      "id": "SDLIVC",
+      "initial": "S",
+      "name": "山东轻工职业学院",
+      "resource_folder": "SDLIVC"
+    }
+  },
+  "sdnu": {
+    "adapters": {
+      "sdnu": "shiguang/resources/SDNU/SDNU"
+    },
+    "files": {
+      "resources/SDNU/adapters.yaml": {
+        "sha256": "f9a581df651cc112f041977b22ddc67c161692268e277746f4cbe209130615e1",
+        "source": null
+      },
+      "resources/SDNU/sdnu.js": {
+        "sha256": "1f9c5426e5b6a6affbed7a0b2ae01dec3c806a47861cc549a2fa54c90b3396fe",
+        "source": "shiguang/resources/SDNU/sdnu.js"
+      }
+    },
+    "row": {
+      "id": "SDNU",
+      "initial": "S",
+      "name": "山东师范大学",
+      "resource_folder": "SDNU"
+    }
+  },
+  "sdu": {
+    "adapters": {
+      "sdu_01": "qingyu/resources/SDU/SDU_01"
+    },
+    "files": {
+      "resources/SDU/adapters.yaml": {
+        "sha256": "86072dd0297796fa8337878760df374716d615023c6d09d038b0871acc0a2ffe",
+        "source": null
+      },
+      "resources/SDU/sdu_01.js": {
+        "sha256": "3b085e861b3935659ecd0fd19db432e42ebd33d1c99d6fb0f8f2a373dfc9c200",
+        "source": "qingyu/resources/SDU/sdu_01.js"
+      }
+    },
+    "row": {
+      "id": "SDU",
+      "initial": "S",
+      "name": "山东大学",
+      "resource_folder": "SDU"
+    }
+  },
+  "sdufe": {
+    "adapters": {
+      "sdufe_01": "shiguang/resources/SDUFE/SDUFE_01"
+    },
+    "files": {
+      "resources/SDUFE/adapters.yaml": {
+        "sha256": "c3016cd5c041467bd8cedf9add572815e79ad26cedbccf4c4118e7f254d9888c",
+        "source": null
+      },
+      "resources/SDUFE/sdufe_01.js": {
+        "sha256": "4f6dfea14f32ac15d817d090bac2b946a3dc7c86f562bd67c6694039b12900fa",
+        "source": "shiguang/resources/SDUFE/sdufe_01.js"
+      }
+    },
+    "row": {
+      "id": "SDUFE",
+      "initial": "S",
+      "name": "山东财经大学",
+      "resource_folder": "SDUFE"
+    }
+  },
+  "sdwcvc": {
+    "adapters": {
+      "sdwcvc_01": "shiguang/resources/SDWCVC/SDWCVC_01"
+    },
+    "files": {
+      "resources/SDWCVC/adapters.yaml": {
+        "sha256": "d68baf0f3c70ea73a9553e407a8452615eb6ce3e49f94116d0bd78a6c6d2cf98",
+        "source": null
+      },
+      "resources/SDWCVC/sdwcvc_01.js": {
+        "sha256": "90378837fdbc7b7a4de5c902d6a4c5efdf8f652662844c6affd2cfa283069ce8",
+        "source": "shiguang/resources/SDWCVC/sdwcvc_01.js"
+      }
+    },
+    "row": {
+      "id": "SDWCVC",
+      "initial": "S",
+      "name": "山东水利职业学院",
+      "resource_folder": "SDWCVC"
+    }
+  },
+  "sdyu": {
+    "adapters": {
+      "sdyu_01": "qingyu/resources/SDYU/SDYU_01"
+    },
+    "files": {
+      "resources/SDYU/adapters.yaml": {
+        "sha256": "a6558b2f36fb7333b1c5ff307abbe9f5b6220774311c207cd5eeb8b4896eef7f",
+        "source": null
+      },
+      "resources/SDYU/sdyu.js": {
+        "sha256": "01ba791b4130878a88a1d07be5d945da771954674bbb29a7f8211b2d8055c17a",
+        "source": "qingyu/resources/SDYU/sdyu.js"
+      }
+    },
+    "row": {
+      "id": "SDYU",
+      "initial": "S",
+      "name": "山东青年政治学院",
+      "resource_folder": "SDYU"
+    }
+  },
+  "shiep": {
+    "adapters": {
+      "shiep_01": "shiguang/resources/SHIEP/SHIEP_01"
+    },
+    "files": {
+      "resources/SHIEP/SHIEP.js": {
+        "sha256": "d21d8d99f8513234f88898a879416a1d886ffc335ef9c9f64f420836c1a12dfd",
+        "source": "shiguang/resources/SHIEP/SHIEP.js"
+      },
+      "resources/SHIEP/adapters.yaml": {
+        "sha256": "ef89d98b0b3a3156e623a0e5f161a734a2e062b901ed3192814c409ac64a78bc",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "SHIEP",
+      "initial": "S",
+      "name": "上海电力大学",
+      "resource_folder": "SHIEP"
+    }
+  },
+  "shnu": {
+    "adapters": {
+      "shnu_01": "shiguang/resources/SHNU/SHNU_01"
+    },
+    "files": {
+      "resources/SHNU/adapters.yaml": {
+        "sha256": "ce1860c598137a108784ce9af8b5c74d7846d469b195de1b1677ec25ba667215",
+        "source": null
+      },
+      "resources/SHNU/shnu.js": {
+        "sha256": "271be9cc917af1e1fc5874519c15acb7f1d62c075edce6a75b4b751a3ba2937f",
+        "source": "shiguang/resources/SHNU/shnu.js"
+      }
+    },
+    "row": {
+      "id": "SHNU",
+      "initial": "S",
+      "name": "上海师范大学",
+      "resource_folder": "SHNU"
+    }
+  },
+  "shufezj": {
+    "adapters": {
+      "shufezj": "shiguang/resources/SHUFEZJ/SHUFEZJ"
+    },
+    "files": {
+      "resources/SHUFEZJ/adapters.yaml": {
+        "sha256": "c66bc2a5e3b29e93adebfb86914e736734e3fc91917af85041579f1ab33acb7a",
+        "source": null
+      },
+      "resources/SHUFEZJ/shufezj.js": {
+        "sha256": "775be44fbc3fb4ddf9e31ed706773334dea2b326f1d7be8dacc2fb32940dedb7",
+        "source": "shiguang/resources/SHUFEZJ/shufezj.js"
+      }
+    },
+    "row": {
+      "id": "SHUFEZJ",
+      "initial": "S",
+      "name": "上海财经大学浙江学院",
+      "resource_folder": "SHUFEZJ"
+    }
+  },
+  "shxy": {
+    "adapters": {
+      "shxy": "shiguang/resources/SHXY/SHXY"
+    },
+    "files": {
+      "resources/SHXY/adapters.yaml": {
+        "sha256": "cca361eb0f5350e04e21e95dd622326a60003377f639cc022c4dc1ea8ac7cce4",
+        "source": null
+      },
+      "resources/SHXY/shxy.js": {
+        "sha256": "24c84696b6c41342fc304a8ab6d05d7ae08dd4bfa61507702e36295f8691f16a",
+        "source": "shiguang/resources/SHXY/shxy.js"
+      }
+    },
+    "row": {
+      "id": "SHXY",
+      "initial": "S",
+      "name": "绥化学院",
+      "resource_folder": "SHXY"
+    }
+  },
+  "shzq": {
+    "adapters": {
+      "shzq_01": "shiguang/resources/SHZQ/SHZQ_01"
+    },
+    "files": {
+      "resources/SHZQ/adapters.yaml": {
+        "sha256": "aa6b32cd3d375d887def6c4da5e0e26e2fa6bccfb536c0ee1ec680b95ff0b059",
+        "source": null
+      },
+      "resources/SHZQ/shzq.js": {
+        "sha256": "bd172e764dad9b8a681910e8282dedf5fedf22eec125898c7e08f378276f85bc",
+        "source": "shiguang/resources/SHZQ/shzq.js"
+      }
+    },
+    "row": {
+      "id": "SHZQ",
+      "initial": "S",
+      "name": "上海中侨职业技术大学",
+      "resource_folder": "SHZQ"
+    }
+  },
+  "sicnu": {
+    "adapters": {
+      "sicnu_01": "shiguang/resources/SICNU/SICNU_01"
+    },
+    "files": {
+      "resources/SICNU/adapters.yaml": {
+        "sha256": "d40ade78a8cb7327ff0d3c08d726e07fa7eaa01b11fa11d4b452ce9ec9678bcf",
+        "source": null
+      },
+      "resources/SICNU/school.js": {
+        "sha256": "2ecef72d8621a12efa1ff3553ed67cc03346cdcdca348abca7603166f2548485",
+        "source": "shiguang/resources/SICNU/school.js"
+      }
+    },
+    "row": {
+      "id": "SICNU",
+      "initial": "S",
+      "name": "四川师范大学",
+      "resource_folder": "SICNU"
+    }
+  },
+  "smu": {
+    "adapters": {
+      "smu": "shiguang/resources/SMU/SMU"
+    },
+    "files": {
+      "resources/SMU/adapters.yaml": {
+        "sha256": "65136d046ffd3455e1d5e77756e142d3b11b1599bb0cd1917079e06b0b518954",
+        "source": null
+      },
+      "resources/SMU/smu_01.js": {
+        "sha256": "6b8304f86ca079856c46ffd1c271ae640ffc119830a50290ee3c7a3c15ab39ed",
+        "source": "shiguang/resources/SMU/smu_01.js"
+      }
+    },
+    "row": {
+      "id": "SMU",
+      "initial": "N",
+      "name": "南方医科大学",
+      "resource_folder": "SMU"
+    }
+  },
+  "smxy": {
+    "adapters": {
+      "smxy": "shiguang/resources/SMXY/SMXY"
+    },
+    "files": {
+      "resources/SMXY/adapters.yaml": {
+        "sha256": "9ba912e65f5b096e4fffded0cdeb76b70ccae8173d2b020c7626751e478a5b57",
+        "source": null
+      },
+      "resources/SMXY/smxy.js": {
+        "sha256": "3d6855f96ccf306e55aff4deadb2aa679de24fa8c23f15c85a5e478d59bf6617",
+        "source": "shiguang/resources/SMXY/smxy.js"
+      }
+    },
+    "row": {
+      "id": "SMXY",
+      "initial": "S",
+      "name": "三明学院",
+      "resource_folder": "SMXY"
+    }
+  },
+  "stcnchu": {
+    "adapters": {
+      "stcnchu": "shiguang/resources/STCNCHU/STCNCHU"
+    },
+    "files": {
+      "resources/STCNCHU/adapters.yaml": {
+        "sha256": "4dbfcf6c3c4a9ef41dc9b2bd41302a467c3204b2e20e5ee1748f5351a4fbb490",
+        "source": null
+      },
+      "resources/STCNCHU/stcnchu.js": {
+        "sha256": "ea30eb434858aa50dfffc677b9b329707fb7ddf5114b9152b6831d47c3120525",
+        "source": "shiguang/resources/STCNCHU/stcnchu.js"
+      }
+    },
+    "row": {
+      "id": "STCNCHU",
+      "initial": "N",
+      "name": "南昌航空大学科技学院",
+      "resource_folder": "STCNCHU"
+    }
+  },
+  "suda": {
+    "adapters": {
+      "suda_01": "shiguang/resources/SUDA/SUDA_01"
+    },
+    "files": {
+      "resources/SUDA/adapters.yaml": {
+        "sha256": "09cde15e6a3f08c6a18c3196ee041299ab319129ad039830f8bd30fd19d8a853",
+        "source": null
+      },
+      "resources/SUDA/suda.js": {
+        "sha256": "5f97508eda5647c39d9b19c6f88e9307627873ac253b15ecf422c707f4757b2a",
+        "source": "shiguang/resources/SUDA/suda.js"
+      }
+    },
+    "row": {
+      "id": "SUDA",
+      "initial": "S",
+      "name": "苏州大学",
+      "resource_folder": "SUDA"
+    }
+  },
+  "sustech": {
+    "adapters": {
+      "sustech": "shiguang/resources/SUSTECH/SUSTECH"
+    },
+    "files": {
+      "resources/SUSTECH/adapters.yaml": {
+        "sha256": "b391817e46eb5c0f92be844f63265a8fc93fe1f4df405efaff28aa59dde389cd",
+        "source": null
+      },
+      "resources/SUSTECH/sustech.js": {
+        "sha256": "0a9755b8e526ade2639b8ec00b7dfcf8a613009bbb2eea804c7ca2bb388fec3b",
+        "source": "shiguang/resources/SUSTECH/sustech.js"
+      }
+    },
+    "row": {
+      "id": "SUSTECH",
+      "initial": "N",
+      "name": "南方科技大学",
+      "resource_folder": "SUSTECH"
+    }
+  },
+  "swfu": {
+    "adapters": {
+      "swfu": "shiguang/resources/SWFU/SWFU"
+    },
+    "files": {
+      "resources/SWFU/adapters.yaml": {
+        "sha256": "8653dad4c971b15d8118d3e78c399f561c4c58ea3960dc859f120dc65b6eb6dc",
+        "source": null
+      },
+      "resources/SWFU/swfu.js": {
+        "sha256": "b2f369ce50c5edb51db5077d62127fbe3ddc10d3bee57ebfbca10334b80753d8",
+        "source": "shiguang/resources/SWFU/swfu.js"
+      }
+    },
+    "row": {
+      "id": "SWFU",
+      "initial": "X",
+      "name": "西南林业大学",
+      "resource_folder": "SWFU"
+    }
+  },
+  "swjtu": {
+    "adapters": {
+      "swjtu_01": "shiguang/resources/SWJTU/SWJTU_01"
+    },
+    "files": {
+      "resources/SWJTU/adapters.yaml": {
+        "sha256": "5f98e4e0b64ac449d6c6c88e7161a63d2d029597ab03cf985e2b0e82714de0ac",
+        "source": null
+      },
+      "resources/SWJTU/swjtu_yhxt.js": {
+        "sha256": "ba2b0afab01cf72a3ab613d48d82263d6b116940c055a83f28ffa73c2d65a881",
+        "source": "shiguang/resources/SWJTU/swjtu_yhxt.js"
+      }
+    },
+    "row": {
+      "id": "SWJTU",
+      "initial": "X",
+      "name": "西南交通大学",
+      "resource_folder": "SWJTU"
+    }
+  },
+  "swu": {
+    "adapters": {
+      "swu_01": "shiguang/resources/SWU/SWU_01"
+    },
+    "files": {
+      "resources/SWU/adapters.yaml": {
+        "sha256": "b8e35a3ad8099ffa3c4336d6499d4c017a43504fd1f365993bc69cae81fc4381",
+        "source": null
+      },
+      "resources/SWU/swu.js": {
+        "sha256": "b28d76f1f22e9b190652295eb13f60d06ab1df5661eeee3a703d88ed0bdf0436",
+        "source": "shiguang/resources/SWU/swu.js"
+      }
+    },
+    "row": {
+      "id": "SWU",
+      "initial": "X",
+      "name": "西南大学",
+      "resource_folder": "SWU"
+    }
+  },
+  "sxdzkj": {
+    "adapters": {
+      "sxdzkj": "shiguang/resources/SXDZKJ/SXDZKJ"
+    },
+    "files": {
+      "resources/SXDZKJ/adapters.yaml": {
+        "sha256": "6b87aa5c166f1d55ed16a63953a91259a9f2534dd9e0f12c581254aa34f59c07",
+        "source": null
+      },
+      "resources/SXDZKJ/sxdzkj.js": {
+        "sha256": "6782e5b61e9bd7836906fc54776af31bee5baec1989a389b9f82ba7278246417",
+        "source": "shiguang/resources/SXDZKJ/sxdzkj.js"
+      }
+    },
+    "row": {
+      "id": "SXDZKJ",
+      "initial": "S",
+      "name": "山西电子科技学院",
+      "resource_folder": "SXDZKJ"
+    }
+  },
+  "sxgcxy": {
+    "adapters": {
+      "sxgcxy_01": "shiguang/resources/SXGCXY/SXGCXY_01"
+    },
+    "files": {
+      "resources/SXGCXY/adapters.yaml": {
+        "sha256": "32d7ad065ca121691dc1b2cfa979914298dd0a8f809cefe07141140d2546f599",
+        "source": null
+      },
+      "resources/SXGCXY/sxgcxy_01.js": {
+        "sha256": "f01332617983f3e10d77ccc7364d38a3f008abb64b8d156fb199d9299d8849b9",
+        "source": "shiguang/resources/SXGCXY/sxgcxy_01.js"
+      }
+    },
+    "row": {
+      "id": "SXGCXY",
+      "initial": "S",
+      "name": "山西工程职业学院",
+      "resource_folder": "SXGCXY"
+    }
+  },
+  "syist": {
+    "adapters": {
+      "syist_01": "shiguang/resources/SYIST/SYIST_01"
+    },
+    "files": {
+      "resources/SYIST/adapters.yaml": {
+        "sha256": "338f4e48e06bec8fd316d86811419c8dcd83a9695284088f48d2083a56cd3fd0",
+        "source": null
+      },
+      "resources/SYIST/syist_01.js": {
+        "sha256": "ac0cf0321f3acc0034bef8f11f6862e36504a3d6579714e957979b31ba7d060b",
+        "source": "shiguang/resources/SYIST/syist_01.js"
+      }
+    },
+    "row": {
+      "id": "SYIST",
+      "initial": "S",
+      "name": "沈阳科技学院",
+      "resource_folder": "SYIST"
+    }
+  },
+  "sysu": {
+    "adapters": {
+      "sysu": "shiguang/resources/SYSU/SYSU",
+      "sysu_01": "shiguang/resources/SYSU/SYSU_01"
+    },
+    "files": {
+      "resources/SYSU/adapters.yaml": {
+        "sha256": "75001aebfb6a23bbceb044d4fad6e8b6b1955858e860151a4f926d1bbeefb95e",
+        "source": null
+      },
+      "resources/SYSU/sysu.js": {
+        "sha256": "ebc7670fc01437b02624ab584f5d49dc1e35ce762db477ce5554672a0ba0326f",
+        "source": "shiguang/resources/SYSU/sysu.js"
+      },
+      "resources/SYSU/sysu_01.js": {
+        "sha256": "e1f9329b8bc15b3a5125e1136057f100b41cce55a6f6c5c569e6535811bb99ac",
+        "source": "shiguang/resources/SYSU/sysu_01.js"
+      }
+    },
+    "row": {
+      "id": "SYSU",
+      "initial": "Z",
+      "name": "中山大学",
+      "resource_folder": "SYSU"
+    }
+  },
+  "taru": {
+    "adapters": {
+      "taru_01": "shiguang/resources/TARU/TARU_01"
+    },
+    "files": {
+      "resources/TARU/adapters.yaml": {
+        "sha256": "0e2ae4dfecc3ef527e5cc82f46730f79de10264e61a91387a090e1766c114275",
+        "source": null
+      },
+      "resources/TARU/taru_01.js": {
+        "sha256": "4c026ef5bc6b7615a0f0991722f7678dfbf9c7afab04da5c5659aebbc5c9ff05",
+        "source": "shiguang/resources/TARU/taru_01.js"
+      }
+    },
+    "row": {
+      "id": "TARU",
+      "initial": "T",
+      "name": "塔里木大学",
+      "resource_folder": "TARU"
+    }
+  },
+  "tcu": {
+    "adapters": {
+      "tcu_01": "shiguang/resources/TCU/TCU_01"
+    },
+    "files": {
+      "resources/TCU/adapters.yaml": {
+        "sha256": "8c2c11dfefc869b4cda1db7b8c6c64b0942867dabf2a52f4deebecd99252c6ff",
+        "source": null
+      },
+      "resources/TCU/tcu_01.js": {
+        "sha256": "6fbd5597926714591b6cf312b1b42f2ecba840e4f2c62ac95f53a421e7bed5ee",
+        "source": "shiguang/resources/TCU/tcu_01.js"
+      }
+    },
+    "row": {
+      "id": "TCU",
+      "initial": "T",
+      "name": "天津城建大学",
+      "resource_folder": "TCU"
+    }
+  },
+  "thdm": {
+    "adapters": {
+      "thdm_01": "shiguang/resources/THDM/THDM_01"
+    },
+    "files": {
+      "resources/THDM/THDM_01.js": {
+        "sha256": "a8f0a77c10a69474d456fbed131141938de1c4473cbf7d67ed4f03ab98f64639",
+        "source": "shiguang/resources/THDM/THDM_01.js"
+      },
+      "resources/THDM/adapters.yaml": {
+        "sha256": "0c405535260883d1e51d3d31118c2732155525f97dcd4fb9f07aa36b95d2bb47",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "THDM",
+      "initial": "N",
+      "name": "南昌科技职业大学",
+      "resource_folder": "THDM"
+    }
+  },
+  "tjau": {
+    "adapters": {
+      "tjau": "shiguang/resources/TJAU/TJAU"
+    },
+    "files": {
+      "resources/TJAU/adapters.yaml": {
+        "sha256": "c40629b7e1519f685643165dfd59342cd3cee31ce4fe46615cb92ddd8ba144c1",
+        "source": null
+      },
+      "resources/TJAU/tjau.js": {
+        "sha256": "261dc672eaa04f128e3acf25ed9516e0788babd8520f8673aaa4e613ca6551ae",
+        "source": "shiguang/resources/TJAU/tjau.js"
+      }
+    },
+    "row": {
+      "id": "TJAU",
+      "initial": "T",
+      "name": "天津农学院",
+      "resource_folder": "TJAU"
+    }
+  },
+  "tjut": {
+    "adapters": {
+      "tjut_01": "shiguang/resources/TJUT/TJUT_01"
+    },
+    "files": {
+      "resources/TJUT/adapters.yaml": {
+        "sha256": "bcfd8bba4c14c14092b42d08666daa0b023280408835a594964e5d1bf56b8d2a",
+        "source": null
+      },
+      "resources/TJUT/tjut_01.js": {
+        "sha256": "aa139ef8780aa28dded72d82060c84fd5671b9d923b776942472110e4875cb56",
+        "source": "shiguang/resources/TJUT/tjut_01.js"
+      }
+    },
+    "row": {
+      "id": "TJUT",
+      "initial": "T",
+      "name": "天津理工大学",
+      "resource_folder": "TJUT"
+    }
+  },
+  "tongji": {
+    "adapters": {
+      "tongji_01": "shiguang/resources/TONGJI/TONGJI_01"
+    },
+    "files": {
+      "resources/TONGJI/adapters.yaml": {
+        "sha256": "2217b598149cba8160645db8d69f29b76a291e9b6c1ab2d636e19825bd9a922d",
+        "source": null
+      },
+      "resources/TONGJI/tongji_01.js": {
+        "sha256": "3b8b1bbc8fd31a22d3d42aaa988f88abe833a023d411b8d5c872718c1bdc310e",
+        "source": "shiguang/resources/TONGJI/tongji_01.js"
+      }
+    },
+    "row": {
+      "id": "TONGJI",
+      "initial": "T",
+      "name": "同济大学",
+      "resource_folder": "TONGJI"
+    }
+  },
+  "tsu": {
+    "adapters": {
+      "tsu_01": "shiguang/resources/TSU/TSU_01"
+    },
+    "files": {
+      "resources/TSU/adapters.yaml": {
+        "sha256": "a5d5d9955ec2608bd608a301b067297b4bd5415dfbcdf2f65921f4429b7c65b0",
+        "source": null
+      },
+      "resources/TSU/tsu_01.js": {
+        "sha256": "fe9cbbfde3dfbceda0d3f6f90b88a6bfc400fc44423e5346615ac0826fb07853",
+        "source": "shiguang/resources/TSU/tsu_01.js"
+      }
+    },
+    "row": {
+      "id": "TSU",
+      "initial": "T",
+      "name": "泰山学院",
+      "resource_folder": "TSU"
+    }
+  },
+  "tust": {
+    "adapters": {
+      "tust_01": "shiguang/resources/TUST/TUST_01"
+    },
+    "files": {
+      "resources/TUST/adapters.yaml": {
+        "sha256": "4cb983466887a7a938cff02e2de1bfd7d6ce15e86d2806ffc16b2431e6433053",
+        "source": null
+      },
+      "resources/TUST/tust_01.js": {
+        "sha256": "e9b2c53c59be41953b899fed86263fde90604ac22c43e7cd0e134744dcbeeda7",
+        "source": "shiguang/resources/TUST/tust_01.js"
+      }
+    },
+    "row": {
+      "id": "TUST",
+      "initial": "T",
+      "name": "天津科技大学",
+      "resource_folder": "TUST"
+    }
+  },
+  "ucass": {
+    "adapters": {
+      "ucass_01": "shiguang/resources/UCASS/UCASS_01"
+    },
+    "files": {
+      "resources/UCASS/adapters.yaml": {
+        "sha256": "97ad97dd6a2ef542b166fb0fa43000d9444b9ad55d875e254470c54cb31515ba",
+        "source": null
+      },
+      "resources/UCASS/ucass_01.js": {
+        "sha256": "d91620ea64a2679d4dfa89c254bdd255ef4ac85e99ebdd27a7e9d01da3bc066c",
+        "source": "shiguang/resources/UCASS/ucass_01.js"
+      }
+    },
+    "row": {
+      "id": "UCASS",
+      "initial": "Z",
+      "name": "中国社会科学院大学",
+      "resource_folder": "UCASS"
+    }
+  },
+  "uestc": {
+    "adapters": {
+      "uestc_01": "shiguang/resources/UESTC/UESTC_01"
+    },
+    "files": {
+      "resources/UESTC/adapters.yaml": {
+        "sha256": "e24c43d431fa9956fce261b382ab9cc00d7eb01a45dd0bf294f39005c3a30ea8",
+        "source": null
+      },
+      "resources/UESTC/uestc.js": {
+        "sha256": "985ee53eb6a7d49ad92997f057126d625d448bbe44acc38a5a79256be04e2ec3",
+        "source": "shiguang/resources/UESTC/uestc.js"
+      }
+    },
+    "row": {
+      "id": "UESTC",
+      "initial": "D",
+      "name": "电子科技大学",
+      "resource_folder": "UESTC"
+    }
+  },
+  "ujn": {
+    "adapters": {
+      "ujn_01": "shiguang/resources/UJN/UJN_01"
+    },
+    "files": {
+      "resources/UJN/adapters.yaml": {
+        "sha256": "f91fe2a8a4244db5cf0791393b17c2a6f8725b4724cf1745ffa61cd47c0928b9",
+        "source": null
+      },
+      "resources/UJN/school.js": {
+        "sha256": "71cef415eed697ef1dc8234c1fac2e277857970ad58030f856235bf72fc354a1",
+        "source": "shiguang/resources/UJN/school.js"
+      }
+    },
+    "row": {
+      "id": "UJN",
+      "initial": "J",
+      "name": "济南大学",
+      "resource_folder": "UJN"
+    }
+  },
+  "ujs": {
+    "adapters": {
+      "ujs_01": "shiguang/resources/UJS/UJS_01",
+      "ujs_02": "shiguang/resources/UJS/UJS_02"
+    },
+    "files": {
+      "resources/UJS/adapters.yaml": {
+        "sha256": "323ce926f0f8b48c8098fe795cd97b5a164a1edd5be1f4fe7686f7b6a35bbac8",
+        "source": null
+      },
+      "resources/UJS/ujs_yjs_v1.0.js": {
+        "sha256": "d7b5f2d57edc8702c249abd9c6189ac2c3f7f95cfac5b839be89cd47004c47a2",
+        "source": "shiguang/resources/UJS/ujs_yjs_v1.0.js"
+      },
+      "resources/UJS/ujs_zhengfang_v9.0.js": {
+        "sha256": "5e61b29443c7de8cab4805be057fa2034ca61b702051fb6a8d219ec7fe577ae4",
+        "source": "shiguang/resources/UJS/ujs_zhengfang_v9.0.js"
+      }
+    },
+    "row": {
+      "id": "UJS",
+      "initial": "J",
+      "name": "江苏大学",
+      "resource_folder": "UJS"
+    }
+  },
+  "upc": {
+    "adapters": {
+      "upc": "shiguang/resources/UPC/UPC",
+      "upc_grad": "shiguang/resources/UPC/UPC_GRAD"
+    },
+    "files": {
+      "resources/UPC/adapters.yaml": {
+        "sha256": "efdf724e9869331659decfbae26bf40d09f4abeae1fac40961290156cb596552",
+        "source": null
+      },
+      "resources/UPC/upc.js": {
+        "sha256": "5330d2d7f9b5e2965e99d38831a4e97ff366d3efd574c73e27d5c6fa4a3f4cb6",
+        "source": "shiguang/resources/UPC/upc.js"
+      },
+      "resources/UPC/upc_graduate.js": {
+        "sha256": "e53a23a6fb495082039b1e69d7e0a51894d8357779391102ac6c59b82620d191",
+        "source": "shiguang/resources/UPC/upc_graduate.js"
+      }
+    },
+    "row": {
+      "id": "UPC",
+      "initial": "Z",
+      "name": "中国石油大学(华东)",
+      "resource_folder": "UPC"
+    }
+  },
+  "usc": {
+    "adapters": {
+      "usc_01": "shiguang/resources/USC/USC_01"
+    },
+    "files": {
+      "resources/USC/adapters.yaml": {
+        "sha256": "67275dcc3e16cea0fe7dceccae1e878e6de9c6ab9132e8859740dd4989b23ca1",
+        "source": null
+      },
+      "resources/USC/usc_01.js": {
+        "sha256": "5e4341de64dd5ddd9029dc6f709c7efe268f19d231a8442ca27dd733bc313d89",
+        "source": "shiguang/resources/USC/usc_01.js"
+      }
+    },
+    "row": {
+      "id": "USC",
+      "initial": "N",
+      "name": "南华大学",
+      "resource_folder": "USC"
+    }
+  },
+  "ustc": {
+    "adapters": {
+      "ustc": "shiguang/resources/USTC/USTC",
+      "ustc_01": "shiguang/resources/USTC/USTC_01"
+    },
+    "files": {
+      "resources/USTC/adapters.yaml": {
+        "sha256": "b26a1d886f6c39d64ac28e88392a9938118ba6877130cc1d276f09946ead733a",
+        "source": null
+      },
+      "resources/USTC/ustc.js": {
+        "sha256": "aa67e71b0e6e8f60423d52f81a543dcf108a5a04641689b2a88726dc9c670214",
+        "source": "shiguang/resources/USTC/ustc.js"
+      },
+      "resources/USTC/ustc_01.js": {
+        "sha256": "0bdd676ad23bde01729c7d5cfb09373cfcf0feaddd55ee7e8f8b97e373979b86",
+        "source": "shiguang/resources/USTC/ustc_01.js"
+      }
+    },
+    "row": {
+      "id": "USTC",
+      "initial": "Z",
+      "name": "中国科学技术大学",
+      "resource_folder": "USTC"
+    }
+  },
+  "ustl": {
+    "adapters": {
+      "ustl": "shiguang/resources/USTL/USTL"
+    },
+    "files": {
+      "resources/USTL/adapters.yaml": {
+        "sha256": "63d9b7262b7e68be2d22d32480fc2975e1ad332c9eba0d21820cddd0cca751b3",
+        "source": null
+      },
+      "resources/USTL/ustl.js": {
+        "sha256": "f08136adca24d8592817f844d021e4fa70acab7863963cb121aae2fadc126ccc",
+        "source": "shiguang/resources/USTL/ustl.js"
+      }
+    },
+    "row": {
+      "id": "USTL",
+      "initial": "L",
+      "name": "辽宁科技大学",
+      "resource_folder": "USTL"
+    }
+  },
+  "uzz": {
+    "adapters": {
+      "uzz_01": "shiguang/resources/UZZ/UZZ_01"
+    },
+    "files": {
+      "resources/UZZ/adapters.yaml": {
+        "sha256": "c4c894b0c809930a4bd54e9371fd9fbd59bcd0f17002c00860e8a5e935994753",
+        "source": null
+      },
+      "resources/UZZ/uzz_01.js": {
+        "sha256": "6fc8a573ca5da493f024a34db0483543a2420a77da92db38dc03cf1a6c507f3f",
+        "source": "shiguang/resources/UZZ/uzz_01.js"
+      }
+    },
+    "row": {
+      "id": "UZZ",
+      "initial": "Z",
+      "name": "枣庄学院",
+      "resource_folder": "UZZ"
+    }
+  },
+  "wbu": {
+    "adapters": {
+      "wbu_01": "qingyu/resources/WBU/WBU_01",
+      "wbu_02": "shiguang/resources/WBU/WBU_02",
+      "wbu_03": "shiguang/resources/WBU/WBU_03"
+    },
+    "files": {
+      "resources/WBU/adapters.yaml": {
+        "sha256": "a6cd7f47f4f11450e1e329175b5f1fee2a9e6258f66627d9bac79f1eaa196ec3",
+        "source": null
+      },
+      "resources/WBU/wbu_01.js": {
+        "sha256": "5ecd2b73da61ca0ecec36b56fad893130eb64d60f72609bda5519cc0a09503c6",
+        "source": "qingyu/resources/WBU/wbu_01.js"
+      },
+      "resources/WBU/wbu_02.js": {
+        "sha256": "081a6ba2ff782fc90cc0046513f09f90ecc6f6f3a759bfb91de88d3a5f21e4a0",
+        "source": "shiguang/resources/WBU/wbu_02.js"
+      }
+    },
+    "row": {
+      "id": "WBU",
+      "initial": "W",
+      "name": "武汉商学院",
+      "resource_folder": "WBU"
+    }
+  },
+  "wenhua": {
+    "adapters": {
+      "wenhua_01": "shiguang/resources/WENHUA/WENHUA_01"
+    },
+    "files": {
+      "resources/WENHUA/adapters.yaml": {
+        "sha256": "cfb189cfa0f05b5da4b69325c0bc9dc6e0e4694a011b49049eaa8cfdcf075da4",
+        "source": null
+      },
+      "resources/WENHUA/wenhua_01.js": {
+        "sha256": "593e6713aa23af74954dbd19cf512f85c96643b8e644e1c83c4c3fd9945802b7",
+        "source": "shiguang/resources/WENHUA/wenhua_01.js"
+      }
+    },
+    "row": {
+      "id": "WENHUA",
+      "initial": "W",
+      "name": "文华学院",
+      "resource_folder": "WENHUA"
+    }
+  },
+  "whcb": {
+    "adapters": {
+      "whcb_1": "shiguang/resources/WHCB/WHCB_1"
+    },
+    "files": {
+      "resources/WHCB/WHCB.js": {
+        "sha256": "66ae4c68b63b0aa8a48f9b3d12dca1f84a4ae0d0b277dc85bd9aa07e2f8c128b",
+        "source": "shiguang/resources/WHCB/WHCB.js"
+      },
+      "resources/WHCB/adapters.yaml": {
+        "sha256": "11c57503cb41dc5c68a5c8b6d88540f33edbb7fca6a5f7637c193eb816850a39",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "WHCB",
+      "initial": "W",
+      "name": "武汉船舶职业技术学院",
+      "resource_folder": "WHCB"
+    }
+  },
+  "whut": {
+    "adapters": {
+      "whut_01": "shiguang/resources/WHUT/WHUT_01"
+    },
+    "files": {
+      "resources/WHUT/adapters.yaml": {
+        "sha256": "26a85c29adb48ad4f55e3e818f754e8c570387b743674d0cc0abcb0a5f48f9a4",
+        "source": null
+      },
+      "resources/WHUT/whut_01.js": {
+        "sha256": "d7c410939c93fb8cf308ebecdc7bd953ed2e0c9d1b8a7877dedf33ab7d5142f3",
+        "source": "shiguang/resources/WHUT/whut_01.js"
+      }
+    },
+    "row": {
+      "id": "WHUT",
+      "initial": "W",
+      "name": "武汉理工大学",
+      "resource_folder": "WHUT"
+    }
+  },
+  "wit": {
+    "adapters": {
+      "wit_01": "shiguang/resources/WIT/WIT_01"
+    },
+    "files": {
+      "resources/WIT/adapters.yaml": {
+        "sha256": "84abd9109e860f241fecf97628e8b6b22a46d1258dd310d5e5b47de1da33b7e2",
+        "source": null
+      },
+      "resources/WIT/wit_01.js": {
+        "sha256": "2442870f5cabc4d0bb8f5fc484843bd6f057a408d7d4b59f367c36476a40918b",
+        "source": "shiguang/resources/WIT/wit_01.js"
+      }
+    },
+    "row": {
+      "id": "WIT",
+      "initial": "W",
+      "name": "武汉工程大学",
+      "resource_folder": "WIT"
+    }
+  },
+  "wust": {
+    "adapters": {
+      "wust_01": "shiguang/resources/WUST/WUST_01"
+    },
+    "files": {
+      "resources/WUST/adapters.yaml": {
+        "sha256": "73e9fa2b85e769fd64794ec6d227a56393831ae7f046b0f17ba29f08150a916a",
+        "source": null
+      },
+      "resources/WUST/wust.js": {
+        "sha256": "ea51e908d28c16a56d1081b0c53e3cfca4451d44ab7b5a1b286a98648c3687c7",
+        "source": "shiguang/resources/WUST/wust.js"
+      }
+    },
+    "row": {
+      "id": "WUST",
+      "initial": "W",
+      "name": "武汉科技大学",
+      "resource_folder": "WUST"
+    }
+  },
+  "wynu": {
+    "adapters": {
+      "wynu_01": "shiguang/resources/WYNU/WYNU_01"
+    },
+    "files": {
+      "resources/WYNU/adapters.yaml": {
+        "sha256": "d29925cedc8bab43448ecc1f0e234926e3c297140b46c5d5ddcf7bfb97dfee8a",
+        "source": null
+      },
+      "resources/WYNU/wynu.js": {
+        "sha256": "bd064d7438ac8c98693f503ca310d5d771816f19bdc0ec1d65d84d7ce04dfc1a",
+        "source": "shiguang/resources/WYNU/wynu.js"
+      }
+    },
+    "row": {
+      "id": "WYNU",
+      "initial": "D",
+      "name": "滇西科技师范学院",
+      "resource_folder": "WYNU"
+    }
+  },
+  "wzzy": {
+    "adapters": {
+      "wzzy_01": "shiguang/resources/WZZY/WZZY_01"
+    },
+    "files": {
+      "resources/WZZY/adapters.yaml": {
+        "sha256": "9689f0fa23a9fda9777d6c54f8e0864212f91035698ebdc8724530aaf42e7488",
+        "source": null
+      },
+      "resources/WZZY/wzzy_01.js": {
+        "sha256": "6e25d0a6edbcba5fbf839e662307e5bacd5d659316c2dc8be9d175e9b441fcee",
+        "source": "shiguang/resources/WZZY/wzzy_01.js"
+      }
+    },
+    "row": {
+      "id": "WZZY",
+      "initial": "W",
+      "name": "梧州职业学院",
+      "resource_folder": "WZZY"
+    }
+  },
+  "xatu": {
+    "adapters": {
+      "xatu_01": "shiguang/resources/XATU/XATU_01"
+    },
+    "files": {
+      "resources/XATU/adapters.yaml": {
+        "sha256": "6c57fb54bb7f5aee9e79e4f21ebc2428512890659859246884d45c0122ffcfe0",
+        "source": null
+      },
+      "resources/XATU/myschool.js": {
+        "sha256": "f34f6b8386482bceaa47b62d9e9937a6c6cafd88fc0a036a2535460bb87f10f3",
+        "source": "shiguang/resources/XATU/myschool.js"
+      }
+    },
+    "row": {
+      "id": "XATU",
+      "initial": "X",
+      "name": "西安工业大学",
+      "resource_folder": "XATU"
+    }
+  },
+  "xauat": {
+    "adapters": {
+      "xauat_01": "shiguang/resources/XAUAT/XAUAT_01"
+    },
+    "files": {
+      "resources/XAUAT/adapters.yaml": {
+        "sha256": "426124ca4679f4a85c315c6b3785a3b7f0fc99edaedc78fcf4962fecba5c4383",
+        "source": null
+      },
+      "resources/XAUAT/xauat.js": {
+        "sha256": "9d3eae6234d476ef31b8096b10d73b578395893dc2c06a4e65599dbeff8d692e",
+        "source": "shiguang/resources/XAUAT/xauat.js"
+      }
+    },
+    "row": {
+      "id": "XAUAT",
+      "initial": "X",
+      "name": "西安建筑科技大学",
+      "resource_folder": "XAUAT"
+    }
+  },
+  "xaut": {
+    "adapters": {
+      "xaut_01": "shiguang/resources/XAUT/XAUT_01"
+    },
+    "files": {
+      "resources/XAUT/XAUT_01.js": {
+        "sha256": "2bdf3593dbc08b62e047d64cae3987cae2036935d0088a0b0a1113b61ff0e12b",
+        "source": "shiguang/resources/XAUT/XAUT_01.js"
+      },
+      "resources/XAUT/adapters.yaml": {
+        "sha256": "5999af95ab242c3e74e46d15057ea251431b25ad67aa3684da74eaf4aa5c3455",
+        "source": null
+      }
+    },
+    "row": {
+      "id": "XAUT",
+      "initial": "X",
+      "name": "西安理工大学",
+      "resource_folder": "XAUT"
+    }
+  },
+  "xawl": {
+    "adapters": {
+      "xawl_01": "shiguang/resources/XAWL/XAWL_01"
+    },
+    "files": {
+      "resources/XAWL/adapters.yaml": {
+        "sha256": "3cf41d00771a49f09235c12622c1ed89ee006ddaf6e27a5fad3e6b42f6f49e61",
+        "source": null
+      },
+      "resources/XAWL/xawl_01.js": {
+        "sha256": "fbd612596b955aacf34b96c2716da66fc575b4a0cb0888a2a420608fa897a296",
+        "source": "shiguang/resources/XAWL/xawl_01.js"
+      }
+    },
+    "row": {
+      "id": "XAWL",
+      "initial": "X",
+      "name": "西安文理学院",
+      "resource_folder": "XAWL"
+    }
+  },
+  "xcu": {
+    "adapters": {
+      "xcu_01": "shiguang/resources/XCU/XCU_01"
+    },
+    "files": {
+      "resources/XCU/adapters.yaml": {
+        "sha256": "d2865597cfd7493c656a4916cb4df77d4f1e42cffb5a2f29ac313e0738f0d45b",
+        "source": null
+      },
+      "resources/XCU/xcu_01.js": {
+        "sha256": "f5bd1cb0e4f03b82105937fc15ed14092a715bd33f91f5bc2270d5a0aaa7bab5",
+        "source": "shiguang/resources/XCU/xcu_01.js"
+      }
+    },
+    "row": {
+      "id": "XCU",
+      "initial": "X",
+      "name": "许昌学院",
+      "resource_folder": "XCU"
+    }
+  },
+  "xhkjzyxy": {
+    "adapters": {
+      "xhkjzyxy_01": "shiguang/resources/XHKJZYXY/XHKJZYXY_01"
+    },
+    "files": {
+      "resources/XHKJZYXY/adapters.yaml": {
+        "sha256": "ef2e00584102c5b2fcdaff99df02b372a616be92f0f42579388d1ad40b50dda1",
+        "source": null
+      },
+      "resources/XHKJZYXY/xhkjzyxy_01.js": {
+        "sha256": "8a61fbf51ef2f272584d880c53e2926bb48c7df40365e8a8931b105dfcc5c51d",
+        "source": "shiguang/resources/XHKJZYXY/xhkjzyxy_01.js"
+      }
+    },
+    "row": {
+      "id": "XHKJZYXY",
+      "initial": "X",
+      "name": "宣化科技职业学院",
+      "resource_folder": "XHKJZYXY"
+    }
+  },
+  "xhsysu": {
+    "adapters": {
+      "xhsysu_01": "shiguang/resources/XHSYSU/XHSYSU_01"
+    },
+    "files": {
+      "resources/XHSYSU/adapters.yaml": {
+        "sha256": "6467b5434be48b948cb570a86d9835c7a8e54bf3cf927cf0cd451492eba92233",
+        "source": null
+      },
+      "resources/XHSYSU/xhsysu.js": {
+        "sha256": "ed76816c374d40c1fc7c2d88f40e5b010ab6d8f37932122088569f25fab2ad4b",
+        "source": "shiguang/resources/XHSYSU/xhsysu.js"
+      }
+    },
+    "row": {
+      "id": "XHSYSU",
+      "initial": "G",
+      "name": "广州新华学院",
+      "resource_folder": "XHSYSU"
+    }
+  },
+  "xjie": {
+    "adapters": {
+      "xjie_01": "shiguang/resources/XJIE/XJIE_01"
+    },
+    "files": {
+      "resources/XJIE/adapters.yaml": {
+        "sha256": "8d7d15f93f081de7cc3fcfc81230fa8ce58f203074b1ca6c02e517535b3246d4",
+        "source": null
+      },
+      "resources/XJIE/xjie_01.js": {
+        "sha256": "4f7892527b9ee7e66acb75114c2bf95b2ba57bf2f5f9585a15956494854f78c9",
+        "source": "shiguang/resources/XJIE/xjie_01.js"
+      }
+    },
+    "row": {
+      "id": "XJIE",
+      "initial": "X",
+      "name": "新疆工程学院",
+      "resource_folder": "XJIE"
+    }
+  },
+  "xjtu": {
+    "adapters": {
+      "xjtu_01": "shiguang/resources/XJTU/XJTU_01"
+    },
+    "files": {
+      "resources/XJTU/adapters.yaml": {
+        "sha256": "45566a9b0914e99982d9ccdd876cd226fe6b65641259ec5dc89e113cd54d7f4e",
+        "source": null
+      },
+      "resources/XJTU/xjtu.js": {
+        "sha256": "e31c9af3533f9b5022d9b02bc400312424d217e0f2030802c075f8ed5bd7e8f5",
+        "source": "shiguang/resources/XJTU/xjtu.js"
+      }
+    },
+    "row": {
+      "id": "XJTU",
+      "initial": "X",
+      "name": "西安交通大学",
+      "resource_folder": "XJTU"
+    }
+  },
+  "xjzfu": {
+    "adapters": {
+      "xjzfu_01": "shiguang/resources/XJZFU/XJZFU_01"
+    },
+    "files": {
+      "resources/XJZFU/adapters.yaml": {
+        "sha256": "cf4bd139b285a08f097d839f7cda811e79d803c05f45e15e52d1a179cd6e0035",
+        "source": null
+      },
+      "resources/XJZFU/xjzfu.js": {
+        "sha256": "b06d78994bd01413162d2118007dce6bb8770e76721d6893aaf8f552de8ab3c9",
+        "source": "shiguang/resources/XJZFU/xjzfu.js"
+      }
+    },
+    "row": {
+      "id": "XJZFU",
+      "initial": "X",
+      "name": "新疆政法学院",
+      "resource_folder": "XJZFU"
+    }
+  },
+  "xmcu": {
+    "adapters": {
+      "xmcu_01": "shiguang/resources/XMCU/XMCU_01"
+    },
+    "files": {
+      "resources/XMCU/adapters.yaml": {
+        "sha256": "e0799e7142ca8c11979721f04cf0eb76d86ab7ae68701658af6c4e91ce9db334",
+        "source": null
+      },
+      "resources/XMCU/xmcu_01.js": {
+        "sha256": "02a1b2df59134f40b55ef8626ee58d5ec8cd6516fe7b9f8f810f22cd4b5e187f",
+        "source": "shiguang/resources/XMCU/xmcu_01.js"
+      }
+    },
+    "row": {
+      "id": "XMCU",
+      "initial": "X",
+      "name": "厦门城市职业学院",
+      "resource_folder": "XMCU"
+    }
+  },
+  "xmu": {
+    "adapters": {
+      "xmu_01": "qingyu/resources/XMU/XMU_01"
+    },
+    "files": {
+      "resources/XMU/adapters.yaml": {
+        "sha256": "3cb24c0abb6dc3731b41333bd65144f29e32a30cf70a9fd211db4884376ff48c",
+        "source": null
+      },
+      "resources/XMU/xmu.js": {
+        "sha256": "050f40d4a1fa3c87edfdb4da4947e78ad2cdba971559630a511fe96ccb5208f1",
+        "source": "qingyu/resources/XMU/xmu.js"
+      }
+    },
+    "row": {
+      "id": "XMU",
+      "initial": "X",
+      "name": "厦门大学",
+      "resource_folder": "XMU"
+    }
+  },
+  "xsyu": {
+    "adapters": {
+      "xsyu_01": "shiguang/resources/XSYU/XSYU_01"
+    },
+    "files": {
+      "resources/XSYU/adapters.yaml": {
+        "sha256": "e9b1bfcf24b2a77a92870b695e643b3cc8b79ca389b77133efc7f994a57eb15a",
+        "source": null
+      },
+      "resources/XSYU/xsyu_01.js": {
+        "sha256": "84659c32a970967204bbb90f69b10f5e9e339f643db1ed393d7738a237de31f7",
+        "source": "shiguang/resources/XSYU/xsyu_01.js"
+      }
+    },
+    "row": {
+      "id": "XSYU",
+      "initial": "X",
+      "name": "西安石油大学",
+      "resource_folder": "XSYU"
+    }
+  },
+  "xust": {
+    "adapters": {
+      "xust_01": "shiguang/resources/XUST/XUST_01"
+    },
+    "files": {
+      "resources/XUST/adapters.yaml": {
+        "sha256": "57374ff1aa7a919213e6131b45eb44979789b7c8d1d1321b936d4ab3f98d2c47",
+        "source": null
+      },
+      "resources/XUST/xust_01.js": {
+        "sha256": "53089766bf2be764f121069dc483fef1d3d51937fea4d9a8191669147c0b1855",
+        "source": "shiguang/resources/XUST/xust_01.js"
+      }
+    },
+    "row": {
+      "id": "XUST",
+      "initial": "X",
+      "name": "西安科技大学",
+      "resource_folder": "XUST"
+    }
+  },
+  "xyafu": {
+    "adapters": {
+      "xyafu_01": "shiguang/resources/XYAFU/XYAFU_01"
+    },
+    "files": {
+      "resources/XYAFU/adapters.yaml": {
+        "sha256": "0da5bb8a253f409fef42486613c046d3f236816f7071ed92ce7038dc408bba5e",
+        "source": null
+      },
+      "resources/XYAFU/xyafu_01.js": {
+        "sha256": "456b1ab0193c7bb8738077c45668ad44e5edb1c53106962764fe90222dd13390",
+        "source": "shiguang/resources/XYAFU/xyafu_01.js"
+      }
+    },
+    "row": {
+      "id": "XYAFU",
+      "initial": "X",
+      "name": "信阳农林学院",
+      "resource_folder": "XYAFU"
+    }
+  },
+  "xzhmu": {
+    "adapters": {
+      "xzhmu_01": "shiguang/resources/XZHMU/XZHMU_01"
+    },
+    "files": {
+      "resources/XZHMU/adapters.yaml": {
+        "sha256": "0e15685e9a3a3f121fd4b2dba29251217e212e639c95d06dba243484f175604b",
+        "source": null
+      },
+      "resources/XZHMU/xzhmu_01.js": {
+        "sha256": "05729dd9c24240c3d34a9fa124fb5ce5c61dbb9cdaa802f2b0f305fe226c5851",
+        "source": "shiguang/resources/XZHMU/xzhmu_01.js"
+      }
+    },
+    "row": {
+      "id": "XZHMU",
+      "initial": "X",
+      "name": "徐州医科大学",
+      "resource_folder": "XZHMU"
+    }
+  },
+  "xzit": {
+    "adapters": {
+      "xzit_01": "shiguang/resources/XZIT/XZIT_01"
+    },
+    "files": {
+      "resources/XZIT/adapters.yaml": {
+        "sha256": "ca64159f335faa44e82cb4ebf87ba3c697d2da9b9597996dd81c508e0a2405f1",
+        "source": null
+      },
+      "resources/XZIT/xzit_01.js": {
+        "sha256": "ab725f2812fa6204b5960065ad8d605c1dcead60eb1b8cd78ca87998d44ae3c6",
+        "source": "shiguang/resources/XZIT/xzit_01.js"
+      }
+    },
+    "row": {
+      "id": "XZIT",
+      "initial": "X",
+      "name": "徐州工程学院",
+      "resource_folder": "XZIT"
+    }
+  },
+  "yangtzeu": {
+    "adapters": {
+      "yu_01": "shiguang/resources/YANGTZEU/YU_01"
+    },
+    "files": {
+      "resources/YANGTZEU/adapters.yaml": {
+        "sha256": "f7c0242eb3c99c5300552cba75a0195fc73c19fb9a0d04a83642029b8fbba5d2",
+        "source": null
+      },
+      "resources/YANGTZEU/yu.js": {
+        "sha256": "3e16f0e45dc5310bfe7dc89c96490f96d2d5c7e5ecebf12c4ebbd6d2daaf5d04",
+        "source": "shiguang/resources/YANGTZEU/yu.js"
+      }
+    },
+    "row": {
+      "id": "YANGTZEU",
+      "initial": "C",
+      "name": "长江大学",
+      "resource_folder": "YANGTZEU"
+    }
+  },
+  "yibinu": {
+    "adapters": {
+      "yibinu_01": "shiguang/resources/YIBINU/YIBINU_01"
+    },
+    "files": {
+      "resources/YIBINU/adapters.yaml": {
+        "sha256": "e6140fb698f2b5d94d3c09a5beab119c415e4f93247d30c8fc96149be9193197",
+        "source": null
+      },
+      "resources/YIBINU/yibinu_01.js": {
+        "sha256": "94d754ad2d24a87f9a8228b5a888d38f394cc34d6e847dbdddbbc45bec39c0e9",
+        "source": "shiguang/resources/YIBINU/yibinu_01.js"
+      }
+    },
+    "row": {
+      "id": "YIBINU",
+      "initial": "Y",
+      "name": "宜宾学院",
+      "resource_folder": "YIBINU"
+    }
+  },
+  "ylnu": {
+    "adapters": {
+      "ylnu_01": "shiguang/resources/YLNU/YLNU_01"
+    },
+    "files": {
+      "resources/YLNU/adapters.yaml": {
+        "sha256": "579b98fff4aab2fe44af44ce608a71d2b82571144b60972a8db9aa08b6304941",
+        "source": null
+      },
+      "resources/YLNU/ylnu_01.js": {
+        "sha256": "1dcb341e354880f390f47d1747f7229be8129a81dcfff2f497a7ca340c2c4329",
+        "source": "shiguang/resources/YLNU/ylnu_01.js"
+      }
+    },
+    "row": {
+      "id": "YLNU",
+      "initial": "Y",
+      "name": "伊犁师范大学",
+      "resource_folder": "YLNU"
+    }
+  },
+  "ynufe": {
+    "adapters": {
+      "ynufe_01": "shiguang/resources/YNUFE/YNUFE_01"
+    },
+    "files": {
+      "resources/YNUFE/adapters.yaml": {
+        "sha256": "7f0f985bd490d2763f8a328dc07395bb32947cc5516f9379957e1f1afc0ecf89",
+        "source": null
+      },
+      "resources/YNUFE/ynufe.js": {
+        "sha256": "68b9fb2046513eff52be5f7597df9b839ce38f865526cf8e9846963c44ebf1d5",
+        "source": "shiguang/resources/YNUFE/ynufe.js"
+      }
+    },
+    "row": {
+      "id": "YNUFE",
+      "initial": "Y",
+      "name": "云南财经大学",
+      "resource_folder": "YNUFE"
+    }
+  },
+  "yssdufe": {
+    "adapters": {
+      "yssdufe_01": "shiguang/resources/YSSDUFE/YSSDUFE_01"
+    },
+    "files": {
+      "resources/YSSDUFE/adapters.yaml": {
+        "sha256": "e5fe618d9a42bb6a9255db7ff4688b7d7069896dbeb2bbd97a3404cacc7f0c96",
+        "source": null
+      },
+      "resources/YSSDUFE/yssdufe_01.js": {
+        "sha256": "4f2693ad4907a341a232ff3c893801de05b710a3aad653af65cf39efb95186dd",
+        "source": "shiguang/resources/YSSDUFE/yssdufe_01.js"
+      }
+    },
+    "row": {
+      "id": "YSSDUFE",
+      "initial": "S",
+      "name": "山东财经大学燕山学院",
+      "resource_folder": "YSSDUFE"
+    }
+  },
+  "ysu": {
+    "adapters": {
+      "ysu_yjs": "shiguang/resources/YSU/YSU_YJS"
+    },
+    "files": {
+      "resources/YSU/adapters.yaml": {
+        "sha256": "90629cf79a4c91d91a5b3fd0fba4a3802be4f9f5bc82c17f92f68c1103f47a5c",
+        "source": null
+      },
+      "resources/YSU/ysu_yjs.js": {
+        "sha256": "27c930d6c09f5546f8dc910530f01a03da2f1dced3ac712e3f6ec4080caf3f39",
+        "source": "shiguang/resources/YSU/ysu_yjs.js"
+      }
+    },
+    "row": {
+      "id": "YSU",
+      "initial": "Y",
+      "name": "燕山大学",
+      "resource_folder": "YSU"
+    }
+  },
+  "yxhmc": {
+    "adapters": {
+      "yxhmc": "shiguang/resources/YXHMC/YXHMC"
+    },
+    "files": {
+      "resources/YXHMC/adapters.yaml": {
+        "sha256": "b1994c1d3f7627e3c586e5c7ed077d1c89e9e13255e3baa6f2c9c1cc522ec824",
+        "source": null
+      },
+      "resources/YXHMC/yxhmc.js": {
+        "sha256": "037c390736d98da222c21a63112dd59b0bbbdadbe046af01f1932d4fc6967c39",
+        "source": "shiguang/resources/YXHMC/yxhmc.js"
+      }
+    },
+    "row": {
+      "id": "YXHMC",
+      "initial": "C",
+      "name": "成都银杏酒店管理学院",
+      "resource_folder": "YXHMC"
+    }
+  },
+  "yznu": {
+    "adapters": {
+      "yznu_01": "shiguang/resources/YZNU/YZNU_01"
+    },
+    "files": {
+      "resources/YZNU/adapters.yaml": {
+        "sha256": "69d9d2c7db41a64741d7ad25ef77bf565e940298842a54f4eb073e6282c5271a",
+        "source": null
+      },
+      "resources/YZNU/yznu_01.js": {
+        "sha256": "50af12e6385dedfc4260b0a64a99ad51aa31de8c310f889f23aec0df0b2f8984",
+        "source": "shiguang/resources/YZNU/yznu_01.js"
+      }
+    },
+    "row": {
+      "id": "YZNU",
+      "initial": "C",
+      "name": "长江师范学院",
+      "resource_folder": "YZNU"
+    }
+  },
+  "yzpc": {
+    "adapters": {
+      "yzpc_01": "shiguang/resources/YZPC/YZPC_01"
+    },
+    "files": {
+      "resources/YZPC/adapters.yaml": {
+        "sha256": "17778d02270b3c1bbb9969e6c468fccc983f8b2b0d214903fc2234a9cad80fea",
+        "source": null
+      },
+      "resources/YZPC/yzpc.js": {
+        "sha256": "a094226da78b38e88d2e954d0f9a9b6de2e15a60b423b3d0f45066511ec87779",
+        "source": "shiguang/resources/YZPC/yzpc.js"
+      }
+    },
+    "row": {
+      "id": "YZPC",
+      "initial": "Y",
+      "name": "扬州职业技术大学",
+      "resource_folder": "YZPC"
+    }
+  },
+  "yzu": {
+    "adapters": {
+      "yzu_01": "shiguang/resources/YZU/YZU_01"
+    },
+    "files": {
+      "resources/YZU/adapters.yaml": {
+        "sha256": "244039bed61c01dfdccadd7be07849d616c0f1267bec6a53a5a9e673fddbc43e",
+        "source": null
+      },
+      "resources/YZU/yzu.js": {
+        "sha256": "953cb20a638ee840f6bb8576e4a1838dfb0c80dbe6c091090f4310cd71441277",
+        "source": "shiguang/resources/YZU/yzu.js"
+      }
+    },
+    "row": {
+      "id": "YZU",
+      "initial": "Y",
+      "name": "扬州大学",
+      "resource_folder": "YZU"
+    }
+  },
+  "zcmu": {
+    "adapters": {
+      "zcmu": "shiguang/resources/ZCMU/ZCMU"
+    },
+    "files": {
+      "resources/ZCMU/adapters.yaml": {
+        "sha256": "3f84ad98b47e005a7c3ce0aa299e49a82fbf27982da3c91f1e4c247c75374d4e",
+        "source": null
+      },
+      "resources/ZCMU/zcmu.js": {
+        "sha256": "41b6fb66176f59c1d83a902a1ca4a7697558ecb36995fbc4078f7a8c63b606c4",
+        "source": "shiguang/resources/ZCMU/zcmu.js"
+      }
+    },
+    "row": {
+      "id": "ZCMU",
+      "initial": "Z",
+      "name": "浙江中医药大学",
+      "resource_folder": "ZCMU"
+    }
+  },
+  "zhku": {
+    "adapters": {
+      "zhku_00": "shiguang/resources/ZHKU/ZHKU_00"
+    },
+    "files": {
+      "resources/ZHKU/adapters.yaml": {
+        "sha256": "d2c106e6cc6f97379e1a2928adfdd6f27ed6b02851a7b34bc9ab4eedd1032698",
+        "source": null
+      },
+      "resources/ZHKU/zhku_lc6464.js": {
+        "sha256": "a0f07c5fda97ff24b9da083734ec612eedbbdfde59ffdb2080768510e584f2be",
+        "source": "shiguang/resources/ZHKU/zhku_lc6464.js"
+      }
+    },
+    "row": {
+      "id": "ZHKU",
+      "initial": "Z",
+      "name": "仲恺农业工程学院",
+      "resource_folder": "ZHKU"
+    }
+  },
+  "zjbti": {
+    "adapters": {
+      "zjbti_01": "shiguang/resources/ZJBTI/ZJBTI_01"
+    },
+    "files": {
+      "resources/ZJBTI/adapters.yaml": {
+        "sha256": "f5078ac054ed0f6a9d468fb89edd19040693fcfa0eb267ed48162279fa71112c",
+        "source": null
+      },
+      "resources/ZJBTI/zjbti.js": {
+        "sha256": "9cd5c209cca233459f1785c7c7fbdc2cf3eec6b2366c164fc4eaf0e7e7b498ac",
+        "source": "shiguang/resources/ZJBTI/zjbti.js"
+      }
+    },
+    "row": {
+      "id": "ZJBTI",
+      "initial": "Z",
+      "name": "浙江工商职业技术学院",
+      "resource_folder": "ZJBTI"
+    }
+  },
+  "zjsru": {
+    "adapters": {
+      "zjsru_01": "shiguang/resources/ZJSRU/ZJSRU_01"
+    },
+    "files": {
+      "resources/ZJSRU/adapters.yaml": {
+        "sha256": "e7e2c3257cc813cff3dc52e5f8f4080e9c3e82e6baa63b7aed140cf28a64b57e",
+        "source": null
+      },
+      "resources/ZJSRU/zjsru_01.js": {
+        "sha256": "d0e3b44b2b560549b2009f18f0edeccbe2f846b8bcc549ecab2de890f379f97d",
+        "source": "shiguang/resources/ZJSRU/zjsru_01.js"
+      }
+    },
+    "row": {
+      "id": "ZJSRU",
+      "initial": "Z",
+      "name": "浙江树人学院",
+      "resource_folder": "ZJSRU"
+    }
+  },
+  "zjut": {
+    "adapters": {
+      "zjut_01": "shiguang/resources/ZJUT/ZJUT_01"
+    },
+    "files": {
+      "resources/ZJUT/adapters.yaml": {
+        "sha256": "0dcf6623f77d181f7993cc767fb51b4621511bdeeffe4057023bca761b3c4961",
+        "source": null
+      },
+      "resources/ZJUT/zjut_01.js": {
+        "sha256": "11f64278818d2ee914303d21929b0b26ad44f676354b539f4402b4db15591676",
+        "source": "shiguang/resources/ZJUT/zjut_01.js"
+      }
+    },
+    "row": {
+      "id": "ZJUT",
+      "initial": "Z",
+      "name": "浙江工业大学",
+      "resource_folder": "ZJUT"
+    }
+  },
+  "zqu": {
+    "adapters": {
+      "zqu_01": "shiguang/resources/ZQU/ZQU_01"
+    },
+    "files": {
+      "resources/ZQU/adapters.yaml": {
+        "sha256": "dd901e03de86e506adb331243a209cb8a6bf51e23a2cde88e9b4aa64bb03ea86",
+        "source": null
+      },
+      "resources/ZQU/zqu_01.js": {
+        "sha256": "c4e36c1ee10e0fa166261651c140c44b44335b3f2d7d1325db38f576d84c444c",
+        "source": "shiguang/resources/ZQU/zqu_01.js"
+      }
+    },
+    "row": {
+      "id": "ZQU",
+      "initial": "Z",
+      "name": "肇庆学院",
+      "resource_folder": "ZQU"
+    }
+  },
+  "zsc": {
+    "adapters": {
+      "zsc_01": "shiguang/resources/ZSC/ZSC_01"
+    },
+    "files": {
+      "resources/ZSC/adapters.yaml": {
+        "sha256": "66a714f2f911361682d1ecde5ade1f7b173be746e306c9d6426b116f4f466f83",
+        "source": null
+      },
+      "resources/ZSC/zsc_01.js": {
+        "sha256": "9b53257a0f54a38edf1d04f5abba7fc2a26d038507348dad495104766942d206",
+        "source": "shiguang/resources/ZSC/zsc_01.js"
+      }
+    },
+    "row": {
+      "id": "ZSC",
+      "initial": "Z",
+      "name": "电子科技大学中山学院",
+      "resource_folder": "ZSC"
+    }
+  },
+  "zua": {
+    "adapters": {
+      "zua_01": "shiguang/resources/ZUA/ZUA_01"
+    },
+    "files": {
+      "resources/ZUA/adapters.yaml": {
+        "sha256": "e8ead08bb7851ce2bc9ba73ab8de969ecd1b0ad1b714e30c7e9720e29869ac88",
+        "source": null
+      },
+      "resources/ZUA/zua.js": {
+        "sha256": "e62838d168f1e2609b62a98d89c33e5f27e9b32b20aad61c2da17084d87c08b4",
+        "source": "shiguang/resources/ZUA/zua.js"
+      }
+    },
+    "row": {
+      "id": "ZUA",
+      "initial": "Z",
+      "name": "郑州航空工业管理学院",
+      "resource_folder": "ZUA"
+    }
+  },
+  "zust": {
+    "adapters": {
+      "zust_01": "shiguang/resources/ZUST/ZUST_01"
+    },
+    "files": {
+      "resources/ZUST/adapters.yaml": {
+        "sha256": "25854dbdd1ccfb451a712b55d1f19fe6ee9745db38f98dd6501280bf65bc83d9",
+        "source": null
+      },
+      "resources/ZUST/zust_01.js": {
+        "sha256": "791e64b70b604e1dae00375bc0ec1909d6dbef00b8a1ca38264a24a37ad2aa1e",
+        "source": "shiguang/resources/ZUST/zust_01.js"
+      }
+    },
+    "row": {
+      "id": "ZUST",
+      "initial": "Z",
+      "name": "浙江科技大学",
+      "resource_folder": "ZUST"
+    }
+  },
+  "zwu": {
+    "adapters": {
+      "zwu_01": "shiguang/resources/ZWU/ZWU_01"
+    },
+    "files": {
+      "resources/ZWU/adapters.yaml": {
+        "sha256": "76a29f1f52d6de1003a255faefd549bbdef4cdb33b4ce6aafada3a8b22d35be5",
+        "source": null
+      },
+      "resources/ZWU/zwu_01.js": {
+        "sha256": "1b8f70febb4b892b15555cf6cdb663c88c0a85b3ba54c84d2612c10a96b943d6",
+        "source": "shiguang/resources/ZWU/zwu_01.js"
+      }
+    },
+    "row": {
+      "id": "ZWU",
+      "initial": "Z",
+      "name": "浙江万里学院",
+      "resource_folder": "ZWU"
+    }
+  },
+  "zzu": {
+    "adapters": {
+      "zzu_01": "shiguang/resources/ZZU/ZZU_01"
+    },
+    "files": {
+      "resources/ZZU/adapters.yaml": {
+        "sha256": "b488ccc1ab9ed376c40134235a48b4980608200fea20406270a623b75f85bd40",
+        "source": null
+      },
+      "resources/ZZU/zzu.js": {
+        "sha256": "bd8e1728401cb561d68ab571f8e995277cbbd8f51896c455619fa6c9bbce41ef",
+        "source": "shiguang/resources/ZZU/zzu.js"
+      }
+    },
+    "row": {
+      "id": "ZZU",
+      "initial": "Z",
+      "name": "郑州大学",
+      "resource_folder": "ZZU"
+    }
+  },
+  "zzucvc": {
+    "adapters": {
+      "zzucvc_01": "qingyu/resources/ZZUCVC/ZZUCVC_01",
+      "zzucvc_02": "qingyu/resources/ZZUCVC/ZZUCVC_02"
+    },
+    "files": {
+      "resources/ZZUCVC/adapters.yaml": {
+        "sha256": "6a480bb4557386c64ec47699889686d26542ae6b8957208eb37182b7b8714e51",
+        "source": null
+      },
+      "resources/ZZUCVC/zzucvc_01.js": {
+        "sha256": "4aae207020e93bc797da8e6335a3b11195ec282041cb81a97bf79d6c81888e94",
+        "source": "qingyu/resources/ZZUCVC/zzucvc_01.js"
+      }
+    },
+    "row": {
+      "id": "ZZUCVC",
+      "initial": "Z",
+      "name": "郑州城建职业学院",
+      "resource_folder": "ZZUCVC"
+    }
+  },
+  "zzvcae": {
+    "adapters": {
+      "zzvcae_01": "shiguang/resources/ZZVCAE/zzvcae_01"
+    },
+    "files": {
+      "resources/ZZVCAE/adapters.yaml": {
+        "sha256": "62f8fabf434133e977d2e60039be69a149a98ab538d862fa4704b23ce7422ea7",
+        "source": null
+      },
+      "resources/ZZVCAE/zzvcae.js": {
+        "sha256": "b389211d3b06f7982ceb5fb00cfc8d69f85189130c1eaf04455aac52503e12a0",
+        "source": "shiguang/resources/ZZVCAE/zzvcae.js"
+      }
+    },
+    "row": {
+      "id": "ZZVCAE",
+      "initial": "Z",
+      "name": "郑州汽车工程职业学院",
+      "resource_folder": "ZZVCAE"
+    }
+  }
+}
