@@ -1,33 +1,26 @@
 # 教务解析器模板
 
-将本模板 `index/root_index.yaml` 的学校条目加入仓库根索引，将 `upstream/assets/poxiao/resources/DEMO-SCHOOL/` 复制到仓库同层 `upstream/assets/poxiao/resources/<resource_folder>/`，替换示例学校信息。目录名须与索引的 `resource_folder` 字节一致，建议使用学校缩写。索引沿用上游的 `id`、`name`、`initial`、`resource_folder`。登记格式参考[拾光仓说明](https://github.com/ShiGuangSchedule/shiguang_warehouse#readme)和[轻屿 Quick Start](https://github.com/Mutx163/qingyu_warehouse/blob/main/docs/QUICK_START.md)。
+使用 [DEMO-SCHOOL 完整目录](../../upstream/assets/poxiao/examples/resources/DEMO-SCHOOL/) 和[示例索引](../../upstream/assets/poxiao/examples/index/root_index.yaml)了解文件布局。开发新校时将目录复制到 [正式学校源](../../upstream/assets/poxiao/resources/README.md) `upstream/assets/poxiao/resources/<resource_folder>/`，将真实学校条目加入仓库根 `index/root_index.yaml`。文件命名、解析代码和回放命令见[根 README](../../README.md#学校登记与文件命名)。
 
-同校目录放脚本、`adapters.yaml`、`dawn.json` 和 `fixtures/<adapter_id>/`。`adapter_id` 全局唯一，必须与 `dawn.json` 的键及夹具目录一致，建议 `SCHOOL_01`。`asset_js_path` 指向校内第一级 UTF-8 无 BOM 的 `.js` 文件，建议 `school_01.js`，大小至多 256 KiB。`DEMO-SCHOOL`、`DEMO-WEB` 和 `parser.js` 是合成示例，供原样回放。根 `resources/` 与 poxiao 对同一学校同时存在适配登记会报冲突。
+## 登记字段
 
-`dawn.json` 中 `aliases` 填写学校别名，`adapters` 以适配器 ID 为键。每项填写以下字段。
+[示例 adapters.yaml](../../upstream/assets/poxiao/examples/resources/DEMO-SCHOOL/adapters.yaml) 中的 `category` 支持 `BACHELOR_AND_ASSOCIATE`（本专科）、`POSTGRADUATE`（研究生）和 `GENERAL_TOOL`（上游通用工具）。`GENERAL_TOOL` 不进入 Dawn 执行目录。可选 `campus` 填适用校区，`time_schemes_file` 引用校内相对路径的 JSON 或 YAML 作息文件。
 
-| 字段 | 含义 |
+[示例 dawn.json](../../upstream/assets/poxiao/examples/resources/DEMO-SCHOOL/dawn.json) 的可选 `aliases` 填学校别名。`adapters` 中的键须与 `adapters.yaml` 的 `adapter_id` 精确匹配。每项执行编配需要以下字段。
+
+| 字段 | 填写内容 |
 | --- | --- |
-| `captureKind` | 采集投影类型，强智网格使用 `qiangzhi_grid_json` |
-| `studentType` | 适用学生身份 |
-| `status` | `trial` 或 `verified` |
-| `capturePathPrefixes` | 与 `import_url` 同一 HTTPS origin 的具体课表路径前缀 |
-| `evidenceUrl` | 可公开访问的学校入口或采集依据 |
-| `entryCheckedOn`、`parserCheckedOn` | 入口和解析器实际核实日期，格式 `YYYY-MM-DD` |
+| `captureKind` | 强智网格用 `qiangzhi_grid_json`。`zhengfang_v9` 当前绑定 APK 内置的泰山适配器。 |
+| `studentType` | 适用学生身份，如本科生。 |
+| `status` | `trial` 或 `verified`，按实际审核状态填写。 |
+| `capturePathPrefixes` | 与 `import_url` 同一 HTTPS origin 下的具体课表路径前缀。 |
+| `evidenceUrl` | 可公开访问的 HTTPS 入口或采集证据。 |
+| `entryCheckedOn` 和 `parserCheckedOn` | 实际核实日期，格式 `YYYY-MM-DD`。 |
 
-每个适配器提供成对的 `fixtures/<adapter_id>/*.input.json` 和 `*.expected.json`。真实私有教务数据、令牌和个人信息不上仓。完整流程见[发布运维](../../docs/脚本发布运维.md)。
+可选 `parserScope`、`supportNote`、`supports` 用于登记解析范围、支持说明和支持事项。
 
-## 示例范围
+## 合成夹具
 
-示例只实现 Dawn 入口 `scheduleHtmlParser(input)`，返回课程数组的 JSON 字符串，字段为 `name`、`teacher`、`position`、`day`、`weeks`、`sections`。App 采集并投影 JSON 的 `data`，其中每格含 `row`、`col`、`text`。示例按空白拆分每四段课程名、教师、周次、地点，支持同格多课、逗号离散周及连字符区间（如 `1-3,5周`），周次限 1 至 53 并去重排序，`row` 映射两小节、`col` 映射星期。含节次的括号组从周次中剔除。学校若字段顺序、分隔符、周次或节次映射不同，须依据实际格式修改并补充合成夹具。本示例不代表兼容所有强智学校。
+为每个适配器在 `fixtures/<adapter_id>/` 下提供成对的 `*.input.json` 和 `*.expected.json`。按真实投影的字段顺序、分隔符、周次、节次和同格多课等场景构造合成数据。示例的 `DEMO-SCHOOL`、`DEMO-WEB`、`parser.js` 和 `.invalid` 入口保留原样供模板回放。贡献时使用公开证据和合成投影，真实私有课表、账号和令牌不上仓。
 
-解析依据为 [QiangZhiApiEngine.kt 的 parseJson、parseText 和 parseWeekString](https://github.com/HF-CYGG/Dawn-Course/blob/76da49d7e42f9d0ee0052b4dbdb193c5e066e069/feature/import/src/main/java/com/dawncourse/feature/import_module/engine/QiangZhiApiEngine.kt)，移植代码继承 GPL-3.0。示例不包含浏览器采集代码。登录、采集与学期确认由客户端负责。
-
-安装 Node.js 22+、Python 和 PyYAML 6.0.2 后，在适配仓根目录运行以下命令。
-
-```sh
-node scripts.mjs replay-school --template
-node scripts.mjs replay-school <resource_folder>
-```
-
-本地合成回放无需 Android SDK、网络、账号或签发配置。贡献者提交源文件、登记和证据。审核与签发见[发布运维](../../docs/脚本发布运维.md)，无需手工维护客户端副本、版本或摘要。
+脚本入口与合成输入输出见[解析脚本示例](../../README.md#解析脚本示例)。离线命令和维护流程见[本地回放](../../README.md#本地回放)与[脚本发布运维](../../docs/脚本发布运维.md#审阅和联调)。

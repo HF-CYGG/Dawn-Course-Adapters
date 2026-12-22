@@ -1,5 +1,22 @@
-# Dawn 自有学校适配源
+# Dawn 自有学校适配
 
-新校源文件放在 `resources/<resource_folder>/`，目录名须与 `index/root_index.yaml` 的 `resource_folder` 字节一致。每校包含第一级 JS、`adapters.yaml`、`dawn.json` 和 `fixtures/<adapter_id>/` 成对合成夹具。命名与回放见[学校模板](../../../templates/school-parser/README.md)。新校不在仓库根 `resources/` 手写 JS。根目录与此处对同一学校同时存在适配登记会报冲突。
+正式学校源放在 [resources/](resources/README.md) 的 `<resource_folder>/` 下。目录名与[根索引](../../../index/root_index.yaml)的 `resource_folder` 精确匹配。
 
-经审核签发的脚本以原样客户端副本回填同一 PR 的根 `resources/<resource_folder>/<filename>.js`，贡献者无需手动维护该副本、版本或摘要。
+[DEMO-SCHOOL](examples/resources/DEMO-SCHOOL/) 是独立的合成示例，`DEMO-WEB` 使用 `.invalid` 虚构入口。复制目录结构开发新校时，改用真实学校目录、登记、适配器 ID、公开入口和证据，并编写对应的脚本与合成夹具。
+
+| 示例文件 | 用途 |
+| --- | --- |
+| [root_index.yaml](examples/index/root_index.yaml) | 模板回放的学校索引 |
+| [adapters.yaml](examples/resources/DEMO-SCHOOL/adapters.yaml) | 适配器、入口和脚本登记 |
+| [dawn.json](examples/resources/DEMO-SCHOOL/dawn.json) | Dawn 采集与审核编配 |
+| [parser.js](examples/resources/DEMO-SCHOOL/parser.js) | 强智网格的纯解析入口 |
+| [basic.input.json](examples/resources/DEMO-SCHOOL/fixtures/DEMO-WEB/basic.input.json) · [basic.expected.json](examples/resources/DEMO-SCHOOL/fixtures/DEMO-WEB/basic.expected.json) | 合成输入与期望课程数组 |
+
+在仓库根目录使用 Node.js 22+、Python 和 PyYAML 6.0.2 回放。第二条命令里的 `RESOURCE_FOLDER` 换成已登记的实际学校目录名。
+
+```sh
+node scripts.mjs replay-school --template
+node scripts.mjs replay-school RESOURCE_FOLDER
+```
+
+查看[根 README 的解析脚本示例](../../../README.md#解析脚本示例)了解输入与输出，查看[学校模板指南](../../../templates/school-parser/README.md)了解编配字段。

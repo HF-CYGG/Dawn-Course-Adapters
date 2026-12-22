@@ -16,7 +16,7 @@ import { jsonBytes, sealEnvelope, sha256 } from '../lib/protocol.mjs';
 const now = 1_800_000_000;
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const asset = (path) => readFileSync(new URL(
-    '../templates/school-parser/upstream/assets/poxiao/resources/DEMO-SCHOOL/' + path, import.meta.url));
+    '../upstream/assets/poxiao/examples/resources/DEMO-SCHOOL/' + path, import.meta.url));
 const sourceBytes = asset('parser.js');
 const origin = 'https://school.invalid';
 const entry = {

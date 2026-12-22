@@ -1,0 +1,6 @@
+# 此索引仅用于模板回放。新增学校时参考字段，将真实学校条目加入仓库根 index/root_index.yaml。
+schools:
+  - id: DEMO-SCHOOL
+    name: 合成示例学校
+    initial: S
+    resource_folder: DEMO-SCHOOL
