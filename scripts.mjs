@@ -62,6 +62,16 @@ async function main([command, ...args]) {
             runReplay(readJson(await plainFile(args[0], replayPlanLimit)));
             return;
         }
+        case 'replay-school': {
+            assert(args.length === 1, '用法：node scripts.mjs replay-school --template 或 replay-school <resource_folder>');
+            const [resourceFolder] = args;
+            const demo = resourceFolder === '--template';
+            const read = demo ? template : diskFiles(root);
+            const entries = await readSources(read, demo ? { demo } : { resourceFolder });
+            assert(entries.length > 0, '学校缺少已登记且获得 Dawn 执行授权的解析器，请核对同校 adapters.yaml 与 dawn.json');
+            runReplay(await makeReplayPlan(entries, read));
+            return;
+        }
         case 'demo': {
             assert(args.length === 1, '用法：node scripts.mjs demo <新输出目录>');
             const now = nowSeconds();
@@ -84,7 +94,8 @@ async function main([command, ...args]) {
             const pem = process.env.DAWN_ADAPTERS_SIGNING_KEY;
             assert(pem, '缺少受保护的脚本签发密钥');
             await writeAdaptersBundle(args[0], candidate, createPrivateKey(pem), key);
-            console.log('已生成两份签名索引，revision=' + candidate.payload.revision);
+            console.log('已生成两份签名索引，脚本兼容副本 ' + candidate.compatibilityCopies.size +
+                '，revision=' + candidate.payload.revision);
             return;
         }
         case 'verify': {
@@ -95,7 +106,7 @@ async function main([command, ...args]) {
             return;
         }
         default:
-            throw new Error('可用命令：check、gate、replay-plan、replay、demo、sign、verify');
+            throw new Error('可用命令：check、gate、replay-plan、replay、replay-school、demo、sign、verify');
     }
 }
 

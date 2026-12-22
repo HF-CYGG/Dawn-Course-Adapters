@@ -1,17 +1,33 @@
 # 教务解析器模板
 
-把 `index/root_index.yaml` 的学校条目加入仓库根索引，将 `resources/DEMO-SCHOOL/` 复制为对应的学校目录。保留 YAML 的现有字段并替换合成学校、适配器和入口。执行脚本放在学校目录第一层，使用 UTF-8 编码，不带 BOM，大小至多 256 KiB。
+将本模板 `index/root_index.yaml` 的学校条目加入仓库根索引，将 `upstream/assets/poxiao/resources/DEMO-SCHOOL/` 复制到仓库同层 `upstream/assets/poxiao/resources/<resource_folder>/`，替换示例学校信息。目录名须与索引的 `resource_folder` 字节一致，建议使用学校缩写。索引沿用上游的 `id`、`name`、`initial`、`resource_folder`。登记格式参考[拾光仓说明](https://github.com/ShiGuangSchedule/shiguang_warehouse#readme)和[轻屿 Quick Start](https://github.com/Mutx163/qingyu_warehouse/blob/main/docs/QUICK_START.md)。
 
-普通上游脚本保留 `adapters.yaml` 声明和原件即可。申请进入 Dawn 执行目录时，在同校 `dawn.json` 的 `adapters` 对象中使用与 YAML 完全相同的 `adapter_id`，填写下列审核资料。
+同校目录放脚本、`adapters.yaml`、`dawn.json` 和 `fixtures/<adapter_id>/`。`adapter_id` 全局唯一，必须与 `dawn.json` 的键及夹具目录一致，建议 `SCHOOL_01`。`asset_js_path` 指向校内第一级 UTF-8 无 BOM 的 `.js` 文件，建议 `school_01.js`，大小至多 256 KiB。`DEMO-SCHOOL`、`DEMO-WEB` 和 `parser.js` 是合成示例，供原样回放。根 `resources/` 与 poxiao 对同一学校同时存在适配登记会报冲突。
 
-| 字段 | 内容 |
+`dawn.json` 中 `aliases` 填写学校别名，`adapters` 以适配器 ID 为键。每项填写以下字段。
+
+| 字段 | 含义 |
 | --- | --- |
-| `captureKind` | 强智网格使用 `qiangzhi_grid_json`。APK 内置泰山正方路径使用 `zhengfang_v9`。 |
-| `studentType`、`status` | 适用学生身份，以及 `trial` 或 `verified`。 |
-| `capturePathPrefixes` | 与 `import_url` 同一 HTTPS origin 的具体课表路径前缀。 |
-| `evidenceUrl` | 可公开访问的学校入口或采集依据。 |
-| `entryCheckedOn`、`parserCheckedOn` | 入口与解析器各自的实际核实日期，格式为 `YYYY-MM-DD`。 |
+| `captureKind` | 采集投影类型，强智网格使用 `qiangzhi_grid_json` |
+| `studentType` | 适用学生身份 |
+| `status` | `trial` 或 `verified` |
+| `capturePathPrefixes` | 与 `import_url` 同一 HTTPS origin 的具体课表路径前缀 |
+| `evidenceUrl` | 可公开访问的学校入口或采集依据 |
+| `entryCheckedOn`、`parserCheckedOn` | 入口和解析器实际核实日期，格式 `YYYY-MM-DD` |
 
-为每个申请授权的适配器提供 `fixtures/<adapter_id>/*.input.json` 及同名 `*.expected.json`。输入使用合成投影，期望使用课程数组。模板只调用 `scheduleHtmlParser(input)` 并返回课程数组或其 JSON 字符串。贡献者提交源文件和证据，索引修订及摘要由维护者签发流程生成。
+每个适配器提供成对的 `fixtures/<adapter_id>/*.input.json` 和 `*.expected.json`。真实私有教务数据、令牌和个人信息不上仓。完整流程见[发布运维](../../docs/脚本发布运维.md)。
 
-在 Node.js 22+ 和 PyYAML 6.0.2 环境中，运行 `node scripts.mjs demo <新目录>` 可生成自带临时公钥的演示产物。演示学校和 `.invalid` 入口仅用于联调。
+## 示例范围
+
+示例只实现 Dawn 入口 `scheduleHtmlParser(input)`，返回课程数组的 JSON 字符串，字段为 `name`、`teacher`、`position`、`day`、`weeks`、`sections`。App 采集并投影 JSON 的 `data`，其中每格含 `row`、`col`、`text`。示例按空白拆分每四段课程名、教师、周次、地点，支持同格多课、逗号离散周及连字符区间（如 `1-3,5周`），周次限 1 至 53 并去重排序，`row` 映射两小节、`col` 映射星期。含节次的括号组从周次中剔除。学校若字段顺序、分隔符、周次或节次映射不同，须依据实际格式修改并补充合成夹具。本示例不代表兼容所有强智学校。
+
+解析依据为 [QiangZhiApiEngine.kt 的 parseJson、parseText 和 parseWeekString](https://github.com/HF-CYGG/Dawn-Course/blob/76da49d7e42f9d0ee0052b4dbdb193c5e066e069/feature/import/src/main/java/com/dawncourse/feature/import_module/engine/QiangZhiApiEngine.kt)，移植代码继承 GPL-3.0。示例不包含浏览器采集代码。登录、采集与学期确认由客户端负责。
+
+安装 Node.js 22+、Python 和 PyYAML 6.0.2 后，在适配仓根目录运行以下命令。
+
+```sh
+node scripts.mjs replay-school --template
+node scripts.mjs replay-school <resource_folder>
+```
+
+本地合成回放无需 Android SDK、网络、账号或签发配置。贡献者提交源文件、登记和证据。审核与签发见[发布运维](../../docs/脚本发布运维.md)，无需手工维护客户端副本、版本或摘要。

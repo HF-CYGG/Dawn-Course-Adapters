@@ -1,4 +1,4 @@
-# 复制学校条目到仓库的 index/root_index.yaml，再将原资源目录复制到 resources/。
+# 复制学校条目到仓库的 index/root_index.yaml，再将示例学校目录复制到 upstream/assets/poxiao/resources/。
 schools:
   - id: DEMO-SCHOOL
     name: 合成示例学校
