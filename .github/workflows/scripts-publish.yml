@@ -143,7 +143,7 @@ jobs:
           fi
           echo "tree=$merge" >> "$GITHUB_OUTPUT"
           echo "artifact=school-adapters-pr-$PR_NUMBER-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - name: 仅从已审核 Git 树签发两份索引
+      - name: 从已审核 Git 树生成签名索引及所需的脚本兼容副本
         env:
           MERGE_TREE: ${{ steps.coordinates.outputs.tree }}
           DAWN_ADAPTERS_SIGNING_KEY: ${{ secrets.DAWN_ADAPTERS_SIGNING_KEY }}

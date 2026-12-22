@@ -1,0 +1,75 @@
+[
+  {
+    "name": "高等数学",
+    "teacher": "张老师",
+    "position": "教室甲",
+    "day": 1,
+    "weeks": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "sections": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "大学英语",
+    "teacher": "李老师",
+    "position": "教室乙",
+    "day": 1,
+    "weeks": [
+      2,
+      4
+    ],
+    "sections": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "计算机基础",
+    "teacher": "王老师",
+    "position": "实验室",
+    "day": 5,
+    "weeks": [
+      6,
+      7,
+      8
+    ],
+    "sections": [
+      5,
+      6
+    ]
+  },
+  {
+    "name": "边界课程",
+    "teacher": "周老师",
+    "position": "教室丙",
+    "day": 2,
+    "weeks": [
+      1,
+      53
+    ],
+    "sections": [
+      3,
+      4
+    ]
+  },
+  {
+    "name": "有效课程",
+    "teacher": "周老师",
+    "position": "教室己",
+    "day": 2,
+    "weeks": [
+      1,
+      2
+    ],
+    "sections": [
+      3,
+      4
+    ]
+  }
+]

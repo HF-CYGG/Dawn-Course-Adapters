@@ -15,7 +15,8 @@ import { jsonBytes, sealEnvelope, sha256 } from '../lib/protocol.mjs';
 
 const now = 1_800_000_000;
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
-const asset = (path) => readFileSync(new URL('../templates/school-parser/resources/DEMO-SCHOOL/' + path, import.meta.url));
+const asset = (path) => readFileSync(new URL(
+    '../templates/school-parser/upstream/assets/poxiao/resources/DEMO-SCHOOL/' + path, import.meta.url));
 const sourceBytes = asset('parser.js');
 const origin = 'https://school.invalid';
 const entry = {
@@ -68,6 +69,28 @@ test('固定路径的 v2 信封绑定目录与脚本原始 UTF-8 字节', async 
         path === binding.path ? Buffer.from(bytes.toString().replaceAll('\r\n', '\n')) : sample.objects.get(path)),
     /大小、摘要不匹配/u);
     assert.throws(() => assertMatchesSources([entry], sample), /执行目录不一致/u);
+});
+
+test('破晓作者源按客户端路径发布原字节，门禁拒绝缺失或不一致的副本', async () => {
+    const bytes = Buffer.concat([entry.bytes, Buffer.from('\r\n// 原始换行 A\r\n')]);
+    const changed = Buffer.concat([entry.bytes, Buffer.from('\r\n// 原始换行 B\r\n')]);
+    const author = { ...entry, sourcePath: 'upstream/assets/poxiao/' + entry.scriptPath, bytes };
+    const sample = bundle(2, [author]);
+    assert.deepEqual([...sample.compatibilityCopies], [[entry.scriptPath, bytes]]);
+    assert.equal(bundle(2, [{ ...entry, sourcePath: entry.scriptPath }]).compatibilityCopies.size, 0);
+    assert.deepEqual(sample.directory.parserObjects, [{
+        adapterId: entry.adapter.id, captureKind: gridKind, path: entry.scriptPath,
+        size: bytes.length, sha256: sha256(bytes),
+    }]);
+
+    const read = fileReader(sample);
+    const check = (source, readCurrent) => checkSignedTransition([source], () => null, readCurrent, () => publicKey, now);
+    await check(author, read);
+    for (const replacement of [null, changed]) {
+        await assert.rejects(check(author, (path) => path === entry.scriptPath ? replacement : read(path)),
+            /签名对象缺失或大小、摘要不匹配/u);
+    }
+    await assert.rejects(check({ ...author, bytes: changed }, read), /执行目录不一致/u);
 });
 
 test('固定资源路径拒绝编码、翻越、额外层级、反斜线与非法标识', () => {
@@ -217,27 +240,41 @@ test('合成强智投影回放得到精确课程结果，拒绝错误输出和�
         /parseWeeks is not defined/u);
 });
 
-test('宿主入口守卫拒绝全局备用入口，保留局部辅助逻辑', () => {
+const contractCourses = (week) => '[{"name":"合成课程","day":1,"weeks":[' + week + '],"sections":[1]}]';
+const contractReplay = {
+    ...entry,
+    fixtures: [{
+        inputName: 'contract.input.json',
+        input: '{"data":[{"row":1,"col":1,"text":"合成课程"}]}',
+        expected: contractCourses('53'),
+    }],
+};
+
+test('宿主入口守卫拒绝全局备用入口，保留局部辅助逻辑和异步数组返回', () => {
+    const parser = 'function scheduleHtmlParser() { return ' + contractCourses('53') + '; }';
     for (const name of ['scheduleHtmlProvider', 'scheduleTimer', 'parse', 'run', 'extractTermOptions', 'navigateToSchedule', 'detectPageState']) {
-        const source = entry.source + '\nconst ' + name + ' = false;';
-        assert.throws(() => replayEntry({ ...entry, source }), /不支持的宿主入口/u);
+        const source = parser + '\nconst ' + name + ' = false;';
+        assert.throws(() => replayEntry({ ...contractReplay, source }), /不支持的宿主入口/u);
     }
-    assert.throws(() => replayEntry({ ...entry, source: 'const scheduleHtmlParser = () => []; ' }), /不支持的宿主入口/u);
-    const source = entry.source
-        .replace('function scheduleHtmlParser(input) {', 'globalThis.scheduleHtmlParser = async function parser(input) {')
-        .replace('const { data } = JSON.parse(input);', 'const parse = JSON.parse;\nconst { data } = parse(input);')
-        .replace('return JSON.stringify(courses);', 'return courses;');
-    assert.equal(replayEntry({ ...entry, source }), 1);
-    const broken = entry.source.replace('return JSON.stringify(courses);',
-        'return JSON.stringify(courses).replace("[53]", "[53.0]");');
-    assert.throws(() => replayEntry({ ...entry, source: broken }), /JSON 格式无效/u);
+    const lexical = 'const scheduleHtmlParser = () => ' + contractCourses('53') + ';';
+    assert.throws(() => replayEntry({ ...contractReplay, source: lexical }), /不支持的宿主入口/u);
+    const source = 'globalThis.scheduleHtmlParser = async function parser() { const parse = JSON.parse; return parse(' +
+        JSON.stringify(contractCourses('53')) + '); };';
+    assert.equal(replayEntry({ ...contractReplay, source }), 1);
+});
+
+test('回放拒绝课程 JSON 字符串中使用浮点词法的整数数组项', () => {
+    const parser = (week) => 'function scheduleHtmlParser() { return ' + JSON.stringify(contractCourses(week)) + '; }';
+    assert.equal(replayEntry({ ...contractReplay, source: parser('53') }), 1);
+    assert.throws(() => replayEntry({ ...contractReplay, source: parser('53.0') }), /JSON 格式无效/u);
 });
 
 test('回放拒绝顶层 data 与有效 courses 并存的包装对象', () => {
     const mixed = '{data: [{name: "占位"}], result: {courses}}';
     for (const result of [mixed, 'JSON.stringify(' + mixed + ')', '{toJSON() { return courses; }}']) {
-        const source = entry.source.replace('return JSON.stringify(courses);', 'return ' + result + ';');
-        assert.throws(() => replayEntry({ ...entry, source }), /结果须为课程数组/u);
+        const source = 'function scheduleHtmlParser() { const courses = ' + contractCourses('53') +
+            '; return ' + result + '; }';
+        assert.throws(() => replayEntry({ ...contractReplay, source }), /结果须为课程数组/u);
     }
 });
 

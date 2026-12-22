@@ -6,8 +6,31 @@ Dawn Course 从[适配仓 main 的公开根路径](https://raw.githubusercontent
 
 1. 打开[教务适配 Issue 表单](https://github.com/HF-CYGG/Dawn-Course-Adapters/issues/new?template=school-adapter.yml)，选择「新增学校」或「修复适配」，填写学校全名与公开教务入口。
 2. 在待处理 Issue 评论精确的 `/claim`。工作流会把无人认领的开放适配 Issue 指派给评论者。公开贡献者无需仓库写权限，管理员可以在 GitHub 调整负责人。
-3. 以 `main` 为基线创建普通分支。外部贡献者从 Fork 提交。参考[学校模板](templates/school-parser)，更新对应学校的索引、适配登记、Dawn 编配与合成夹具。
+3. 以 `main` 为基线创建普通分支。外部贡献者从 Fork 提交。参考[学校模板](templates/school-parser)，更新根索引并在 `upstream/assets/poxiao/resources/<resource_folder>/` 编写学校脚本、登记、Dawn 编配与合成夹具。
 4. 按[联调步骤](docs/脚本发布运维.md#审阅和联调)回放合成夹具，提交关联 Issue 的 PR，填写实际自测、夹具路径和核实日期。通过检查及审查后合入 `main`。
+
+## 脚本位置与命名
+
+| 用途 | 位置或命名 |
+| --- | --- |
+| Dawn 新校作者源 | `upstream/assets/poxiao/resources/<resource_folder>/`，包含脚本、登记和夹具 |
+| 上游同步与客户端路径 | `resources/<resource_folder>/`，保留上游文件名和声明 |
+| 上游原件归档 | `upstream/assets/{shiguang,qingyu}/resources/<resource_folder>/` |
+| 学校目录 | 与根索引 `resource_folder` 字节一致，建议学校缩写 |
+| 适配器及脚本 | 全局唯一的 `adapter_id` 建议 `SCHOOL_01`，第一级脚本建议 `school_01.js` |
+
+根目录与 poxiao 同校同时存在适配登记会报冲突。签发将已审核脚本的原样客户端副本与两份索引回填同一 PR，贡献者无需维护副本、版本或摘要。详细登记见[学校模板](templates/school-parser)。
+
+上游通用工具原位置为 `resources/GLOBAL_TOOLS/`，保留上游名称。本快照的归档根索引含该条目，目前没有对应文件夹。
+
+Android 随包通用解析器包括 `qiangzhi.js`、`zhengfang.js`、`kingosoft.js`、`common_parser_utils.js`，位于课表主仓的解析器目录。[Android 解析器目录](https://github.com/HF-CYGG/Dawn-Course/tree/76da49d7e42f9d0ee0052b4dbdb193c5e066e069/feature/import/src/main/assets/parsers)
+
+本地回放使用 Node.js 22+、Python 和 PyYAML 6.0.2。
+
+```sh
+node scripts.mjs replay-school --template
+node scripts.mjs replay-school <resource_folder>
+```
 
 ## 每日双源同步
 
