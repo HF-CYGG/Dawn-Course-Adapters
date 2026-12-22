@@ -13,7 +13,7 @@ import { readSources } from './lib/adapters-source.mjs';
 import { jsonBytes, nowSeconds, readJson, readPublicKey } from './lib/protocol.mjs';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
-const template = diskFiles(join(root, 'templates/school-parser'));
+const template = diskFiles(join(root, 'upstream/assets/poxiao/examples'));
 const publicKey = () => readPublicKey(process.env.DAWN_ADAPTERS_VERIFY_PUBLIC_KEY);
 const commitFiles = (commit) => gitFiles(root, commit);
 
