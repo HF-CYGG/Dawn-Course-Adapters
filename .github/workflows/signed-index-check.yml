@@ -4,6 +4,12 @@ on:
   workflow_run:
     workflows: [检查 Android 静态候选]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: 本仓上游同步 PR 编号
+        required: true
+        type: string
 
 permissions: {}
 
@@ -12,8 +18,10 @@ jobs:
     if: >-
       github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.path == '.github/workflows/candidate-check.yml'
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'workflow_run' &&
+          github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.path == '.github/workflows/candidate-check.yml'))
     permissions:
       contents: read
       pull-requests: read
@@ -22,6 +30,9 @@ jobs:
     outputs:
       number: ${{ steps.target.outputs.number }}
       merge: ${{ steps.target.outputs.merge }}
+      head: ${{ steps.target.outputs.head }}
+      branch: ${{ steps.target.outputs.branch }}
+      repo_id: ${{ steps.target.outputs.repo_id }}
       outcome: ${{ steps.index.outcome }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -33,6 +44,7 @@ jobs:
         id: target
         env:
           GH_TOKEN: ${{ github.token }}
+          REQUESTED_PR: ${{ inputs.pull-request }}
           RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
           RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
           RUN_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
@@ -40,34 +52,52 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! [[ "$RUN_HEAD" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ &&
-                  "$RUN_REPO_ID" =~ ^[1-9][0-9]*$ && -n "$RUN_OWNER" ]] ||
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if ! [[ "$REQUESTED_PR" =~ ^[1-9][0-9]{0,9}$ ]]; then
+              echo '::error::请填写上游同步 PR 编号。'
+              exit 1
+            fi
+            RUN_BRANCH=automation/upstream-sync
+            RUN_REPO_ID="$GITHUB_REPOSITORY_ID"
+            RUN_OWNER=HF-CYGG
+          elif ! [[ "$RUN_HEAD" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]; then
+            echo '::error::跑次缺少可核对的 HEAD。'
+            exit 1
+          fi
+          if ! [[ "$RUN_REPO_ID" =~ ^[1-9][0-9]*$ && -n "$RUN_OWNER" ]] ||
              ! git check-ref-format "refs/heads/$RUN_BRANCH"; then
-            echo '::error::跑次缺少可核对的源仓库、分支或 HEAD。'
+            echo '::error::跑次缺少可核对的源仓库或分支。'
             exit 1
           fi
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
           # Fork 跑次可能没有关联 PR。先跨目标分支确定唯一身份，再要求其当前目标为 main。
-          if ! number="$(gh api --method GET --paginate --slurp 'repos/HF-CYGG/Dawn-Course-Adapters/pulls' \
+          # 手动回退仅定位本仓同步分支到 main 的唯一开放 PR，再核对维护者填写的编号。
+          if ! target="$(gh api --method GET --paginate --slurp 'repos/HF-CYGG/Dawn-Course-Adapters/pulls' \
             -f state=open -F per_page=100 -f head="$RUN_OWNER:$RUN_BRANCH" |
             jq -er --arg head "$RUN_HEAD" --arg branch "$RUN_BRANCH" --arg repo "$RUN_REPO_ID" \
-              --arg base "$GITHUB_SHA" --slurpfile event "$GITHUB_EVENT_PATH" '
+              --arg base "$GITHUB_SHA" --arg requested "$REQUESTED_PR" \
+              --slurpfile event "$GITHUB_EVENT_PATH" '
               ($event[0].workflow_run.pull_requests // []) as $linked
               | [ .[][] | select(
                   .state == "open" and (.head.repo.id | tostring) == $repo
-                  and .head.ref == $branch and .head.sha == $head
-                  and (.number as $candidate | ($linked | length) == 0 or any($linked[];
-                    .number == $candidate and .head.sha == $head and .base.sha == $base))
+                  and .head.ref == $branch
+                  and (if $requested == "" then
+                    .head.sha == $head
+                    and (.number as $candidate | ($linked | length) == 0 or any($linked[];
+                      .number == $candidate and .head.sha == $head and .base.sha == $base))
+                  else .base.ref == "main" end)
                 ) ]
               | select(length == 1) | .[0]
               | select(.base.repo.full_name == "HF-CYGG/Dawn-Course-Adapters" and .base.ref == "main" and .base.sha == $base)
-              | .number
+              | select($requested == "" or (.number | tostring) == $requested)
+              | [.number, .head.sha] | @tsv
             ')"; then
             echo '::error::跑次无法定位到唯一、未移动且基于当前 main 的开放 PR。'
             exit 1
           fi
-          [[ "$number" =~ ^[1-9][0-9]{0,9}$ ]]
+          IFS=$'\t' read -r number head <<< "$target"
+          [[ "$number" =~ ^[1-9][0-9]{0,9}$ && "$head" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
 
           # 只取 Git 对象。工作目录始终是默认分支工具，签名门禁不运行 PR 文件。
           if ! git -c http.followRedirects=false fetch --quiet --depth=2 --no-tags --no-recurse-submodules -- \
@@ -80,14 +110,15 @@ jobs:
           fi
           merge="$(git rev-parse --verify refs/dawn-gate/merge)"
           if [ "$(git rev-parse refs/dawn-gate/base)" != "$GITHUB_SHA" ] ||
-             [ "$(git rev-parse refs/dawn-gate/head)" != "$RUN_HEAD" ] ||
-             [ "$(git show -s --format=%P "$merge")" != "$GITHUB_SHA $RUN_HEAD" ]; then
+             [ "$(git rev-parse refs/dawn-gate/head)" != "$head" ] ||
+             [ "$(git show -s --format=%P "$merge")" != "$GITHUB_SHA $head" ]; then
             echo '::error::PR 或 main 已移动，或合并提交未绑定同一 base 和 head。'
             exit 1
           fi
-          printf 'number=%s\nmerge=%s\n' "$number" "$merge" >> "$GITHUB_OUTPUT"
+          printf 'number=%s\nmerge=%s\nhead=%s\nbranch=%s\nrepo_id=%s\n' \
+            "$number" "$merge" "$head" "$RUN_BRANCH" "$RUN_REPO_ID" >> "$GITHUB_OUTPUT"
           printf 'PR #%s · HEAD %s · main %s · merge %s\n' \
-            "$number" "$RUN_HEAD" "$GITHUB_SHA" "$merge" >> "$GITHUB_STEP_SUMMARY"
+            "$number" "$head" "$GITHUB_SHA" "$merge" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
@@ -123,9 +154,9 @@ jobs:
           PR_NUMBER: ${{ needs.gate.outputs.number }}
           MERGE: ${{ needs.gate.outputs.merge }}
           GATE_RESULT: ${{ needs.gate.result }}
-          RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
-          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          RUN_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+          RUN_HEAD: ${{ needs.gate.outputs.head }}
+          RUN_BRANCH: ${{ needs.gate.outputs.branch }}
+          RUN_REPO_ID: ${{ needs.gate.outputs.repo_id }}
         shell: bash
         run: |
           set -euo pipefail
