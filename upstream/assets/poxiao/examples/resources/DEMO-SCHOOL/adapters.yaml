@@ -1,3 +1,4 @@
+# 示例标识和 parser.js 仅供合成回放。新校按模板说明命名。
 adapters:
   - adapter_id: DEMO-WEB
     adapter_name: 强智网格示例
