@@ -1,12 +1,23 @@
 {
   "adapters": {
-    "added": [],
-    "changed": [],
+    "added": [
+      "shiguang/resources/NEFU/NEFU_02"
+    ],
+    "changed": [
+      "shiguang/resources/HNUST/HNUST_01",
+      "shiguang/resources/NEFU/NEFU_01",
+      "shiguang/resources/YANGTZEU/YU_01"
+    ],
     "withdrawn": []
   },
   "assets": {
     "added": [],
-    "changed": [],
+    "changed": [
+      "shiguang/resources/HNUST/HNUST_01.js",
+      "shiguang/resources/NEFU/adapters.yaml",
+      "shiguang/resources/NEFU/nefu.js",
+      "shiguang/resources/YANGTZEU/yu.js"
+    ],
     "withdrawn": []
   },
   "baselineRevision": 2026121401,

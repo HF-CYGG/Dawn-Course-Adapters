@@ -2396,7 +2396,7 @@
     },
     "files": {
       "resources/HNUST/HNUST_01.js": {
-        "sha256": "a07313a6a225fdfa5226029218a798be8d0a7fbfa9ab9fdf8fa3c843cdf1186e",
+        "sha256": "44831d0075a9b793314609b4222ad8fad02769a0916282151a5743946d5ee095",
         "source": "shiguang/resources/HNUST/HNUST_01.js"
       },
       "resources/HNUST/adapters.yaml": {
@@ -3599,15 +3599,16 @@
   },
   "nefu": {
     "adapters": {
-      "nefu_01": "shiguang/resources/NEFU/NEFU_01"
+      "nefu_01": "shiguang/resources/NEFU/NEFU_01",
+      "nefu_02": "shiguang/resources/NEFU/NEFU_02"
     },
     "files": {
       "resources/NEFU/adapters.yaml": {
-        "sha256": "2d4dc4744828894b02b6c4a9494bea929507e18880be08e6a2f79b3a60fef8fe",
+        "sha256": "a4e727db21e182e5d80cac18a6e3531beabcbb146b177fa726e5cd88548ea01f",
         "source": null
       },
       "resources/NEFU/nefu.js": {
-        "sha256": "13dc43d0c6afd57c155a5b303ca405c225c7b701c4f42757085d4dd9af846929",
+        "sha256": "563ff95e854a35d71a09a6e5919775e905bb067729538b7972bf1565a2cc2ec5",
         "source": "shiguang/resources/NEFU/nefu.js"
       }
     },
@@ -5844,7 +5845,7 @@
         "source": null
       },
       "resources/YANGTZEU/yu.js": {
-        "sha256": "3e16f0e45dc5310bfe7dc89c96490f96d2d5c7e5ecebf12c4ebbd6d2daaf5d04",
+        "sha256": "d6fcf4356636f7b0bd21c6f7ee855b0580f15776d4340da9c81d7a9fdf0c1e92",
         "source": "shiguang/resources/YANGTZEU/yu.js"
       }
     },
