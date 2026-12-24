@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { anonymousGet, verifyPublicApks, verifyPublicBytes } from '../lib/anonymous-http.mjs';
 import { readRelease } from '../lib/bundle.mjs';
-import { mirrorAuth, mirrorConfig } from '../lib/git-mirror.mjs';
+import { mirrorAuth, mirrorConfig, staticProbeFetcher } from '../lib/git-mirror.mjs';
 import {
     effectiveApkFloor, jsonBytes, manifestName, openManifest, readJson, readPublicKey, resourcePath, seal, sha256,
 } from '../lib/protocol.mjs';
@@ -422,4 +422,30 @@ test('匿名端点遇 HTTP 429 限流时自动退避重试，耗尽后仅暴露�
         },
     );
     assert.equal(failedAttempts, 6);
+});
+
+test('GitCode 静态候选探测改走官方 OpenAPI Raw 端点，其他镜像保持原样', async () => {
+    const requested = [];
+    const baseFetcher = async (url) => {
+        requested.push(url.href);
+        return new Response('ok');
+    };
+    const gitcodeRoot = 'https://raw.gitcode.com/yyh163/Dawn-Course-Adapters/raw/candidate-static/';
+    const gitcodeFetcher = staticProbeFetcher(gitcodeRoot, baseFetcher);
+    await gitcodeFetcher(new URL(gitcodeRoot + 'static-origin.txt'), {});
+    await gitcodeFetcher(new URL(gitcodeRoot + 'objects/aa/bb.json'), {});
+    assert.deepEqual(requested, [
+        'https://api.gitcode.com/api/v5/repos/yyh163/Dawn-Course-Adapters/raw/static-origin.txt?ref=candidate-static',
+        'https://api.gitcode.com/api/v5/repos/yyh163/Dawn-Course-Adapters/raw/objects/aa/bb.json?ref=candidate-static',
+    ]);
+    assert.throws(() => gitcodeFetcher(new URL('https://raw.gitcode.com/other/repo/raw/candidate-static/static-origin.txt'), {}), /超出固定仓库/u);
+    assert.throws(() => gitcodeFetcher(new URL(gitcodeRoot + 'static-origin.txt?extra=1'), {}), /超出固定仓库/u);
+
+    for (const root of [
+        'https://cnb.cool/HF-CYGG/Dawn-Course-Adapters/-/git/raw/candidate-static/',
+        'https://raw.githubusercontent.com/HF-CYGG/Dawn-Course-Adapters/refs/heads/candidate-static/',
+        'https://raw.atomgit.com/yyh163/Dawn-Course-Adapters/raw/candidate-static/',
+    ]) {
+        assert.equal(staticProbeFetcher(root, baseFetcher), baseFetcher);
+    }
 });

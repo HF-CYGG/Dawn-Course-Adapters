@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifyPublicApks, verifyPublicBytes } from './lib/anonymous-http.mjs';
 import { readBundle, readRelease, writeBundle } from './lib/bundle.mjs';
-import { mirrorAuth, mirrorConfig, openGitMirror } from './lib/git-mirror.mjs';
+import { mirrorAuth, mirrorConfig, openGitMirror, staticProbeFetcher } from './lib/git-mirror.mjs';
 import { manifestLimit, manifestName, readFileBounded, readJson, readPublicKey } from './lib/protocol.mjs';
 import { promote } from './lib/publish.mjs';
 
@@ -78,8 +78,9 @@ async function main([command, ...args]) {
             const bundle = await readBundle(args[0], pinnedKey());
             const config = await configuredMirrors();
             for (const { id, publicRoot } of config.mirrors) {
-                for (const [path, bytes] of bundle.objects) await verifyPublicBytes(publicRoot, path, bytes);
-                await verifyPublicBytes(publicRoot, manifestName, bundle.envelope);
+                const fetcher = staticProbeFetcher(publicRoot);
+                for (const [path, bytes] of bundle.objects) await verifyPublicBytes(publicRoot, path, bytes, { fetcher });
+                await verifyPublicBytes(publicRoot, manifestName, bundle.envelope, { fetcher });
                 console.log(id + ' 匿名静态产物核验通过');
             }
             await verifyPublicApks(bundle.payload.update, config);
