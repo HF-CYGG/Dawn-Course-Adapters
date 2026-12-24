@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "泰科",
+    "泰科院",
+    "TSKJXY",
+    "TSUST"
+  ],
+  "adapters": {
+    "tskjxy-web": {
+      "captureKind": "zhengfang_v9",
+      "studentType": "undergraduate",
+      "status": "trial",
+      "capturePathPrefixes": [
+        "/kbcx/",
+        "/jwglxt/kbcx/"
+      ],
+      "evidenceUrl": "https://jxky.tskjxy.edu.cn/jwxt.htm",
+      "entryCheckedOn": "2026-12-14",
+      "parserCheckedOn": "2026-12-23",
+      "parserScope": "正方个人课表六字段合成投影",
+      "supportNote": "登录后打开个人课表并核对学期，解析仍处于试用阶段。",
+      "supports": [
+        "name",
+        "day",
+        "weeks",
+        "sections",
+        "teacher",
+        "location"
+      ]
+    }
+  }
+}
