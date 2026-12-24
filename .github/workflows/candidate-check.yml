@@ -66,6 +66,14 @@ jobs:
           }
           offline_node scripts.mjs replay "$RUNNER_TEMP/adapters-replay.json"
           offline_node --experimental-test-isolation=none --test test/*.test.mjs
+          # 镜像测试在专用临时目录合成 Git 仓库，单独授予本地子进程和临时读写权限。
+          mirror_tmp="$(mktemp -d "$RUNNER_TEMP/adapters-mirror-test.XXXXXX")"
+          sudo unshare --net -- /usr/bin/setpriv \
+            --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin TMPDIR="$mirror_tmp" "$node_bin" \
+            --permission --allow-fs-read="$GITHUB_WORKSPACE" --allow-fs-read="$mirror_tmp" \
+            --allow-fs-write="$mirror_tmp" --allow-child-process \
+            --experimental-test-isolation=none --test test/mirrors/adapters-mirror.test.mjs
       - name: 验证上游候选快照
         run: python -B -m unittest discover -s test -p upstream_snapshot_test.py -v
 

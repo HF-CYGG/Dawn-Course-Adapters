@@ -1,0 +1,50 @@
+name: 同步教务适配国内镜像
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: school-adapter-cn-mirrors
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: '教务镜像 ${{ matrix.site }}'
+    if: >-
+      github.server_url == 'https://github.com' &&
+      github.repository == 'HF-CYGG/Dawn-Course-Adapters' &&
+      github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [CNB, GITCODE]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          repository: HF-CYGG/Dawn-Course-Adapters
+          # 任务开始后取当前 main，避免延迟事件或重跑回写旧快照。
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: 快进同步并匿名逐字节校验
+        env:
+          MIRROR_SITE: ${{ matrix.site }}
+          MIRROR_ENABLED: ${{ vars[format('DAWN_ADAPTERS_MIRROR_{0}_ENABLED', matrix.site)] }}
+          MIRROR_REPO: ${{ vars[format('DAWN_ADAPTERS_MIRROR_{0}_REPO', matrix.site)] }}
+          MIRROR_USERNAME: ${{ vars[format('DAWN_ADAPTERS_MIRROR_{0}_USERNAME', matrix.site)] }}
+          MIRROR_HOST: ${{ vars[format('DAWN_ADAPTERS_MIRROR_{0}_HOST', matrix.site)] }}
+          MIRROR_PAT: ${{ secrets[format('DAWN_ADAPTERS_MIRROR_{0}_PAT', matrix.site)] }}
+        shell: bash
+        run: node lib/adapters-mirror.mjs "$MIRROR_SITE"
