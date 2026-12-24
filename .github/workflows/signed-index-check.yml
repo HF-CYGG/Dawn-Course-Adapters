@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       number: ${{ steps.target.outputs.number }}
-      merge: ${{ steps.target.outputs.merge }}
+      tree: ${{ steps.target.outputs.tree }}
       head: ${{ steps.target.outputs.head }}
       branch: ${{ steps.target.outputs.branch }}
       repo_id: ${{ steps.target.outputs.repo_id }}
@@ -115,10 +115,21 @@ jobs:
             echo '::error::PR 或 main 已移动，或合并提交未绑定同一 base 和 head。'
             exit 1
           fi
-          printf 'number=%s\nmerge=%s\nhead=%s\nbranch=%s\nrepo_id=%s\n' \
-            "$number" "$merge" "$head" "$RUN_BRANCH" "$RUN_REPO_ID" >> "$GITHUB_OUTPUT"
-          printf 'PR #%s · HEAD %s · main %s · merge %s\n' \
-            "$number" "$head" "$GITHUB_SHA" "$merge" >> "$GITHUB_STEP_SUMMARY"
+          # 浅克隆可能缺少共同祖先，由 GitHub Compare 确认 HEAD 已包含当前 main。
+          if [ "$(gh api --method GET "repos/HF-CYGG/Dawn-Course-Adapters/compare/$GITHUB_SHA...$head" \
+               -F per_page=1 --jq '.merge_base_commit.sha')" != "$GITHUB_SHA" ]; then
+            echo '::error::无法确认 PR HEAD 已包含当前 main，请更新基线后重试。'
+            exit 1
+          fi
+          tree="$(git rev-parse --verify "$merge^{tree}")"
+          if [ "$tree" != "$(git rev-parse --verify "$head^{tree}")" ]; then
+            echo '::error::合并树与 PR HEAD 树不同，无法将校验结果绑定到 HEAD。'
+            exit 1
+          fi
+          printf 'number=%s\nmerge=%s\nhead=%s\nbranch=%s\nrepo_id=%s\ntree=%s\n' \
+            "$number" "$merge" "$head" "$RUN_BRANCH" "$RUN_REPO_ID" "$tree" >> "$GITHUB_OUTPUT"
+          printf 'PR #%s · HEAD %s · main %s · merge %s · tree %s\n' \
+            "$number" "$head" "$GITHUB_SHA" "$merge" "$tree" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
@@ -139,7 +150,7 @@ jobs:
   report:
     needs: gate
     if: >-
-      always() && !cancelled() && needs.gate.outputs.merge != '' &&
+      always() && !cancelled() && needs.gate.outputs.tree != '' &&
       (needs.gate.outputs.outcome == 'success' || needs.gate.outputs.outcome == 'failure')
     permissions:
       contents: read
@@ -148,11 +159,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: 向实际验过的合并提交报告独立状态
+      - name: 向树内容已验证的 PR HEAD 报告独立状态
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ needs.gate.outputs.number }}
-          MERGE: ${{ needs.gate.outputs.merge }}
+          TREE: ${{ needs.gate.outputs.tree }}
           GATE_RESULT: ${{ needs.gate.result }}
           RUN_HEAD: ${{ needs.gate.outputs.head }}
           RUN_BRANCH: ${{ needs.gate.outputs.branch }}
@@ -160,15 +171,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]{0,9}$ && "$MERGE" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]{0,9}$ &&
+             "$RUN_HEAD" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ &&
+             "$TREE" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
           repo='repos/HF-CYGG/Dawn-Course-Adapters'
+          if [ "$(gh api "$repo/git/commits/$RUN_HEAD" --jq '.tree.sha')" != "$TREE" ]; then
+            echo '::error::无法确认 PR HEAD 树等于已校验的合并树。'
+            exit 1
+          fi
           if ! gh api "$repo/pulls/$PR_NUMBER" |
             jq -e --arg head "$RUN_HEAD" --arg branch "$RUN_BRANCH" --arg repo "$RUN_REPO_ID" \
-              --arg base "$GITHUB_SHA" --arg merge "$MERGE" '
+              --arg base "$GITHUB_SHA" '
               .state == "open" and .base.repo.full_name == "HF-CYGG/Dawn-Course-Adapters"
               and .base.ref == "main" and .base.sha == $base
               and (.head.repo.id | tostring) == $repo and .head.ref == $branch and .head.sha == $head
-              and .merge_commit_sha == $merge
             ' >/dev/null ||
              [ "$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')" != "$GITHUB_SHA" ]; then
             echo '::error::PR 或 main 已移动，验收结果不会发布到失效提交。'
@@ -180,6 +196,6 @@ jobs:
             state=success
             description='Dawn signed index verified for this merge'
           fi
-          gh api --method POST "$repo/statuses/$MERGE" \
+          gh api --method POST "$repo/statuses/$RUN_HEAD" \
             -f context='dawn/signed-index' -f state="$state" -f description="$description" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
