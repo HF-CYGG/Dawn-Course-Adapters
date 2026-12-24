@@ -44,7 +44,7 @@ APK 由现有 Android 签名和构建程序产出。发布前将同一通用包�
 | --- | --- |
 | `https://github.com/OWNER/REPO.git` | `https://raw.githubusercontent.com/OWNER/REPO/refs/heads/candidate-static/`。APK 可放公开 Release 资产。 [仓库内容](https://docs.github.com/en/rest/repos/contents) · [Release 资产](https://docs.github.com/en/rest/releases/assets) |
 | `https://cnb.cool/GROUP/REPO` | `https://cnb.cool/GROUP/REPO/-/git/raw/candidate-static/`。保留实际 Git 地址的完整组路径。 [Git 地址](https://docs.cnb.cool/zh/guide/git-access.html) · [原始文件示例](https://docs.cnb.cool/en/repo/settings.html) |
-| `https://gitcode.com/OWNER/REPO.git` | `https://raw.gitcode.com/OWNER/REPO/raw/candidate-static/`。仓库可能返回 403 或登录页，接入前实际测量。 [GitCode Raw 说明](https://blog.gitcode.com/8dca9283e627ea102b1a3599bd98578e.html) |
+| `https://gitcode.com/OWNER/REPO.git` | `https://api.gitcode.com/api/v5/repos/OWNER/REPO/raw/`。也接受同仓旧根 `https://raw.gitcode.com/OWNER/REPO/raw/candidate-static/`，发布器归一化为 API 根并仅对匿名数据请求附加 `?ref=candidate-static`。 |
 | `https://atomgit.com/OWNER/REPO.git` | `https://raw.atomgit.com/OWNER/REPO/raw/candidate-static/`。平台 ID 同为 `gitcode`。 [AtomGit 路径示例](https://atomcode.atomgit.com/docs/en/getting-started.html) |
 
 Git 地址和 Raw 根使用同一 owner 或组路径及仓库名，保留相同拼写。Raw 根使用表中的地址格式和末尾斜杠。引入站点前，在无会话的环境和目标网络实测标记、嵌套对象和清单均可直接获取原始字节。静态数据拒绝重定向。APK 重定向必须落到审核过的精确 HTTPS origin。
@@ -85,4 +85,4 @@ GitHub 允许将 `HF-CYGG/Dawn-Course-Adapters` 的独立 `candidate-static` 分
 - `STATIC_ANDROID_MANIFEST_PUBLIC_KEY` 使用与签发和镜像环境一致的 Base64 DER X.509 SPKI 公钥。
 - `STATIC_ANDROID_MIRROR_ROOTS` 使用逗号分隔的已验活 `publicRoot` 列表。
 
-构建候选 APK 后，在隔离测试环境验证该 APK 能从一站拉取并验签，在该站不可用时能使用另一已验活站点。公钥或镜像根缺失时，客户端继续使用内置资源。已经安装的 APK 需要通过现有签名安装流程换成带配置的候选构建，才会使用这些镜像。
+GitCode 的 API 根需要客户端对每个数据请求附加固定 `?ref=candidate-static`；先确认候选 APK 已支持此格式，再将该根加入客户端配置。构建候选 APK 后，在隔离测试环境验证该 APK 能从一站拉取并验签，在该站不可用时能使用另一已验活站点。公钥或镜像根缺失时，客户端继续使用内置资源。已经安装的 APK 需要通过现有签名安装流程换成带配置的候选构建，才会使用这些镜像。

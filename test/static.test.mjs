@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { constants, generateKeyPairSync, sign, verify } from 'node:crypto';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { anonymousGet, verifyPublicApks } from '../lib/anonymous-http.mjs';
+import { anonymousGet, gitcodeRawFetcher, verifyPublicApks, verifyPublicBytes } from '../lib/anonymous-http.mjs';
 import { readRelease } from '../lib/bundle.mjs';
 import { mirrorAuth, mirrorConfig } from '../lib/git-mirror.mjs';
 import {
@@ -354,6 +354,9 @@ test('发布配置只允许专用 Git 仓库与匿名 HTTPS 根，凭据与目�
         publicRoot: 'https://raw.atomgit.com/example/static-content/raw/candidate-static/' };
     assert.deepEqual(mirrorConfig({ mirrors: [github, cnb, gitcode] }).mirrors.map((mirror) => mirror.objectFormat),
         ['sha256', 'sha1', 'sha1']);
+    const apiRoot = 'https://api.gitcode.com/api/v5/repos/example/static-content/raw/';
+    assert.equal(mirrorConfig({ mirrors: [gitcode] }).mirrors[0].publicRoot, apiRoot);
+    assert.equal(mirrorConfig({ mirrors: [{ ...gitcode, publicRoot: apiRoot }] }).mirrors[0].publicRoot, apiRoot);
     assert.equal(mirrorConfig({ mirrors: [atomgit] }).mirrors[0].publicRoot, atomgit.publicRoot);
     for (const [mirror, root] of [
         [github, github.publicRoot.replace('/HF-CYGG/', '/other-owner/')],
@@ -366,6 +369,10 @@ test('发布配置只允许专用 Git 仓库与匿名 HTTPS 根，凭据与目�
         [gitcode, gitcode.publicRoot.replace('raw.gitcode.com', 'raw.atomgit.com')],
         [gitcode, gitcode.publicRoot.replace('raw.gitcode.com', 'unknown.example.invalid')],
         [gitcode, gitcode.publicRoot.replace('candidate-static/', 'candidate-static/objects/')],
+        [gitcode, apiRoot.replace('/example/', '/another/')],
+        [gitcode, apiRoot.replace('/static-content/', '/another/')],
+        [gitcode, apiRoot + 'objects/'],
+        [atomgit, apiRoot],
     ]) {
         assert.throws(() => mirrorConfig({ mirrors: [{ ...mirror, publicRoot: root }] }), /精确对应/u);
     }
@@ -378,4 +385,72 @@ test('发布配置只允许专用 Git 仓库与匿名 HTTPS 根，凭据与目�
     assert.throws(() => mirrorConfig({ mirrors: [{ ...github, gitUrl: 'https://other.invalid/example/static-content' }] }), /Git 地址/u);
     assert.throws(() => mirrorConfig({ mirrors: [{ ...github, publicRoot: github.publicRoot + '?credential=example' }] }), /HTTPS/u);
     assert.throws(() => mirrorAuth({ cnb: { username: 'demo', token: 'placeholder' } }, [github]), /字段/u);
+});
+
+
+test('GitCode 候选匿名读取固定引用，覆盖首次缺失清单、历史清单、对象及推广', async () => {
+    const config = mirrorConfig({ mirrors: [{
+        id: 'gitcode', gitUrl: 'https://gitcode.com/example/static-content.git',
+        publicRoot: 'https://raw.gitcode.com/example/static-content/raw/candidate-static/',
+    }] }).mirrors[0];
+    const files = new Map([['static-origin.txt', Buffer.from('dawn-course-static gitcode\n')]]);
+    const calls = [];
+    const mirror = {
+        config,
+        async read(path) { return files.get(path) ?? null; },
+        async requireStableHead() {},
+        async write(next) { for (const [path, bytes] of next) files.set(path, bytes); },
+    };
+    const fetcher = async (url, options) => {
+        assert.equal(url.origin, 'https://api.gitcode.com');
+        assert.equal(url.search, '?ref=candidate-static');
+        assert.equal(options.credentials, 'omit');
+        assert.equal(options.redirect, 'manual');
+        assert.equal(options.headers.Authorization, undefined);
+        assert.equal(options.headers.Cookie, undefined);
+        const path = url.pathname.slice(new URL(config.publicRoot).pathname.length);
+        const bytes = files.get(path);
+        calls.push([path, bytes ?? null]);
+        return bytes ? new Response(bytes) : new Response(null, { status: 404 });
+    };
+    const first = candidate();
+    const next = candidate({ revision: payload.revision + 1 });
+    await promote(first, [mirror], publicKey, { fetcher, retryDelay: 0, clock: () => now });
+    assert(calls.some(([path, bytes]) => path === manifestName && bytes === null));
+    assert(calls.some(([path, bytes]) => path === manifestName && bytes?.equals(first.envelope)));
+    for (const [path, bytes] of first.objects) {
+        assert(calls.some(([seen, actual]) => seen === path && actual?.equals(bytes)));
+    }
+    calls.length = 0;
+    await promote(next, [mirror], publicKey, { fetcher, retryDelay: 0, clock: () => now });
+    assert(calls.some(([path, bytes]) => path === manifestName && bytes?.equals(first.envelope)));
+    assert(calls.some(([path, bytes]) => path === manifestName && bytes?.equals(next.envelope)));
+    assert(calls.some(([path]) => path === 'static-origin.txt'));
+
+    // 与 probe 使用相同的匿名字节检查，嵌套路径不得离开固定仓库。
+    const probeFetcher = gitcodeRawFetcher(config.publicRoot, 'candidate-static', fetcher);
+    for (const [path, bytes] of next.objects) await verifyPublicBytes(config.publicRoot, path, bytes, { fetcher: probeFetcher, retryDelay: 0 });
+    await verifyPublicBytes(config.publicRoot, manifestName, next.envelope, { fetcher: probeFetcher, retryDelay: 0 });
+    await assert.rejects(verifyPublicBytes(config.publicRoot, '../outside', Buffer.from('x'), {
+        fetcher: probeFetcher, retryDelay: 0,
+    }), /匿名字节核验失败/u);
+    await assert.rejects(anonymousGet(config.publicRoot + 'file?ref=other', { limit: 10, fetcher: probeFetcher }), /HTTPS/u);
+});
+
+test('非 GitCode API 匿名数据不添加引用且不允许重定向', async () => {
+    for (const root of [
+        'https://raw.githubusercontent.com/example/repo/refs/heads/candidate-static/',
+        'https://cnb.cool/example/repo/-/git/raw/candidate-static/',
+        'https://raw.atomgit.com/example/repo/raw/candidate-static/',
+    ]) {
+        const fetcher = gitcodeRawFetcher(root, 'candidate-static', async (url, options) => {
+            assert.equal(url.href, root + 'objects/item.json');
+            assert.equal(url.search, '');
+            assert.equal(options.credentials, 'omit');
+            return new Response(null, { status: 302, headers: { Location: 'https://example.invalid/' } });
+        });
+        await assert.rejects(verifyPublicBytes(root, 'objects/item.json', Buffer.from('x'), {
+            fetcher, retryDelay: 0,
+        }), /匿名字节核验失败/u);
+    }
 });
