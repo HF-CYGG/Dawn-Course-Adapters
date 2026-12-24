@@ -84,7 +84,9 @@ test('两站的 Git 和 Raw 地址固定到同一仓库，第二站可选 AtomGi
     for (const host of ['gitcode.com', 'atomgit.com']) {
         const target = mirrorSettings('GITCODE', { ...config, MIRROR_HOST: host });
         assert.equal(target.gitUrl, 'https://' + host + '/group/repo.git');
-        assert.equal(target.rawRoot, 'https://raw.' + host + '/group/repo/raw/main/');
+        assert.equal(target.rawRoot, host === 'gitcode.com'
+            ? 'https://api.gitcode.com/api/v5/repos/group/repo/raw/'
+            : 'https://raw.atomgit.com/group/repo/raw/main/');
     }
     assert.equal(mirrorSettings('GITCODE', {}), null);
     assert.throws(() => mirrorSettings('CNB', { ...config, MIRROR_HOST: 'atomgit.com' }), /域名/u);
@@ -92,6 +94,55 @@ test('两站的 Git 和 Raw 地址固定到同一仓库，第二站可选 AtomGi
     assert.throws(() => mirrorSettings('GITCODE', { ...config, MIRROR_PAT: '' }), /缺少/u);
     for (const repo of ['https://gitcode.com/group/repo', 'group/../repo', 'group/repo?token=fixture', 'group/repo.git']) {
         assert.throws(() => mirrorSettings('GITCODE', { ...config, MIRROR_REPO: repo }), /仓库须填写/u);
+    }
+});
+
+test('GitCode 公开 API 探测仅对固定仓库路径附加 main 引用', async () => {
+    const root = 'https://api.gitcode.com/api/v5/repos/group/repo/raw/';
+    const probes = new Map([
+        ['index/school_index.sig.json', Buffer.from('index')],
+        ['resources/SCHOOL/parser.js', Buffer.from('parser')],
+    ]);
+    const seen = new Set();
+    await verifyRaw(root, probes, { fetcher: async (url, options) => {
+        assert.equal(url.origin, 'https://api.gitcode.com');
+        assert.equal(url.search, '?ref=main');
+        assert.equal(options.credentials, 'omit');
+        assert.equal(options.redirect, 'manual');
+        assert.equal(options.headers.Authorization, undefined);
+        const path = url.pathname.slice(new URL(root).pathname.length);
+        assert.ok(probes.has(path));
+        seen.add(path);
+        return new Response(probes.get(path));
+    } });
+    assert.deepEqual(seen, new Set(probes.keys()));
+
+    let called = false;
+    await assert.rejects(verifyRaw(root, new Map([['../outside', Buffer.from('x')]]), {
+        retryDelay: 0,
+        fetcher: async () => { called = true; return new Response('x'); },
+    }), /匿名字节核验失败/u);
+    assert.equal(called, false);
+
+    const probe = new Map([['resources/SCHOOL/parser.js', Buffer.from('parser')]]);
+    for (const fetcher of [
+        async () => new Response('Parser'),
+        async () => new Response(null, { status: 302, headers: { Location: 'https://example.invalid/' } }),
+    ]) {
+        await assert.rejects(verifyRaw(root, probe, { fetcher, retryDelay: 0 }), /匿名字节核验失败/u);
+    }
+});
+
+test('CNB 和 AtomGit 匿名探测不附加 GitCode 的分支查询', async () => {
+    const probes = new Map([['index/school_index.sig.json', Buffer.from('index')]]);
+    for (const root of ['https://cnb.cool/group/repo/-/git/raw/main/',
+        'https://raw.atomgit.com/group/repo/raw/main/']) {
+        await verifyRaw(root, probes, { fetcher: async (url, options) => {
+            assert.equal(url.href, root + 'index/school_index.sig.json');
+            assert.equal(url.search, '');
+            assert.equal(options.credentials, 'omit');
+            return new Response('index');
+        } });
     }
 });
 
