@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     # 环境审核人须核对本次运行所列 PR 和完整 SHA，并限制环境只接受受保护 main。
-    environment: candidate-signing
+    environment: school-adapter-signing
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:

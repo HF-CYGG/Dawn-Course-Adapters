@@ -924,6 +924,10 @@ schools:
   initial: T
   name: 同济大学
   resource_folder: TONGJI
+- id: TSKJXY
+  initial: T
+  name: 泰山科技学院
+  resource_folder: TSKJXY
 - id: TSU
   initial: T
   name: 泰山学院

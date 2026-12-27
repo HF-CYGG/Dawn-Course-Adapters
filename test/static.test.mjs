@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { constants, generateKeyPairSync, sign, verify } from 'node:crypto';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { anonymousGet, verifyPublicApks } from '../lib/anonymous-http.mjs';
+import { anonymousGet, verifyPublicApks, verifyPublicBytes } from '../lib/anonymous-http.mjs';
 import { readRelease } from '../lib/bundle.mjs';
-import { mirrorAuth, mirrorConfig } from '../lib/git-mirror.mjs';
+import { mirrorAuth, mirrorConfig, staticProbeFetcher } from '../lib/git-mirror.mjs';
 import {
     effectiveApkFloor, jsonBytes, manifestName, openManifest, readJson, readPublicKey, resourcePath, seal, sha256,
 } from '../lib/protocol.mjs';
@@ -378,4 +378,74 @@ test('发布配置只允许专用 Git 仓库与匿名 HTTPS 根，凭据与目�
     assert.throws(() => mirrorConfig({ mirrors: [{ ...github, gitUrl: 'https://other.invalid/example/static-content' }] }), /Git 地址/u);
     assert.throws(() => mirrorConfig({ mirrors: [{ ...github, publicRoot: github.publicRoot + '?credential=example' }] }), /HTTPS/u);
     assert.throws(() => mirrorAuth({ cnb: { username: 'demo', token: 'placeholder' } }, [github]), /字段/u);
+});
+
+test('匿名端点遇 HTTP 429 限流时自动退避重试，耗尽后仅暴露脱敏状态码', async () => {
+    const expected = Buffer.from('dawn-course-static gitcode\n');
+    let attempts = 0;
+    const recoveredFetcher = async () => {
+        attempts += 1;
+        if (attempts === 1) {
+            return new Response('{"message":"rate limit"}', { status: 429, headers: { 'Retry-After': '1' } });
+        }
+        if (attempts === 2) {
+            return new Response('{"message":"rate limit"}', { status: 429 });
+        }
+        return new Response(expected);
+    };
+    const bytes = await anonymousGet('https://gitcode.example.invalid/static-origin.txt', {
+        limit: expected.length, expectedSize: expected.length, fetcher: recoveredFetcher, retryDelay: 0,
+    });
+    assert(expected.equals(bytes));
+    assert.equal(attempts, 3);
+
+    attempts = 0;
+    await verifyPublicBytes('https://gitcode.example.invalid/', 'static-origin.txt', expected, {
+        fetcher: recoveredFetcher, retryDelay: 0,
+    });
+    assert.equal(attempts, 3);
+
+    let failedAttempts = 0;
+    const secretBody = 'sensitive-gateway-error-body-placeholder';
+    await assert.rejects(
+        verifyPublicBytes('https://gitcode.example.invalid/', 'static-origin.txt', expected, {
+            retryDelay: 0,
+            fetcher: async () => {
+                failedAttempts += 1;
+                return new Response(secretBody, { status: 429 });
+            },
+        }),
+        (error) => {
+            assert.match(error.message, /匿名字节核验失败：static-origin\.txt（匿名端点返回 HTTP 429）/u);
+            assert(!error.message.includes(secretBody));
+            return true;
+        },
+    );
+    assert.equal(failedAttempts, 6);
+});
+
+test('GitCode 静态候选探测改走官方 OpenAPI Raw 端点，其他镜像保持原样', async () => {
+    const requested = [];
+    const baseFetcher = async (url) => {
+        requested.push(url.href);
+        return new Response('ok');
+    };
+    const gitcodeRoot = 'https://raw.gitcode.com/yyh163/Dawn-Course-Adapters/raw/candidate-static/';
+    const gitcodeFetcher = staticProbeFetcher(gitcodeRoot, baseFetcher);
+    await gitcodeFetcher(new URL(gitcodeRoot + 'static-origin.txt'), {});
+    await gitcodeFetcher(new URL(gitcodeRoot + 'objects/aa/bb.json'), {});
+    assert.deepEqual(requested, [
+        'https://api.gitcode.com/api/v5/repos/yyh163/Dawn-Course-Adapters/raw/static-origin.txt?ref=candidate-static',
+        'https://api.gitcode.com/api/v5/repos/yyh163/Dawn-Course-Adapters/raw/objects/aa/bb.json?ref=candidate-static',
+    ]);
+    assert.throws(() => gitcodeFetcher(new URL('https://raw.gitcode.com/other/repo/raw/candidate-static/static-origin.txt'), {}), /超出固定仓库/u);
+    assert.throws(() => gitcodeFetcher(new URL(gitcodeRoot + 'static-origin.txt?extra=1'), {}), /超出固定仓库/u);
+
+    for (const root of [
+        'https://cnb.cool/HF-CYGG/Dawn-Course-Adapters/-/git/raw/candidate-static/',
+        'https://raw.githubusercontent.com/HF-CYGG/Dawn-Course-Adapters/refs/heads/candidate-static/',
+        'https://raw.atomgit.com/yyh163/Dawn-Course-Adapters/raw/candidate-static/',
+    ]) {
+        assert.equal(staticProbeFetcher(root, baseFetcher), baseFetcher);
+    }
 });

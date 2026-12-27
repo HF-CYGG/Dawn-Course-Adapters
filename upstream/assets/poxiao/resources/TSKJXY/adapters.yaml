@@ -1,0 +1,9 @@
+adapters:
+  - adapter_id: tskjxy-web
+    adapter_name: 正方个人课表
+    category: BACHELOR_AND_ASSOCIATE
+    campus: 校本部
+    asset_js_path: parser.js
+    import_url: https://jw.tskjxy.edu.cn/
+    maintainer: Dawn Course
+    description: 泰山科技学院本科正方个人课表合成投影解析，试用阶段

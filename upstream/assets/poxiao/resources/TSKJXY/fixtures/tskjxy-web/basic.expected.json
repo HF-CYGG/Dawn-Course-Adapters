@@ -1,0 +1,49 @@
+[
+  {
+    "name": "合成数学",
+    "day": 1,
+    "sections": [
+      1,
+      2
+    ],
+    "weeks": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "teacher": "甲老师",
+    "position": "合成楼 101"
+  },
+  {
+    "name": "合成实验",
+    "day": 5,
+    "sections": [
+      5,
+      6,
+      7
+    ],
+    "weeks": [
+      2,
+      4,
+      6
+    ],
+    "teacher": "乙老师",
+    "position": "合成实验室"
+  },
+  {
+    "name": "合成边界课",
+    "day": 7,
+    "sections": [
+      1,
+      64
+    ],
+    "weeks": [
+      1,
+      53
+    ],
+    "teacher": "",
+    "position": ""
+  }
+]

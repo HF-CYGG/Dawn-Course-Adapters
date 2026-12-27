@@ -180,3 +180,21 @@ node scripts.mjs replay-school RESOURCE_FOLDER
 - 轻屿 [qingyu_warehouse](https://github.com/Mutx163/qingyu_warehouse) · [MIT 许可证](https://github.com/Mutx163/qingyu_warehouse/blob/main/LICENSE)
 
 APK 静态候选流程见 [APK 与静态资料运维](docs/Android%20静态候选运维.md)。
+
+## 国内教务镜像
+
+[国内镜像工作流](.github/workflows/adapters-mirror.yml)在受保护的 `main` 推送、每天北京时间 05:17 或手动触发时同步当前公开 `main`。CNB 和 GitCode／AtomGit 两站分别配置和报告结果。
+
+在 GitHub 仓库的 Actions Variables 和 Secrets 中，为每个已授权公开镜像目标按下表配置。将名称中的 `<站点>` 替换为 `CNB` 或 `GITCODE`。第二站选择 GitCode 或 AtomGit 中的一个。
+
+| 类型 | 名称 | 值 |
+| --- | --- | --- |
+| Variable | `DAWN_ADAPTERS_MIRROR_<站点>_REPO` | CNB 填完整组路径和仓库名，如 `group/subgroup/repo`。GitCode、AtomGit 填 `owner/repo`。 |
+| Variable | `DAWN_ADAPTERS_MIRROR_GITCODE_HOST` | 第二站默认使用 `gitcode.com`。选择 AtomGit 时填写 `atomgit.com`。 |
+| Variable | `DAWN_ADAPTERS_MIRROR_<站点>_USERNAME` | HTTPS Git 用户名。CNB 留空时使用 `cnb`。 |
+| Secret | `DAWN_ADAPTERS_MIRROR_<站点>_PAT` | 该站专用的目标仓库写入令牌。 |
+| Variable | `DAWN_ADAPTERS_MIRROR_<站点>_ENABLED` | 配置就绪后设为 `true`。省略时报告未配置，设为 `false` 时报告已关闭。 |
+
+目标使用全空仓，或已有 SHA-1 `main` 且镜像路径空闲的仓库。目标若有平台自动生成的 `README.md`、许可证等同名内容，需先由维护者处理冲突。为目标 `main` 禁止删除和非快进写入，避免创建同名标签。同步保留目标的既有提交和其他路径，并用 `dawn-adapters-mirror.json` 识别上次同步的内容。镜像路径发生人工修改时，该站停止同步。
+
+每次运行以匿名 HTTPS 核对签名索引、学校目录、根索引和目录登记的每个脚本与源 Blob 完全一致。首次启用后手动运行，在相应站点作业出现校验通过时确认接入。若 Git 已快进而匿名 Raw 尚未可读，维护者可在 Raw 生效后重跑同一站点的失败作业。
