@@ -3,6 +3,7 @@
     "added": [],
     "changed": [
       "qingyu/resources/GDOU/GDOU_01",
+      "shiguang/resources/DLNU/DLNU_01",
       "shiguang/resources/GDOU/GDOU_01"
     ],
     "withdrawn": [
@@ -12,6 +13,7 @@
   "assets": {
     "added": [],
     "changed": [
+      "shiguang/resources/DLNU/dlnu.js",
       "shiguang/resources/GDOU/adapters.yaml",
       "shiguang/resources/GDOU/gdou.js"
     ],

@@ -952,7 +952,7 @@
         "source": null
       },
       "resources/DLNU/dlnu.js": {
-        "sha256": "276f7f6d1599c760f18c3dfd48998272938e2f6f27f35890f86c7f594eb97fc9",
+        "sha256": "c472b7012661a6d68127c95385efd2356214eababa537df9a137bd42ceb98735",
         "source": "shiguang/resources/DLNU/dlnu.js"
       }
     },
