@@ -1,6 +1,8 @@
 {
   "adapters": {
-    "added": [],
+    "added": [
+      "shiguang/resources/GDSSPT/GDSSPT_01"
+    ],
     "changed": [
       "qingyu/resources/GDOU/GDOU_01",
       "shiguang/resources/DLNU/DLNU_01",
@@ -11,8 +13,12 @@
     ]
   },
   "assets": {
-    "added": [],
+    "added": [
+      "shiguang/resources/GDSSPT/adapters.yaml",
+      "shiguang/resources/GDSSPT/gdsspt.js"
+    ],
     "changed": [
+      "shiguang/index/root_index.yaml",
       "shiguang/resources/DLNU/dlnu.js",
       "shiguang/resources/GDOU/adapters.yaml",
       "shiguang/resources/GDOU/gdou.js"
@@ -88,6 +94,7 @@
     "upstream-gdkm",
     "upstream-gdou",
     "upstream-gdpu",
+    "upstream-gdsspt",
     "upstream-gdust",
     "upstream-gdut",
     "upstream-glmu",
@@ -501,6 +508,7 @@
       "shiguang/resources/GDOU/GDOUYJ_02",
       "shiguang/resources/GDOU/GDOU_01",
       "shiguang/resources/GDPU/GDPU_01",
+      "shiguang/resources/GDSSPT/GDSSPT_01",
       "shiguang/resources/GDUST/GDUST",
       "shiguang/resources/GDUT/GDUT_01",
       "shiguang/resources/GUC/GUC",
@@ -1513,7 +1521,9 @@
     "qingyu/resources/ZZVCAE/zzvcae_01": "适配器编号重复，保留优先来源"
   },
   "sourceIndexes": {
-    "added": [],
+    "added": [
+      "shiguang/GDSSPT"
+    ],
     "changed": [],
     "withdrawn": []
   }

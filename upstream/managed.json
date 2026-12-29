@@ -1408,6 +1408,27 @@
       "resource_folder": "GDPU"
     }
   },
+  "gdsspt": {
+    "adapters": {
+      "gdsspt_01": "shiguang/resources/GDSSPT/GDSSPT_01"
+    },
+    "files": {
+      "resources/GDSSPT/adapters.yaml": {
+        "sha256": "d1cf7332be84d1e078e818dac94d0f6b11d78c16e52a1d49315b7f201ebc3d17",
+        "source": null
+      },
+      "resources/GDSSPT/gdsspt.js": {
+        "sha256": "0926fbb6fabd2d15ed42bb7a0f812309667270e2d7e8b967f05d63dd70ec020b",
+        "source": "shiguang/resources/GDSSPT/gdsspt.js"
+      }
+    },
+    "row": {
+      "id": "GDSSPT",
+      "initial": "G",
+      "name": "广东松山职业技术学院",
+      "resource_folder": "GDSSPT"
+    }
+  },
   "gdust": {
     "adapters": {
       "gdust": "shiguang/resources/GDUST/GDUST"
