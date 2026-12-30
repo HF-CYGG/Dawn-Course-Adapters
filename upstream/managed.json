@@ -1011,11 +1011,11 @@
     },
     "files": {
       "resources/DLUTCI/adapters.yaml": {
-        "sha256": "a237bd35ffe386fc6a12217f052fefd58505728125d5f08e4df1845b1f7250bb",
+        "sha256": "515fd01b6614f2510b634b2faa27e16ac313d22e34af503e3d03fe00522cbae1",
         "source": null
       },
       "resources/DLUTCI/dlutci.js": {
-        "sha256": "4057ffdc932b9b74a59f607dd8527d50208588cb9eaf35095def2c7b920aa7d9",
+        "sha256": "b7deed9126b1f393d937b4b88f0b2b6709b6bd53b8e26c5bb50939154e7ab1aa",
         "source": "shiguang/resources/DLUTCI/dlutci.js"
       }
     },
