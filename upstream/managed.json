@@ -199,7 +199,7 @@
         "source": null
       },
       "resources/CAPU/capadap.js": {
-        "sha256": "fd5669240ee722d8ac13bd1523905d2c1fab531eec7ccb09e0d0c535eda8d7b2",
+        "sha256": "004b7a148185f865891406039f2183a06364ac798d2c217226c450c12553b063",
         "source": "shiguang/resources/CAPU/capadap.js"
       }
     },

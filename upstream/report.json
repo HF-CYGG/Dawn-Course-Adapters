@@ -7,6 +7,7 @@
     "changed": [
       "qingyu/resources/DLUTCI/DLUTCI_01",
       "qingyu/resources/GDOU/GDOU_01",
+      "shiguang/resources/CAPU/CAPU",
       "shiguang/resources/DLNU/DLNU_01",
       "shiguang/resources/DLUTCI/DLUTCI_01",
       "shiguang/resources/GDOU/GDOU_01"
@@ -25,6 +26,7 @@
     "changed": [
       "qingyu/index/root_index.yaml",
       "shiguang/index/root_index.yaml",
+      "shiguang/resources/CAPU/capadap.js",
       "shiguang/resources/DLNU/dlnu.js",
       "shiguang/resources/DLUTCI/adapters.yaml",
       "shiguang/resources/DLUTCI/dlutci.js",
