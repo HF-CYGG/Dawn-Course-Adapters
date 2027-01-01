@@ -1,29 +1,50 @@
 {
   "adapters": {
     "added": [
-      "shiguang/resources/NEFU/NEFU_02"
+      "qingyu/resources/GDSSPT/GDSSPT_01",
+      "shiguang/resources/GDSSPT/GDSSPT_01"
     ],
     "changed": [
-      "shiguang/resources/HNUST/HNUST_01",
-      "shiguang/resources/NEFU/NEFU_01",
-      "shiguang/resources/YANGTZEU/YU_01"
+      "qingyu/resources/DLUTCI/DLUTCI_01",
+      "qingyu/resources/GDOU/GDOU_01",
+      "shiguang/resources/CAPU/CAPU",
+      "shiguang/resources/DLNU/DLNU_01",
+      "shiguang/resources/DLUTCI/DLUTCI_01",
+      "shiguang/resources/GDOU/GDOUYJ_01",
+      "shiguang/resources/GDOU/GDOUYJ_02",
+      "shiguang/resources/GDOU/GDOU_01"
     ],
-    "withdrawn": []
+    "withdrawn": [
+      "shiguang/resources/GDOU/GDOU_02"
+    ]
   },
   "assets": {
-    "added": [],
-    "changed": [
-      "shiguang/resources/HNUST/HNUST_01.js",
-      "shiguang/resources/NEFU/adapters.yaml",
-      "shiguang/resources/NEFU/nefu.js",
-      "shiguang/resources/YANGTZEU/yu.js"
+    "added": [
+      "qingyu/resources/GDSSPT/adapters.yaml",
+      "qingyu/resources/GDSSPT/gdsspt.js",
+      "shiguang/resources/GDSSPT/adapters.yaml",
+      "shiguang/resources/GDSSPT/gdsspt.js"
     ],
-    "withdrawn": []
+    "changed": [
+      "qingyu/index/root_index.yaml",
+      "shiguang/index/root_index.yaml",
+      "shiguang/resources/CAPU/capadap.js",
+      "shiguang/resources/DLNU/dlnu.js",
+      "shiguang/resources/DLUTCI/adapters.yaml",
+      "shiguang/resources/DLUTCI/dlutci.js",
+      "shiguang/resources/GDOU/adapters.yaml",
+      "shiguang/resources/GDOU/gdou.js",
+      "shiguang/resources/GDOU/gdouyj.js",
+      "shiguang/resources/GDOU/gdouyj2.js"
+    ],
+    "withdrawn": [
+      "shiguang/resources/GDOU/gdou2.js"
+    ]
   },
   "baselineRevision": 2026121401,
   "comparedSources": {
     "qingyu": "1bd96794c435bf61efec158393f75757839ad79d",
-    "shiguang": "8bb640682e6405ca950c9483c7b9015bdde4e71e"
+    "shiguang": "d77fcb6411df3e05745f868c8fc0934163d9d86f"
   },
   "comparisonBasis": "previous-inventory",
   "proposedSchools": [
@@ -87,6 +108,7 @@
     "upstream-gdkm",
     "upstream-gdou",
     "upstream-gdpu",
+    "upstream-gdsspt",
     "upstream-gdust",
     "upstream-gdut",
     "upstream-glmu",
@@ -316,7 +338,9 @@
     "upstream-zzucvc",
     "upstream-zzvcae"
   ],
-  "protectedLocalSchools": {},
+  "protectedLocalSchools": {
+    "gdou": "上游撤回、来源更换或迁移路径，保留现有登记和原件"
+  },
   "regressions": {
     "entryNeedsReview": [
       "qingyu/qingyu_only/CQCST/CQCST_02",
@@ -352,6 +376,7 @@
       "qingyu/resources/FJPIT/FJPIT_01",
       "qingyu/resources/GDIT/GDIT_01",
       "qingyu/resources/GDPU/GDPU_01",
+      "qingyu/resources/GDSSPT/GDSSPT_01",
       "qingyu/resources/GDUST/GDUST",
       "qingyu/resources/GDUT/GDUT_01",
       "qingyu/resources/GUC/GUC",
@@ -496,8 +521,9 @@
       "shiguang/resources/GDIT/GDIT_01",
       "shiguang/resources/GDOU/GDOUYJ_01",
       "shiguang/resources/GDOU/GDOUYJ_02",
-      "shiguang/resources/GDOU/GDOU_02",
+      "shiguang/resources/GDOU/GDOU_01",
       "shiguang/resources/GDPU/GDPU_01",
+      "shiguang/resources/GDSSPT/GDSSPT_01",
       "shiguang/resources/GDUST/GDUST",
       "shiguang/resources/GDUT/GDUT_01",
       "shiguang/resources/GUC/GUC",
@@ -611,7 +637,9 @@
       "shiguang/resources/ZZU/ZZU_01"
     ],
     "identityConflicts": [],
-    "newlyNeedsEntryReview": [],
+    "newlyNeedsEntryReview": [
+      "shiguang/resources/GDOU/GDOU_01"
+    ],
     "sourceVariantsNeedingReview": [
       "qingyu/resources/AEPU/AEPU_01",
       "qingyu/resources/AHSZU/AHSZU_01",
@@ -659,7 +687,6 @@
       "qingyu/resources/DLNU/DLNU_01",
       "qingyu/resources/DLU/DLU_01",
       "qingyu/resources/DLUT/DLUT_01",
-      "qingyu/resources/DLUTCI/DLUTCI_01",
       "qingyu/resources/DZU/DZU_01",
       "qingyu/resources/ECJTU/ECJTU_01",
       "qingyu/resources/FAFU/FAFU_01",
@@ -676,8 +703,8 @@
       "qingyu/resources/GDIPU/GDIPU_01",
       "qingyu/resources/GDIT/GDIT_01",
       "qingyu/resources/GDKM/GDKM",
-      "qingyu/resources/GDOU/GDOU_01",
       "qingyu/resources/GDPU/GDPU_01",
+      "qingyu/resources/GDSSPT/GDSSPT_01",
       "qingyu/resources/GDUST/GDUST",
       "qingyu/resources/GDUT/GDUT_01",
       "qingyu/resources/GPNU/GPNU_01",
@@ -901,7 +928,9 @@
       "shiguang/resources/GDCP/GDCP_03",
       "shiguang/resources/HNSF/HNSF_02"
     ],
-    "withdrawnSourceAdapters": []
+    "withdrawnSourceAdapters": [
+      "shiguang/resources/GDOU/GDOU_02"
+    ]
   },
   "retainedWithdrawnSchools": [],
   "sharedAdapterDifferences": {
@@ -974,6 +1003,7 @@
     "qingyu/resources/GDOU/GDOUYJ_01": "shiguang/resources/GDOU/GDOUYJ_01",
     "qingyu/resources/GDOU/GDOU_01": "shiguang/resources/GDOU/GDOU_01",
     "qingyu/resources/GDPU/GDPU_01": "shiguang/resources/GDPU/GDPU_01",
+    "qingyu/resources/GDSSPT/GDSSPT_01": "shiguang/resources/GDSSPT/GDSSPT_01",
     "qingyu/resources/GDUST/GDUST": "shiguang/resources/GDUST/GDUST",
     "qingyu/resources/GDUT/GDUT_01": "shiguang/resources/GDUT/GDUT_01",
     "qingyu/resources/GLMU/GLMU_01": "shiguang/resources/GLMU/GLMU_01",
@@ -1276,6 +1306,7 @@
     "qingyu/resources/GDOU/GDOUYJ_01": "适配器编号重复，保留优先来源",
     "qingyu/resources/GDOU/GDOU_01": "适配器编号重复，保留优先来源",
     "qingyu/resources/GDPU/GDPU_01": "适配器编号重复，保留优先来源",
+    "qingyu/resources/GDSSPT/GDSSPT_01": "适配器编号重复，保留优先来源",
     "qingyu/resources/GDUST/GDUST": "适配器编号重复，保留优先来源",
     "qingyu/resources/GDUT/GDUT_01": "适配器编号重复，保留优先来源",
     "qingyu/resources/GLMU/GLMU_01": "适配器编号重复，保留优先来源",
@@ -1507,7 +1538,10 @@
     "qingyu/resources/ZZVCAE/zzvcae_01": "适配器编号重复，保留优先来源"
   },
   "sourceIndexes": {
-    "added": [],
+    "added": [
+      "qingyu/GDSSPT",
+      "shiguang/GDSSPT"
+    ],
     "changed": [],
     "withdrawn": []
   }

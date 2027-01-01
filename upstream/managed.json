@@ -199,7 +199,7 @@
         "source": null
       },
       "resources/CAPU/capadap.js": {
-        "sha256": "fd5669240ee722d8ac13bd1523905d2c1fab531eec7ccb09e0d0c535eda8d7b2",
+        "sha256": "004b7a148185f865891406039f2183a06364ac798d2c217226c450c12553b063",
         "source": "shiguang/resources/CAPU/capadap.js"
       }
     },
@@ -952,7 +952,7 @@
         "source": null
       },
       "resources/DLNU/dlnu.js": {
-        "sha256": "276f7f6d1599c760f18c3dfd48998272938e2f6f27f35890f86c7f594eb97fc9",
+        "sha256": "c472b7012661a6d68127c95385efd2356214eababa537df9a137bd42ceb98735",
         "source": "shiguang/resources/DLNU/dlnu.js"
       }
     },
@@ -1011,11 +1011,11 @@
     },
     "files": {
       "resources/DLUTCI/adapters.yaml": {
-        "sha256": "a237bd35ffe386fc6a12217f052fefd58505728125d5f08e4df1845b1f7250bb",
+        "sha256": "515fd01b6614f2510b634b2faa27e16ac313d22e34af503e3d03fe00522cbae1",
         "source": null
       },
       "resources/DLUTCI/dlutci.js": {
-        "sha256": "4057ffdc932b9b74a59f607dd8527d50208588cb9eaf35095def2c7b920aa7d9",
+        "sha256": "b7deed9126b1f393d937b4b88f0b2b6709b6bd53b8e26c5bb50939154e7ab1aa",
         "source": "shiguang/resources/DLUTCI/dlutci.js"
       }
     },
@@ -1406,6 +1406,27 @@
       "initial": "G",
       "name": "广东药科大学",
       "resource_folder": "GDPU"
+    }
+  },
+  "gdsspt": {
+    "adapters": {
+      "gdsspt_01": "shiguang/resources/GDSSPT/GDSSPT_01"
+    },
+    "files": {
+      "resources/GDSSPT/adapters.yaml": {
+        "sha256": "d1cf7332be84d1e078e818dac94d0f6b11d78c16e52a1d49315b7f201ebc3d17",
+        "source": null
+      },
+      "resources/GDSSPT/gdsspt.js": {
+        "sha256": "0926fbb6fabd2d15ed42bb7a0f812309667270e2d7e8b967f05d63dd70ec020b",
+        "source": "shiguang/resources/GDSSPT/gdsspt.js"
+      }
+    },
+    "row": {
+      "id": "GDSSPT",
+      "initial": "G",
+      "name": "广东松山职业技术学院",
+      "resource_folder": "GDSSPT"
     }
   },
   "gdust": {
