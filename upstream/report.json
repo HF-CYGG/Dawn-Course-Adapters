@@ -10,6 +10,8 @@
       "shiguang/resources/CAPU/CAPU",
       "shiguang/resources/DLNU/DLNU_01",
       "shiguang/resources/DLUTCI/DLUTCI_01",
+      "shiguang/resources/GDOU/GDOUYJ_01",
+      "shiguang/resources/GDOU/GDOUYJ_02",
       "shiguang/resources/GDOU/GDOU_01"
     ],
     "withdrawn": [
@@ -31,7 +33,9 @@
       "shiguang/resources/DLUTCI/adapters.yaml",
       "shiguang/resources/DLUTCI/dlutci.js",
       "shiguang/resources/GDOU/adapters.yaml",
-      "shiguang/resources/GDOU/gdou.js"
+      "shiguang/resources/GDOU/gdou.js",
+      "shiguang/resources/GDOU/gdouyj.js",
+      "shiguang/resources/GDOU/gdouyj2.js"
     ],
     "withdrawn": [
       "shiguang/resources/GDOU/gdou2.js"
